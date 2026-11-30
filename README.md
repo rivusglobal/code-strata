@@ -26,7 +26,7 @@ python3 -m code_strata init  /path/to/repo      # writes a draft layers.json
 python3 -m code_strata build /path/to/repo --out strata.html
 ```
 
-`init` guesses layers from the top-level folders and from which folders import which. `init` prints each band with its module count and how many imports it sends to and receives from other bands, so you can see why it put a band where it did. The guess is rough. Open `layers.json`, put the layers in order (entry points first, foundations last) and fix the allow matrix. `pip install .` adds a `code-strata` command if you prefer one.
+`init` guesses layers from the top-level folders and from which folders import which. `init` prints each band with its module count and how many imports it sends to and receives from other bands, so you can see why it put a band where it did. The guess is rough. Open `layers.json`, put the layers in order (entry points first, foundations last) and fix the allow matrix. From a checkout, `pip install .` (or `pip install git+https://github.com/rivusglobal/code-strata`) adds a `code-strata` command; it is not on PyPI.
 
 To use it as a CI check, add `--max-breaks N`: the page is still written, and the command exits 1 when more than N imports break the rules.
 

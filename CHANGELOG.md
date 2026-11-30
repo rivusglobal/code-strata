@@ -10,6 +10,7 @@
 - CI runs the Go scanner against a real `go list` on a small fixture module.
 - `init` prints each drafted band with its module count, imports sent and received, and the folders placed in it.
 - Layers tab: the interaction hint sits in the header instead of over the first layer row.
+- CI installs the package into a clean venv and runs the `code-strata` command.
 
 ## 0.1.0
 
