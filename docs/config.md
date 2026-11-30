@@ -34,7 +34,7 @@ One file per repo, at the repo root (or pass `--config`).
 | `exclude` | Folder/file names or globs skipped by the scanner (default: tests, vendored and build dirs). Replaces the default list. |
 | `roots` | Source roots, relative to the repo; module names are relative to each root (`["src"]` for a src layout). |
 | `language` | `python`, `js` or `go`; auto-detected from `go.mod` / `package.json` when omitted. |
-| `aliases` | JS/TS import prefixes mapped to folders (tsconfig `paths` are not read). |
+| `aliases` | JS/TS import prefixes mapped to folders (added to the `paths` read from the root tsconfig.json; these win on a clash). |
 
 Module names: Python dotted path; JS/TS file path without extension, slashes as dots
 (`src/ui/app.ts` is `src.ui.app`; `index` files take the folder name); Go import path minus the

@@ -1,11 +1,13 @@
-"""JS/TS scanner (regex, basic). Relative imports and configured aliases only.
+"""JS/TS scanner (regex, basic). Relative imports and aliases: those in layers.json plus the
+`compilerOptions.paths` of <root>/tsconfig.json.
 
-Misses: tsconfig `paths` (declare them under "aliases" in layers.json), computed requires, and
+Misses: tsconfig `extends`, exact (no `*`) paths entries, `baseUrl`-only imports, computed requires, and
 anything a bundler resolves by convention. Module name = file path without extension, dots for slashes.
 """
 
 from __future__ import annotations
 
+import json
 import re
 from pathlib import Path
 
@@ -17,6 +19,27 @@ SPEC = re.compile(
 )
 BLOCK = re.compile(r"/\*.*?\*/", re.S)
 LINE = re.compile(r"^\s*//.*$", re.M)
+
+
+JSONC = re.compile(r'("(?:\\.|[^"\\])*")|//[^\n]*|/\*.*?\*/|,(?=\s*[}\]])', re.S)
+
+
+def tsconfig_aliases(root: Path) -> dict[str, str]:
+    """`"@/*": ["src/*"]` -> {"@/": "src/"}, relative to baseUrl. First target of each pattern ending in `*`."""
+    path = root / "tsconfig.json"
+    if not path.exists():
+        return {}
+    raw = JSONC.sub(lambda m: m.group(1) or "", path.read_text(encoding="utf-8-sig"))
+    try:
+        opts = json.loads(raw).get("compilerOptions", {})
+    except json.JSONDecodeError as e:
+        raise SystemExit(f"{path}: cannot parse ({e}); fix it or list the aliases in layers.json") from None
+    base = opts.get("baseUrl", ".")
+    return {
+        pat[:-1]: Path(base, targets[0][:-1]).as_posix()
+        for pat, targets in opts.get("paths", {}).items()
+        if pat.endswith("*") and pat != "*" and targets and targets[0].endswith("*")
+    }
 
 
 def _name(path: Path, base: Path) -> str:
@@ -36,11 +59,12 @@ def scan(root: Path, exclude: list[str], roots: list[str], aliases: dict[str, st
         base = (root / r).resolve()
         for path in iter_files(base, SUFFIXES, exclude):
             by_path[path.resolve()] = _name(path, base)
+    aliases = {**tsconfig_aliases(root), **aliases}
     result = ScanResult()
     for path, module in sorted(by_path.items(), key=lambda kv: kv[1]):
         edges: set[str] = set()
         for spec in specifiers(path.read_text(encoding="utf-8", errors="replace")):
-            alias = next((a for a in aliases if spec.startswith(a)), None)
+            alias = next((a for a in sorted(aliases, key=len, reverse=True) if spec.startswith(a)), None)
             if spec.startswith("."):
                 target = (path.parent / spec).resolve()
             elif alias:
