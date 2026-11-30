@@ -1,0 +1,43 @@
+{
+  "name": "Flask (pallets/flask @ 49943b5)",
+  "language": "python",
+  "roots": ["src"],
+  "bands": [
+    {"name": "facade", "color": "#FFAD66"},
+    {"name": "application", "color": "#55A6FF"},
+    {"name": "request handling", "color": "#7BD88F"},
+    {"name": "sansio core", "color": "#C792EA"},
+    {"name": "support", "color": "#9AA0A6"}
+  ],
+  "allow": {
+    "facade": ["application", "request handling", "sansio core", "support"],
+    "application": ["request handling", "sansio core", "support"],
+    "request handling": ["sansio core", "support"],
+    "sansio core": ["support"],
+    "support": []
+  },
+  "place": [
+    {"prefix": "flask.__main__", "band": "facade"},
+    {"prefix": "flask.app", "band": "application"},
+    {"prefix": "flask.blueprints", "band": "application"},
+    {"prefix": "flask.cli", "band": "application"},
+    {"prefix": "flask.testing", "band": "application"},
+    {"prefix": "flask.ctx", "band": "request handling"},
+    {"prefix": "flask.sessions", "band": "request handling"},
+    {"prefix": "flask.templating", "band": "request handling"},
+    {"prefix": "flask.views", "band": "request handling"},
+    {"prefix": "flask.wrappers", "band": "request handling"},
+    {"prefix": "flask.debughelpers", "band": "request handling"},
+    {"prefix": "flask.logging", "band": "request handling"},
+    {"prefix": "flask.sansio", "band": "sansio core"},
+    {"prefix": "flask.globals", "band": "support"},
+    {"prefix": "flask.helpers", "band": "support"},
+    {"prefix": "flask.signals", "band": "support"},
+    {"prefix": "flask.json", "band": "support"},
+    {"prefix": "flask.config", "band": "support"},
+    {"prefix": "flask.typing", "band": "support"},
+    {"prefix": "flask", "band": "facade"}
+  ],
+  "component_depth": 2,
+  "fold_below": 1
+}

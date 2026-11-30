@@ -10,4 +10,5 @@
   run `node tools/capture.mjs docs/index.html docs/img` (clicks through the page, fails if a check
   breaks), then `node tools/record.mjs docs/index.html /tmp/frames` and `tools/encode.sh /tmp/frames docs/img`
   for the tour (needs Chrome, ffmpeg, gifski).
-- Demos and screenshots must come from `examples/sample` only, never from a real codebase.
+- The demo page, README images and recording come from `examples/sample` only. `examples/real` is the one
+  place a third-party project appears, as module names and counts only, with its repo and commit cited.

@@ -48,6 +48,10 @@ The Rules button opens the allow matrix. Clicking a cell allows or forbids that 
 
 ![The rules panel with the allow matrix](docs/img/rules-dark.png)
 
+## On a real project
+
+[examples/real](examples/real) maps Flask with a layers.json written by hand: 24 modules, 5 layers, 6 imports that cross the rules I wrote, and what the scan misses.
+
 ## How it works
 
 A scanner turns source into a plain graph, `modules.json`: `{"modules": {"pkg.mod": {"repo": "...", "imports": ["pkg.other"]}}, "unresolved": 0}`. Python uses `ast`, JS/TS uses regexes, Go uses `go list -json`. Anything that can write that file can feed `build --modules modules.json`.

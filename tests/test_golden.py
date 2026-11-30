@@ -11,6 +11,7 @@ from code_strata.init import draft
 from code_strata.scanners import golang, javascript
 
 SAMPLE = Path(__file__).resolve().parent.parent / "examples" / "sample"
+REAL = SAMPLE.parent / "real"
 
 
 def sample_scan():
@@ -98,6 +99,19 @@ class GoldenSample(unittest.TestCase):
         with self.assertRaises(SystemExit) as cm:
             core.build_data(scan, cfg)
         self.assertIn("zzz.new", str(cm.exception))
+
+
+class RealExample(unittest.TestCase):
+    def test_flask_example_numbers(self):
+        cfg = load(REAL / "layers.json", "flask")
+        scan = json.loads((REAL / "modules.json").read_text())
+        data = core.build_data(scan, cfg)
+        self.assertEqual((len(scan["modules"]), data["tot"], data["viol"]), (24, 57, 6))
+        self.assertEqual({(s, t): n for s, t, n in data["W"]}, {
+            ("sansio core", "request handling"): 4,
+            ("application", "facade"): 1,
+            ("request handling", "application"): 1,
+        })
 
 
 class Generator(unittest.TestCase):
