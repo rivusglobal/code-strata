@@ -5,6 +5,7 @@
 - Redesigned page: graphite and lime palette with neutral layer colours, embedded Instrument Sans and IBM Plex Mono, light and dark themes, one large break count, narrow-screen layout.
 - Larger generated sample (148 modules, 6 layers, 14 planted breaks, one module that five layers import up into) and a scripted tour (GIF, mp4, webm) for the README.
 - GitHub Pages demo from `docs/index.html`.
+- `build --max-breaks N` exits 1 when more than N imports break the rules.
 
 ## 0.1.0
 

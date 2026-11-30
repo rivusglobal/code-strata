@@ -143,6 +143,21 @@ class Init(unittest.TestCase):
             main(["init", str(SAMPLE)])
 
 
+class MaxBreaks(unittest.TestCase):
+    def build(self, *extra):
+        with tempfile.TemporaryDirectory() as t:
+            main(["build", str(SAMPLE), "--out", str(Path(t) / "s.html"), *extra])
+
+    def test_over_the_limit_exits_non_zero(self):
+        with self.assertRaises(SystemExit) as cm:
+            self.build("--max-breaks", "13")
+        self.assertIn("14 breaks", str(cm.exception))
+
+    def test_at_the_limit_and_default_pass(self):
+        self.build("--max-breaks", "14")
+        self.build()
+
+
 class Config(unittest.TestCase):
     def test_unknown_band_in_allow(self):
         with tempfile.TemporaryDirectory() as t:

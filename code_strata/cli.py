@@ -67,6 +67,7 @@ def main(argv: list[str] | None = None) -> None:
         if name == "build":
             p.add_argument("--out", type=Path, default=Path("strata.html"))
             p.add_argument("--modules", type=Path, help="use this modules.json instead of scanning")
+            p.add_argument("--max-breaks", type=int, metavar="N", help="exit 1 if more than N imports break the rules")
     args = ap.parse_args(argv)
     root = args.path.resolve()
     try:
@@ -93,6 +94,8 @@ def main(argv: list[str] | None = None) -> None:
                 f"build: {len(data['nodes'])} boxes, {data['tot']} cross-layer imports, "
                 f"{data['viol']} break the rules -> {args.out}"
             )
+            if args.max_breaks is not None and data["viol"] > args.max_breaks:
+                sys.exit(f"error: {data['viol']} breaks, more than --max-breaks {args.max_breaks}")
     except ConfigError as e:
         sys.exit(f"error: {e}")
 
