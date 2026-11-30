@@ -175,6 +175,15 @@ class MaxBreaks(unittest.TestCase):
         self.build()
 
 
+class LayersTemplate(unittest.TestCase):
+    def test_hint_is_not_inside_the_diagram_stage(self):
+        html = (Path(core.__file__).parent / "templates" / "layers_template.html").read_text()
+        stage = html[html.index('<main class="stage">') : html.index("</main>")]
+        self.assertNotIn("hint", stage)
+        self.assertIn('class="hint"', html)
+        self.assertNotRegex(html, r"\.hint\{[^}]*position:absolute")
+
+
 class Config(unittest.TestCase):
     def test_unknown_band_in_allow(self):
         with tempfile.TemporaryDirectory() as t:
