@@ -7,6 +7,7 @@
 - GitHub Pages demo from `docs/index.html`.
 - `build --max-breaks N` exits 1 when more than N imports break the rules.
 - JS/TS scanner reads `compilerOptions.paths` from the root tsconfig.json as aliases.
+- CI runs the Go scanner against a real `go list` on a small fixture module.
 
 ## 0.1.0
 

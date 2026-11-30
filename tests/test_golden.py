@@ -1,4 +1,5 @@
 import importlib.util
+import shutil
 import json
 import tempfile
 import unittest
@@ -218,6 +219,13 @@ class Go(unittest.TestCase):
         res = golang.parse(self.LISTING, "m", [])
         self.assertEqual(res.modules["cmd"]["imports"], ["store"])
         self.assertEqual((res.external, res.unresolved), (3, 0))
+
+    @unittest.skipUnless(shutil.which("go"), "go toolchain not on PATH")
+    def test_real_go_list_on_fixture_module(self):
+        root = Path(__file__).resolve().parent / "testdata" / "gomod"
+        res = golang.scan(root, [], ["."], {})
+        self.assertEqual({m: v["imports"] for m, v in res.modules.items()}, {"cmd": ["store"], "store": ["util"], "util": []})
+        self.assertEqual((res.external, res.unresolved), (2, 0))
 
 
 if __name__ == "__main__":
