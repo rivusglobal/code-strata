@@ -6,16 +6,24 @@ import collections
 
 from .config import DEFAULT_EXCLUDE
 
-PALETTE = ["#B9D4F7", "#A3C4F1", "#8DB4EA", "#74A2E0", "#5F90D3", "#4B7DC2", "#3A68AA", "#2B5288"]
+PALETTE = ["#EDEDEA", "#D6D8D9", "#C0C2C5", "#A9ACB0", "#93979C", "#7E8288", "#6A6E74", "#575B61"]
 MAX_BANDS = 8
 
 
 def _groups(modules: dict[str, dict]) -> dict[str, str]:
-    """module -> folder prefix at the smallest depth (1-3) that yields >= 2 groups."""
-    for depth in (1, 2, 3):
-        deep = {m: ".".join(m.split(".")[:depth]) for m in modules if len(m.split(".")) > depth}
-        if len(set(deep.values())) >= 2:
-            return deep
+    """module -> folder prefix. Descends into one folder that holds most of the code (a `src/pkg`
+    or single top-level package), then groups by the next level down."""
+    pool = list(modules)
+    for depth in (1, 2, 3, 4):
+        deep = {m: ".".join(m.split(".")[:depth]) for m in pool if len(m.split(".")) > depth}
+        counts = collections.Counter(deep.values())
+        if len(counts) < 2:
+            continue
+        top, n = counts.most_common(1)[0]
+        if n / len(pool) >= 0.6 and depth < 4:
+            pool = [m for m in pool if m.startswith(top + ".")]
+            continue
+        return deep
     return {m: m.split(".")[0] for m in modules}
 
 
@@ -31,7 +39,8 @@ def draft(name: str, scan: dict, language: str, roots: list[str]) -> dict:
                 inn[group[t]] += 1
     size = collections.Counter(group.values())
     ranked = sorted(size, key=lambda g: (-(out[g] / ((out[g] + inn[g]) or 1)), g))
-    kept = ranked[:MAX_BANDS]
+    biggest = set(sorted(size, key=lambda g: (-size[g], g))[:MAX_BANDS])
+    kept = [g for g in ranked if g in biggest]
     last = {g: g.rsplit(".", 1)[-1] for g in kept}
     names = {g: (last[g] if list(last.values()).count(last[g]) == 1 else g) for g in kept}
     bands = [{"name": names[g], "color": PALETTE[i % len(PALETTE)]} for i, g in enumerate(kept)]

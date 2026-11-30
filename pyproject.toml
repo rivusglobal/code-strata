@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "code-strata"
 version = "0.1.0"
-description = "See your architecture's layers, and where imports break them. One HTML file, no dependencies."
+description = "Map your code into layers and see which imports break the layer rules."
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.11"

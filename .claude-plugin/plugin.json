@@ -1,7 +1,7 @@
 {
   "name": "code-strata",
   "version": "0.1.0",
-  "description": "See your architecture's layers, and where imports break them.",
+  "description": "Map your code into layers and see which imports break the layer rules.",
   "license": "MIT",
   "skills": "./skills"
 }

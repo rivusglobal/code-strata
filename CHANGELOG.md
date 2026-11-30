@@ -2,8 +2,8 @@
 
 ## Unreleased
 
-- Redesigned page: embedded Instrument Sans + IBM Plex Mono, light and dark themes, luminous rings with directional pulses, floating detail panel, narrow-screen layout.
-- Richer generated sample (151 modules, 6 layers, 12 planted breaks) and a scripted tour (GIF/MP4/WebM) for the README.
+- Redesigned page: graphite and lime palette with neutral layer colours, embedded Instrument Sans and IBM Plex Mono, light and dark themes, one large break count, narrow-screen layout.
+- Larger generated sample (148 modules, 6 layers, 14 planted breaks, one module that five layers import up into) and a scripted tour (GIF, mp4, webm) for the README.
 - GitHub Pages demo from `docs/index.html`.
 
 ## 0.1.0

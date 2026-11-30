@@ -10,7 +10,7 @@ export async function launch({ width = 1280, height = 720 } = {}) {
   const chrome = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
   const port = 9300 + Math.floor(Math.random() * 500);
   const proc = spawn(chrome, ["--headless=new", `--remote-debugging-port=${port}`, `--user-data-dir=${mkdtempSync(join(tmpdir(), "cs-"))}`,
-    `--window-size=${width},${height}`, "--hide-scrollbars", "--force-device-scale-factor=1", "about:blank"], { stdio: "ignore" });
+    `--window-size=${width},${height}`, "--hide-scrollbars", "--force-device-scale-factor=1", ...(process.env.CHROME_ARGS || "").split("|").filter(Boolean), "about:blank"], { stdio: "ignore" });
   let targets;
   for (let i = 0; i < 50 && !targets; i++) { try { targets = await (await fetch(`http://127.0.0.1:${port}/json`)).json(); } catch { await sleep(200); } }
   const ws = new WebSocket(targets.find(t => t.type === "page").webSocketDebuggerUrl);

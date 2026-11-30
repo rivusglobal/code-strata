@@ -1,5 +1,5 @@
 {
-  "name": "Parcel (sample)",
+  "name": "Crumb Wholesale (sample)",
   "language": "python",
   "roots": [
     "."
@@ -9,27 +9,27 @@
   "bands": [
     {
       "name": "edge",
-      "color": "#8CFF7A"
+      "color": "#EDEDEA"
     },
     {
       "name": "workflows",
-      "color": "#52F0A4"
+      "color": "#C9CBCD"
     },
     {
       "name": "services",
-      "color": "#3EDDD2"
+      "color": "#A6A9AD"
     },
     {
       "name": "domain",
-      "color": "#3DBEFF"
+      "color": "#868A8F"
     },
     {
       "name": "adapters",
-      "color": "#4C98FF"
+      "color": "#6B6F75"
     },
     {
       "name": "platform",
-      "color": "#6E86FF"
+      "color": "#53575D"
     }
   ],
   "allow": {
@@ -60,132 +60,132 @@
   },
   "place": [
     {
-      "prefix": "parcel.accounts",
+      "prefix": "crumb.accounts",
       "band": "services"
     },
     {
-      "prefix": "parcel.admin",
+      "prefix": "crumb.backoffice",
       "band": "edge"
     },
     {
-      "prefix": "parcel.api",
+      "prefix": "crumb.cache",
+      "band": "adapters"
+    },
+    {
+      "prefix": "crumb.card_gateway",
+      "band": "adapters"
+    },
+    {
+      "prefix": "crumb.conf",
+      "band": "platform"
+    },
+    {
+      "prefix": "crumb.customers",
+      "band": "domain"
+    },
+    {
+      "prefix": "crumb.depots",
+      "band": "domain"
+    },
+    {
+      "prefix": "crumb.dough_planning",
+      "band": "workflows"
+    },
+    {
+      "prefix": "crumb.hooks_in",
       "band": "edge"
     },
     {
-      "prefix": "parcel.auth_tokens",
+      "prefix": "crumb.ledger",
+      "band": "domain"
+    },
+    {
+      "prefix": "crumb.loaves",
+      "band": "domain"
+    },
+    {
+      "prefix": "crumb.log",
       "band": "platform"
     },
     {
-      "prefix": "parcel.cache",
+      "prefix": "crumb.maps_http",
       "band": "adapters"
     },
     {
-      "prefix": "parcel.carrier_http",
-      "band": "adapters"
+      "prefix": "crumb.metrics",
+      "band": "platform"
     },
     {
-      "prefix": "parcel.carriers",
-      "band": "domain"
-    },
-    {
-      "prefix": "parcel.catalog",
-      "band": "domain"
-    },
-    {
-      "prefix": "parcel.checkout",
-      "band": "workflows"
-    },
-    {
-      "prefix": "parcel.cli",
+      "prefix": "crumb.opscli",
       "band": "edge"
     },
     {
-      "prefix": "parcel.config",
-      "band": "platform"
-    },
-    {
-      "prefix": "parcel.customers",
+      "prefix": "crumb.orders",
       "band": "domain"
     },
     {
-      "prefix": "parcel.db",
+      "prefix": "crumb.ovens",
+      "band": "services"
+    },
+    {
+      "prefix": "crumb.pg",
       "band": "adapters"
     },
     {
-      "prefix": "parcel.fulfilment",
+      "prefix": "crumb.pricing",
+      "band": "services"
+    },
+    {
+      "prefix": "crumb.redis_q",
+      "band": "adapters"
+    },
+    {
+      "prefix": "crumb.refunds",
       "band": "workflows"
     },
     {
-      "prefix": "parcel.inventory",
+      "prefix": "crumb.routing",
       "band": "services"
     },
     {
-      "prefix": "parcel.logging",
-      "band": "platform"
-    },
-    {
-      "prefix": "parcel.mailer",
+      "prefix": "crumb.s3_blob",
       "band": "adapters"
     },
     {
-      "prefix": "parcel.metrics",
-      "band": "platform"
-    },
-    {
-      "prefix": "parcel.notifications",
+      "prefix": "crumb.search",
       "band": "services"
     },
     {
-      "prefix": "parcel.onboarding",
+      "prefix": "crumb.sms",
+      "band": "services"
+    },
+    {
+      "prefix": "crumb.smtp",
+      "band": "adapters"
+    },
+    {
+      "prefix": "crumb.standing_orders",
       "band": "workflows"
     },
     {
-      "prefix": "parcel.orders",
-      "band": "domain"
-    },
-    {
-      "prefix": "parcel.payments",
-      "band": "domain"
-    },
-    {
-      "prefix": "parcel.payments_gateway",
-      "band": "adapters"
-    },
-    {
-      "prefix": "parcel.pricing",
-      "band": "services"
-    },
-    {
-      "prefix": "parcel.queue",
-      "band": "adapters"
-    },
-    {
-      "prefix": "parcel.returns",
-      "band": "workflows"
-    },
-    {
-      "prefix": "parcel.search",
-      "band": "services"
-    },
-    {
-      "prefix": "parcel.shipping",
-      "band": "services"
-    },
-    {
-      "prefix": "parcel.storage",
-      "band": "adapters"
-    },
-    {
-      "prefix": "parcel.tax",
-      "band": "services"
-    },
-    {
-      "prefix": "parcel.util",
-      "band": "platform"
-    },
-    {
-      "prefix": "parcel.webhooks",
+      "prefix": "crumb.storefront",
       "band": "edge"
+    },
+    {
+      "prefix": "crumb.tokens",
+      "band": "platform"
+    },
+    {
+      "prefix": "crumb.util",
+      "band": "platform"
+    },
+    {
+      "prefix": "crumb.van_dispatch",
+      "band": "workflows"
+    },
+    {
+      "prefix": "crumb.vat",
+      "band": "services"
     }
   ]
 }

@@ -1,98 +1,83 @@
 # code-strata
 
-**See your architecture's layers, and where imports break them. One HTML file, no dependencies.**
+Map your code into layers and see which imports break the layer rules.
 
-[**Open the live demo**](https://rivusglobal.github.io/code-strata/) · [Quickstart](#quickstart) · [Config](docs/config.md)
+You describe the layers in a small JSON file. code-strata reads your imports, puts every module in a layer, and writes one HTML file that shows the imports going the wrong way. Python 3.11+, standard library only.
 
-![A 25-second tour: the rings view, tracing rule breaks, switching to layers, and editing a rule while the break count falls](docs/img/tour.gif)
+[Live demo](https://rivusglobal.github.io/code-strata/)
 
-<sub>The demo is a generated fake repo (151 modules, 6 layers, 12 planted rule breaks). Full-quality video: [mp4](docs/img/tour.mp4) · [webm](docs/img/tour.webm).</sub>
+![Screen recording of the demo page: a ring view with 14 highlighted imports, one module pinned to show where they come from, then the rules panel with the count dropping](docs/img/tour.gif)
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: light)" srcset="docs/img/hero-light.png">
-    <img alt="Rings view: six layers as glowing rings, imports as arcs, the twelve imports that run the wrong way in red" src="docs/img/hero-dark.png" width="880">
-  </picture>
-</p>
-
-code-strata reads your imports, places every module in a layer you define, and draws one
-self-contained page showing which imports go against your layer rules. You get a number (the
-imports that break the rules), where they are, and a rule editor that shows what the number
-would be if you allowed or forbade a layer pair.
+The recording is the demo page opened on a generated fake repo (148 modules, 6 layers, 14 planted breaks). [mp4](docs/img/tour.mp4), [webm](docs/img/tour.webm).
 
 ## Quickstart
 
-Python 3.11+, standard library only.
-
 ```sh
-git clone https://github.com/rivusglobal/code-strata && cd code-strata
-python -m code_strata init  /path/to/your/repo        # drafts layers.json from top-level folders
-python -m code_strata build /path/to/your/repo --out strata.html
-open strata.html
+git clone https://github.com/rivusglobal/code-strata
+cd code-strata
+python3 -m code_strata build examples/sample --out strata.html
+open strata.html        # xdg-open on Linux
 ```
 
-`pip install .` also gives a `code-strata` command. Edit the drafted `layers.json`: put the
-bands in order (top = entry points, bottom = foundations) and adjust the allow matrix. To try it
-first: `python -m code_strata build examples/sample`.
+That builds the demo from the sample repo. For your own code:
 
-## What you get
+```sh
+python3 -m code_strata init  /path/to/repo      # writes a draft layers.json
+python3 -m code_strata build /path/to/repo --out strata.html
+```
 
-| | |
-|---|---|
-| **Rings** (opens first) | Layers as a 3D stack of rings, imports as arcs, breaks in red with a pulse showing direction. Drag to rotate; hover a dot to light its imports; click to pin. |
-| **Layers** | The same graph as rows of components. Click a layer pair to isolate its breaks. |
-| **Rules** | The allow matrix, editable live. Every count and both views update; **Copy rules as JSON** gives the edited matrix to paste back into `layers.json`. |
-| **Trace breaks** | Steps through the rule breaks one at a time, naming the exact import. |
+`init` guesses layers from the top-level folders and from which folders import which. The guess is rough. Open `layers.json`, put the layers in order (entry points first, foundations last) and fix the allow matrix. `pip install .` adds a `code-strata` command if you prefer one.
 
-<p>
-  <picture>
-    <source media="(prefers-color-scheme: light)" srcset="docs/img/layers-light.png">
-    <img alt="Layers view with the list of layer pairs where rules break" src="docs/img/layers-dark.png" width="880">
-  </picture>
-</p>
+## The page
 
-![Rules panel: the allow matrix, with the break count at 12](docs/img/rules-dark.png)
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/img/hero-light.png">
+  <img alt="Rings view: six layers drawn as stacked rings, imports as thin grey arcs, the 14 breaking imports in lime" src="docs/img/hero-dark.png" width="880">
+</picture>
+
+The Rings tab opens first. Each ring is a layer and each dot is a component. Drag to rotate, hover a dot to light its imports, click to pin it. "Trace breaks" steps through the breaking imports and names each one.
+
+The Layers tab draws the same graph as rows. The list on the right groups the breaks by layer pair; click a pair to isolate it.
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/img/layers-light.png">
+  <img alt="Layers view with the breaks grouped by layer pair" src="docs/img/layers-dark.png" width="880">
+</picture>
+
+The Rules button opens the allow matrix. Clicking a cell allows or forbids that layer pair and every count updates, so you can see what a rule change would do before you change it. "Copy rules as JSON" gives you the edited matrix to paste back into `layers.json`.
+
+![The rules panel with the allow matrix](docs/img/rules-dark.png)
 
 ## How it works
 
-1. A **scanner** turns source into a neutral graph, `modules.json`:
-   `{"modules": {"pkg.mod": {"repo": "...", "imports": ["pkg.other"]}}, "unresolved": 1, ...}`.
-   Python uses `ast`; JS/TS uses regexes; Go uses `go list -json`.
-2. **Placement** assigns each module to a band by the first matching prefix rule in `layers.json`.
-   A module that matches no rule is an error, never a default.
-3. Every import between different bands is checked against the **allow matrix**; those not allowed
-   are the breaks. Same-band imports are always allowed.
+A scanner turns source into a plain graph, `modules.json`: `{"modules": {"pkg.mod": {"repo": "...", "imports": ["pkg.other"]}}, "unresolved": 0}`. Python uses `ast`, JS/TS uses regexes, Go uses `go list -json`. Anything that can write that file can feed `build --modules modules.json`.
 
-Config reference: [docs/config.md](docs/config.md). Any tool can produce `modules.json`; pass it
-with `build --modules modules.json`. The demo repo is generated by
-[`examples/generate_sample.py`](examples/generate_sample.py) and its counts are pinned by the tests.
+Placement maps each module to a layer with the first matching prefix rule in `layers.json`. A module that matches no rule is an error, not a default.
 
-## Limits (read before trusting a number)
+An import between two different layers is a break unless the allow matrix permits that pair. Imports inside one layer are always allowed.
 
-Static scanning sees written imports only. It misses dependency injection, reflection and string
-lookups, runtime plugin loading, and calls across services or processes. The page shows an
-**unresolved imports** count (imports that look first-party but match no module) so a weak scan
-is visible; external (third-party/stdlib) imports are counted in the scan summary and not drawn.
-Also:
+The config is documented in [docs/config.md](docs/config.md). The demo repo is written by [examples/generate_sample.py](examples/generate_sample.py), and the tests pin its counts.
 
-- Python: `if TYPE_CHECKING:` imports are skipped; imports inside functions count.
-- JS/TS: regex-based, not a parser. Whole-line comments are ignored; tsconfig `paths` are not
-  read (declare them under `aliases`).
-- Go: needs the `go` toolchain; test-only imports are not counted.
-- `init` is a guess from folder names and import direction. Treat the draft as a starting point.
+## What it cannot see
+
+Static scanning reads written imports. It does not see dependency injection, reflection, string lookups, plugins loaded at runtime, or calls between services. The page shows an unresolved count, which is the number of imports that look like your code but match no module, so a bad scan shows up as a high number. Third-party and standard-library imports are counted in the scan summary and left out of the drawing.
+
+- Python: imports under `if TYPE_CHECKING:` are skipped; imports inside functions count.
+- JS/TS: regex based, not a parser. Whole-line comments are skipped. tsconfig `paths` are not read; list them under `aliases`.
+- Go: needs the `go` toolchain. Imports that only tests use are not counted.
 
 ## Privacy
 
-Everything runs locally. Source is read from disk, nothing is uploaded, and the page makes no
-network requests (the two fonts are embedded). The page does contain your module names, so do not
-publish it for a private repo.
+It reads your source from disk and writes one file. Nothing is uploaded and the page makes no network requests; the two fonts are embedded. The page does contain your module names, so do not publish it for a private repo.
 
-## Claude Code
+## Development
 
-`skills/code-strata/SKILL.md` is a Claude Code skill; `.claude-plugin/plugin.json` lets you add
-this repo as a plugin so the agent can run init/build for you.
+```sh
+python3 -m unittest discover -s tests
+```
+
+[CONTRIBUTING.md](CONTRIBUTING.md) covers the sample repo, the screenshots and the recording. There is a Claude Code skill in `skills/code-strata/`.
 
 ## License
 
-MIT, see [LICENSE](LICENSE). Embedded fonts: Instrument Sans and IBM Plex Mono, SIL Open Font
-License 1.1 (licenses in `code_strata/fonts/`).
+MIT. The embedded fonts, Instrument Sans and IBM Plex Mono, are under the SIL Open Font License 1.1; their licenses are in `code_strata/fonts/`.

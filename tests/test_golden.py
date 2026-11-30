@@ -28,63 +28,69 @@ def sample_scan():
 class GoldenSample(unittest.TestCase):
     def test_scan_counts(self):
         _, res, _ = sample_scan()
-        self.assertEqual(len(res.modules), 151)
-        self.assertEqual(sum(len(m["imports"]) for m in res.modules.values()), 362)
-        self.assertEqual(res.external, 120)
+        self.assertEqual(len(res.modules), 148)
+        self.assertEqual(sum(len(m["imports"]) for m in res.modules.values()), 363)
+        self.assertEqual(res.external, 117)
         self.assertEqual(res.unresolved, 2)
         self.assertEqual(
             res.unresolved_examples,
-            ["parcel.shipping.labels -> parcel.legacy_billing.export", "parcel.tax.exemptions -> parcel.legacy_billing.rules"],
+            ["crumb.routing.tracking_sync -> crumb.old_van_tracker.sync", "crumb.vat.exempt -> crumb.legacy_vat.table"],
         )
 
     def test_type_checking_skipped_and_relative_resolved(self):
         _, res, _ = sample_scan()
-        self.assertNotIn("parcel.api.schemas", res.modules["parcel.orders.lifecycle"]["imports"])
-        self.assertIn("parcel.inventory.stock", res.modules["parcel.inventory.reservations"]["imports"])
+        self.assertNotIn("crumb.storefront.schemas", res.modules["crumb.orders.events"]["imports"])
+        self.assertIn("crumb.ovens.scheduler", res.modules["crumb.ovens.capacity"]["imports"])
 
     def test_breaks_by_band_pair(self):
         cfg, _, scan = sample_scan()
         data = core.build_data(scan, cfg)
-        self.assertEqual(data["viol"], 12)
-        self.assertEqual(data["tot"], 246)
+        self.assertEqual(data["viol"], 14)
+        self.assertEqual(data["tot"], 250)
         pairs = {(s, t): n for s, t, n in data["W"]}
         self.assertEqual(
             pairs,
             {
-                ("edge", "adapters"): 2,
                 ("domain", "adapters"): 2,
-                ("adapters", "edge"): 1,
-                ("workflows", "adapters"): 1,
+                ("services", "edge"): 2,
+                ("edge", "adapters"): 2,
                 ("domain", "services"): 1,
+                ("platform", "edge"): 1,
+                ("domain", "edge"): 1,
+                ("adapters", "edge"): 1,
                 ("adapters", "services"): 1,
-                ("services", "workflows"): 1,
-                ("platform", "services"): 1,
-                ("services", "edge"): 1,
+                ("workflows", "adapters"): 1,
+                ("workflows", "edge"): 1,
                 ("platform", "domain"): 1,
             },
         )
+
+    def test_cursed_module_is_imported_up_from_five_layers(self):
+        _, res, _ = sample_scan()
+        into = [m for m, v in res.modules.items() if "crumb.backoffice.session_ctx" in v["imports"]]
+        self.assertEqual(len(into), 5)
 
     def test_allowing_a_pair_removes_its_breaks(self):
         cfg, _, scan = sample_scan()
         allow = {**cfg.allow, "edge": [*cfg.allow["edge"], "adapters"]}
         data = core.build_data(scan, type(cfg)(**{**cfg.__dict__, "allow": allow}))
-        self.assertEqual(data["viol"], 10)
+        self.assertEqual(data["viol"], 12)
 
     def test_page_is_self_contained_and_neutral(self):
         cfg, _, scan = sample_scan()
         html = core.render(core.build_data(scan, cfg), cfg)
         self.assertNotIn("http://", html.replace("http://www.w3.org", ""))
         self.assertNotIn("<script src", html)
-        self.assertIn("Parcel (sample)", html)
+        self.assertIn("Crumb Wholesale (sample)", html)
 
     def test_hostile_names_cannot_inject(self):
         cfg, _, scan = sample_scan()
-        scan["modules"]["parcel.util.__DATA__</script><b>x"] = {"repo": "r", "imports": []}
+        scan["modules"]["crumb.util.__DATA__</script><b>x"] = {"repo": "r", "imports": []}
         cfg = type(cfg)(**{**cfg.__dict__, "name": "__DATA__ </script><i>"})
         html = core.render(core.build_data(scan, cfg), cfg)
         self.assertNotIn("</script><b>", html)
         self.assertNotIn("<i>", html)
-        self.assertIn("parcel.util.__DATA__\\u003c/script", html)
+        self.assertIn("crumb.util.__DATA__\\u003c/script", html)
 
     def test_unplaced_module_fails_loudly(self):
         cfg, _, scan = sample_scan()
@@ -133,8 +139,8 @@ class Config(unittest.TestCase):
 
     def test_placement_first_match_wins_on_dot_boundary(self):
         cfg = load(SAMPLE / "layers.json", "s")
-        self.assertEqual(cfg.band_of("parcel.db.session"), "adapters")
-        self.assertIsNone(cfg.band_of("parcel.dbx.session"))
+        self.assertEqual(cfg.band_of("crumb.pg.session"), "adapters")
+        self.assertIsNone(cfg.band_of("crumb.pgx.session"))
 
 
 class JavaScript(unittest.TestCase):
