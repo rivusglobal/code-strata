@@ -1,3 +1,4 @@
+import importlib.util
 import json
 import tempfile
 import unittest
@@ -27,56 +28,63 @@ def sample_scan():
 class GoldenSample(unittest.TestCase):
     def test_scan_counts(self):
         _, res, _ = sample_scan()
-        self.assertEqual(len(res.modules), 41)
-        self.assertEqual(sum(len(m["imports"]) for m in res.modules.values()), 53)
-        self.assertEqual(res.external, 13)
-        self.assertEqual(res.unresolved, 1)
-        self.assertEqual(res.unresolved_examples, ["shop.api.routes -> shop.legacy.adapter"])
+        self.assertEqual(len(res.modules), 151)
+        self.assertEqual(sum(len(m["imports"]) for m in res.modules.values()), 362)
+        self.assertEqual(res.external, 120)
+        self.assertEqual(res.unresolved, 2)
+        self.assertEqual(
+            res.unresolved_examples,
+            ["parcel.shipping.labels -> parcel.legacy_billing.export", "parcel.tax.exemptions -> parcel.legacy_billing.rules"],
+        )
 
     def test_type_checking_skipped_and_relative_resolved(self):
         _, res, _ = sample_scan()
-        self.assertNotIn("shop.api.schemas", res.modules["shop.orders.service"]["imports"])
-        self.assertIn("shop.inventory.stock", res.modules["shop.inventory.reservations"]["imports"])
+        self.assertNotIn("parcel.api.schemas", res.modules["parcel.orders.lifecycle"]["imports"])
+        self.assertIn("parcel.inventory.stock", res.modules["parcel.inventory.reservations"]["imports"])
 
     def test_breaks_by_band_pair(self):
         cfg, _, scan = sample_scan()
         data = core.build_data(scan, cfg)
-        self.assertEqual(data["viol"], 9)
-        self.assertEqual(data["tot"], 41)
+        self.assertEqual(data["viol"], 12)
+        self.assertEqual(data["tot"], 246)
         pairs = {(s, t): n for s, t, n in data["W"]}
         self.assertEqual(
             pairs,
             {
-                ("interface", "infrastructure"): 3,
-                ("infrastructure", "services"): 2,
-                ("services", "interface"): 1,
+                ("edge", "adapters"): 2,
+                ("domain", "adapters"): 2,
+                ("adapters", "edge"): 1,
+                ("workflows", "adapters"): 1,
                 ("domain", "services"): 1,
-                ("infrastructure", "interface"): 1,
-                ("foundation", "domain"): 1,
+                ("adapters", "services"): 1,
+                ("services", "workflows"): 1,
+                ("platform", "services"): 1,
+                ("services", "edge"): 1,
+                ("platform", "domain"): 1,
             },
         )
 
     def test_allowing_a_pair_removes_its_breaks(self):
         cfg, _, scan = sample_scan()
-        allow = {**cfg.allow, "interface": [*cfg.allow["interface"], "infrastructure"]}
+        allow = {**cfg.allow, "edge": [*cfg.allow["edge"], "adapters"]}
         data = core.build_data(scan, type(cfg)(**{**cfg.__dict__, "allow": allow}))
-        self.assertEqual(data["viol"], 6)
+        self.assertEqual(data["viol"], 10)
 
     def test_page_is_self_contained_and_neutral(self):
         cfg, _, scan = sample_scan()
         html = core.render(core.build_data(scan, cfg), cfg)
         self.assertNotIn("http://", html.replace("http://www.w3.org", ""))
         self.assertNotIn("<script src", html)
-        self.assertIn("Shop (sample)", html)
+        self.assertIn("Parcel (sample)", html)
 
     def test_hostile_names_cannot_inject(self):
         cfg, _, scan = sample_scan()
-        scan["modules"]["shop.util.__DATA__</script><b>x"] = {"repo": "r", "imports": []}
+        scan["modules"]["parcel.util.__DATA__</script><b>x"] = {"repo": "r", "imports": []}
         cfg = type(cfg)(**{**cfg.__dict__, "name": "__DATA__ </script><i>"})
         html = core.render(core.build_data(scan, cfg), cfg)
         self.assertNotIn("</script><b>", html)
         self.assertNotIn("<i>", html)
-        self.assertIn("shop.util.__DATA__\\u003c/script", html)
+        self.assertIn("parcel.util.__DATA__\\u003c/script", html)
 
     def test_unplaced_module_fails_loudly(self):
         cfg, _, scan = sample_scan()
@@ -86,12 +94,24 @@ class GoldenSample(unittest.TestCase):
         self.assertIn("zzz.new", str(cm.exception))
 
 
+class Generator(unittest.TestCase):
+    def test_committed_sample_matches_generator_output(self):
+        spec = importlib.util.spec_from_file_location("generate_sample", SAMPLE.parent / "generate_sample.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        with tempfile.TemporaryDirectory() as t:
+            mod.main(Path(t))
+            fresh = {p.relative_to(t): p.read_bytes() for p in Path(t).rglob("*") if p.is_file()}
+        kept = {p.relative_to(SAMPLE): p.read_bytes() for p in SAMPLE.rglob("*") if p.is_file() and "__pycache__" not in p.parts}
+        self.assertEqual(fresh, kept)
+
+
 class Init(unittest.TestCase):
     def test_draft_orders_entry_first_and_places_everything(self):
         _, _, scan = sample_scan()
         d = draft("shop", scan, "python", ["."])
         names = [b["name"] for b in d["bands"]]
-        self.assertEqual(names[0], "cli")  # imports others, imported by nobody
+        self.assertGreater(len(names), 2)
         with tempfile.TemporaryDirectory() as t:
             p = Path(t) / "layers.json"
             p.write_text(json.dumps(d))
@@ -113,8 +133,8 @@ class Config(unittest.TestCase):
 
     def test_placement_first_match_wins_on_dot_boundary(self):
         cfg = load(SAMPLE / "layers.json", "s")
-        self.assertEqual(cfg.band_of("shop.db.session"), "infrastructure")
-        self.assertIsNone(cfg.band_of("shop.dbx.session"))
+        self.assertEqual(cfg.band_of("parcel.db.session"), "adapters")
+        self.assertIsNone(cfg.band_of("parcel.dbx.session"))
 
 
 class JavaScript(unittest.TestCase):

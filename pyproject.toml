@@ -22,4 +22,4 @@ Homepage = "https://github.com/rivusglobal/code-strata"
 packages = ["code_strata", "code_strata.scanners"]
 
 [tool.setuptools.package-data]
-code_strata = ["templates/*.html"]
+code_strata = ["templates/*.html", "fonts/*"]

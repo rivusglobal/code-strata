@@ -6,7 +6,7 @@ import collections
 
 from .config import DEFAULT_EXCLUDE
 
-PALETTE = ["#FFAD66", "#B68AFF", "#55A6FF", "#F4CE70", "#55D9B0", "#FF7A90", "#7DD3FC", "#B7C7DF"]
+PALETTE = ["#B9D4F7", "#A3C4F1", "#8DB4EA", "#74A2E0", "#5F90D3", "#4B7DC2", "#3A68AA", "#2B5288"]
 MAX_BANDS = 8
 
 

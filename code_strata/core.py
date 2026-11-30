@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import collections
 import html as html_lib
+import base64
 import json
 import re
 from pathlib import Path
@@ -11,6 +12,8 @@ from pathlib import Path
 from .config import Config
 
 TEMPLATES = Path(__file__).parent / "templates"
+FONTS = Path(__file__).parent / "fonts"
+FACES = [("Instrument Sans", 400, "instrument-sans-latin-400-normal"), ("Instrument Sans", 600, "instrument-sans-latin-600-normal"), ("IBM Plex Mono", 400, "ibm-plex-mono-latin-400-normal"), ("IBM Plex Mono", 500, "ibm-plex-mono-latin-500-normal")]
 EXAMPLES = 3
 
 
@@ -105,6 +108,13 @@ def _fill(text: str, values: dict[str, str]) -> str:
     return re.sub(r"__[A-Z_]+__", lambda m: values.get(m.group(0), m.group(0)), text)
 
 
+def _font_css() -> str:
+    return "\n".join(
+        f"@font-face{{font-family:'{fam}';font-weight:{w};font-display:block;src:url(data:font/woff2;base64,{base64.b64encode((FONTS / (f + '.woff2')).read_bytes()).decode()}) format('woff2')}}"
+        for fam, w, f in FACES
+    )
+
+
 def _json_for_script(data: object) -> str:
     return json.dumps(data).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
 
@@ -117,6 +127,7 @@ def render(data: dict, cfg: Config) -> str:
         "__RULES_JS__": rules_js,
         "__COL__": _json_for_script(cfg.colors),
         "__NAME__": html_lib.escape(cfg.name),
+        "__FONTS__": _font_css(),
         "__DATA__": _json_for_script(data),
     }
 
@@ -127,5 +138,6 @@ def render(data: dict, cfg: Config) -> str:
         "__RINGS__": html_lib.escape(page("radial_template.html")),
         "__LAYERS__": html_lib.escape(page("layers_template.html")),
         "__NAME__": values["__NAME__"],
+        "__FONTS__": values["__FONTS__"],
     }
     return _fill((TEMPLATES / "combined_template.html").read_text(), frames)

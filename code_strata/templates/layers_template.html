@@ -5,68 +5,83 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>__NAME__ · Layers</title>
 <style>
-:root{--ink:#dfe8ff;--mut:#a3adc2;--red:#ff4d5e;--cy:#5fd3ff;--line:rgba(150,175,215,.22)}
+__FONTS__
+:root{--sans:"Instrument Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--ink:#E8ECEF;--mut:#7D8791;--red:#FF5A3C;--line:rgba(255,255,255,.1);--bg:#05070A;--vig:#0B1218;--panel:rgba(10,14,18,.82);--stage:#080B0F;--btnb:rgba(255,255,255,.22);--edge:130,150,170;--dust:#9DB4C8}
+:root[data-theme=light]{--ink:#14181C;--mut:#5C6670;--red:#D6381C;--line:rgba(0,0,0,.14);--bg:#F6F6F3;--vig:#FFFFFF;--panel:rgba(255,255,255,.92);--stage:#FFFFFF;--btnb:rgba(0,0,0,.28);--edge:80,92,108;--dust:#5C6670}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(900px 520px at 10% -8%,rgba(85,166,255,.16),transparent),radial-gradient(800px 520px at 100% 105%,rgba(182,138,255,.14),transparent),#070B14;color:var(--ink);font:13px/1.4 "Inter",system-ui,-apple-system,sans-serif}
-.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:auto minmax(0,1fr);gap:12px 14px;height:100%;padding:14px 16px}
-.top{grid-column:1/3;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:flex-start}
-h1{margin:0;font-size:12px;letter-spacing:.35em;text-transform:uppercase;font-weight:600;color:var(--cy)}
-.big{font-size:44px;font-weight:700;letter-spacing:-.03em;line-height:1;margin:4px 0 0;color:var(--red);cursor:pointer}
-.sub{color:var(--mut);margin:4px 0 0;max-width:330px;font-size:12px}
-.stats{display:flex;flex-wrap:wrap;max-width:560px;gap:6px 22px;align-self:center}
-.stat{border-left:2px solid rgba(150,175,215,.3);padding:0 0 0 9px}.stat b{display:block;font-size:19px;font-weight:700;letter-spacing:-.02em}.stat span{color:var(--mut);font-size:11px}
-.ctl{display:flex;flex-direction:column;gap:8px;flex:1;min-width:300px;align-self:center}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-button{font:inherit;color:var(--ink);background:rgba(95,211,255,.06);border:1px solid rgba(95,211,255,.25);border-radius:99px;padding:5px 14px;cursor:pointer;backdrop-filter:blur(6px)}
-button[aria-pressed=true]{background:rgba(95,211,255,.25);border-color:var(--cy)}
-input[type=search]{font:inherit;color:var(--ink);background:rgba(95,211,255,.06);border:1px solid rgba(95,211,255,.25);border-radius:99px;padding:5px 14px;min-width:220px}
-.key{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--mut);font-size:12px}.key div{cursor:pointer;user-select:none}.key div.off{opacity:.35;text-decoration:line-through}.key div:hover{color:var(--ink)}
-.key i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
-.stage{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:rgba(7,11,20,.55)}
-canvas{touch-action:none;position:absolute;inset:0;width:100%;height:100%;cursor:grab}canvas.drag{cursor:grabbing}
-.hint{position:absolute;left:12px;bottom:8px;color:var(--mut);font-size:11.5px;pointer-events:none}
-aside{overflow:auto;padding:16px;border-radius:14px;background:linear-gradient(160deg,rgba(24,36,68,.62),rgba(10,16,34,.5));border:1px solid var(--line);box-shadow:0 20px 60px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.05);backdrop-filter:blur(18px)}
-aside h2{margin:0 0 2px;font-size:16px;word-break:break-word}aside h3{margin:14px 0 4px;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--mut)}
-aside ul{list-style:none;margin:0;padding:0}aside li{font:11.5px ui-monospace,Menlo,monospace;padding:2px 0;word-break:break-all}
-aside li.pair{cursor:pointer;font:12px Inter,sans-serif;padding:4px 6px;border-radius:6px;display:flex;justify-content:space-between}aside li.pair:hover,aside li.pair.on{background:rgba(255,77,94,.14)}
-.mods{font:11px ui-monospace,Menlo,monospace;word-break:break-all;max-height:200px;overflow:auto;border:1px solid rgba(150,175,215,.2);border-radius:8px;padding:6px}
-.ex{display:block;color:var(--mut);font:10.5px ui-monospace,Menlo,monospace;word-break:break-all}
+button{font:500 12px var(--mono);color:var(--ink);background:transparent;border:1px solid var(--btnb);border-radius:3px;padding:6px 10px;cursor:pointer}
+button:hover{border-color:var(--ink)}button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input[type=search]{font:400 12px var(--mono);color:var(--ink);background:transparent;border:1px solid var(--btnb);border-radius:3px;padding:6px 10px;min-width:220px}
+input[type=range]{accent-color:var(--ink)}
 .bad{color:var(--red)}
-@media (max-width:900px){.app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 60vh auto}.top{grid-column:1}.stats{grid-template-columns:repeat(3,auto)}}
+.big{font:400 72px/1 var(--mono);letter-spacing:-.05em;color:var(--red);margin:0;cursor:pointer}
+.key div{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font:400 12px var(--mono);color:var(--mut);cursor:pointer;user-select:none}
+.key div span{color:var(--ink)}.key div em{margin-left:auto;font-style:normal}.key div.off{opacity:.35;text-decoration:line-through}
+.key i{display:inline-block;width:18px;height:8px;border:1.5px solid;border-radius:50%;flex:none}
+aside h2{margin:0 0 2px;font:600 16px var(--sans);word-break:break-word}aside h3{margin:16px 0 4px;font:500 11px var(--mono);color:var(--mut)}
+aside ul{list-style:none;margin:0;padding:0}aside li{font:400 11.5px var(--mono);padding:2px 0;word-break:break-all}
+aside li.pair{cursor:pointer;font:400 12px var(--mono);padding:5px 6px;border-radius:3px;display:flex;justify-content:space-between}aside li.pair:hover,aside li.pair.on{background:rgba(255,255,255,.07)}
+.ex{display:block;color:var(--mut);font:400 10.5px var(--mono);word-break:break-all}
+.mods{font:400 11px var(--mono);word-break:break-all;max-height:200px;overflow:auto;border:1px solid var(--line);border-radius:3px;padding:6px}
+#banner{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);z-index:5;display:none;padding:8px 14px;border-radius:3px;background:var(--panel);border:1px solid var(--red);color:var(--ink);font:500 13px var(--mono);white-space:nowrap;pointer-events:none}
+#banner b{color:var(--red);margin-right:12px;font-weight:500}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:14px/1.45 var(--sans)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 330px;grid-template-rows:auto minmax(0,1fr);gap:16px 20px;height:100%;padding:22px 26px 20px}
+.top{grid-column:1/3;display:flex;flex-wrap:wrap;gap:12px 40px;align-items:flex-start}
+h1{margin:0 0 12px;font:600 15px var(--sans);color:var(--mut)}
+.big{font-size:56px}
+.sub{color:var(--mut);margin:8px 0 0;max-width:300px;font-size:13px}
+.stats{display:flex;flex-wrap:wrap;max-width:520px;gap:10px 28px;align-self:flex-end}
+.stat{border-top:1px solid var(--line);padding:6px 0 0;min-width:78px}.stat b{display:block;font:400 22px var(--mono);letter-spacing:-.03em}.stat span{color:var(--mut);font-size:12px}
+.ctl{display:flex;flex-direction:column;gap:12px;flex:1;min-width:300px;align-self:flex-end}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.key{display:flex;flex-wrap:wrap;gap:0 22px}.key div{border-bottom:0;padding:3px 0}
+.stage{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:6px;background:var(--stage)}
+canvas{touch-action:none;position:absolute;inset:0;width:100%;height:100%;cursor:grab}canvas.drag{cursor:grabbing}
+.hint{position:absolute;right:14px;top:10px;color:var(--mut);font:400 11px var(--mono);pointer-events:none}
+aside{overflow:auto;padding:18px;border-radius:6px;background:var(--panel);border:1px solid var(--line)}
+@media (max-width:900px){.hint{display:none}.app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 60vh auto}.top{grid-column:1}}
 </style>
 </head>
 <body>
 <div class="app">
  <header class="top">
-  <div><h1>__NAME__ · Layers</h1><div class="big" id="viol" title="click to trace each rule break"></div><p class="sub" id="sub"></p></div>
+  <div><h1>__NAME__</h1><div class="big" id="viol" title="click to trace each rule break"></div><p class="sub" id="sub"></p></div>
   <div class="stats" id="stats"></div>
   <div class="ctl">
-   <div class="row"><button id="mA" aria-pressed="true">All imports</button><button id="mB" aria-pressed="false">Rule breaks only</button><button id="rs">Fit all</button><button id="trace">Trace breaks</button><button id="rulesBtn">Rules</button><input id="q" type="search" placeholder="search component or module" aria-label="search"></div>
+   <div class="row"><button id="mA" aria-pressed="true">All imports</button><button id="mB" aria-pressed="false">Breaks only</button><button id="trace">Trace breaks</button><button id="rs">Fit all</button><button id="rulesBtn">Rules</button><input id="q" type="search" placeholder="search component or module" aria-label="search"></div>
    <div class="key" id="key"></div>
   </div>
  </header>
  <main class="stage"><canvas id="c"></canvas><div class="hint">scroll to move &middot; pinch or &#8984;/ctrl + scroll to zoom &middot; drag to pan &middot; hover a box to trace its imports &middot; click to pin</div></main>
  <aside id="side"></aside>
 </div>
+<div id="banner"></div>
 __RULES_HTML__
 <script>
 const G = __DATA__;
-const COL = __COL__;
+const COL0 = __COL__, COL = {...COL0};
+const T = {ink: "#fff", edge: "130,150,170", glow: true};
+function applyTheme(t) { const light = t === "light"; document.documentElement.dataset.theme = t; T.glow = !light; T.ink = light ? "#14181C" : "#fff"; T.edge = light ? "80,92,108" : "130,150,170";
+  Object.keys(COL0).forEach(b => { const h = COL0[b], m = n => Math.round(parseInt(h.slice(n, n + 2), 16) * (light ? .62 : 1)).toString(16).padStart(2, "0"); COL[b] = "#" + m(1) + m(3) + m(5); }); const k = document.getElementById("key"); if (k) k.querySelectorAll("i").forEach((i, j) => { i.style.borderColor = COL[ORDER[j]]; }); }
+addEventListener("message", ev => { if (ev.data && ev.data.theme) applyTheme(ev.data.theme); });
 let pairSel = null, query = "", traceE = null, traceT = null, traceI = 0, traceN = 0;
 const ORDER = G.order, cv = document.getElementById("c"), ctx = cv.getContext("2d");
 const byId = Object.fromEntries(G.nodes.map(n => [n.id, n]));
 const out = {}, inn = {};
 G.edges.forEach(e => { (out[e.s] = out[e.s] || []).push(e); (inn[e.t] = inn[e.t] || []).push(e); });
 document.getElementById("viol").textContent = G.viol.toLocaleString();
-document.getElementById("sub").textContent = `imports break the layer rule, out of ${G.tot.toLocaleString()} cross-layer imports across ${G.modules.toLocaleString()} modules. Imports should run downward; red arcs run upward, against the rule.`;
+document.getElementById("sub").textContent = `imports break the layer rules, out of ${G.tot.toLocaleString()} between layers. Imports should run downward; red runs upward.`;
 const pct = G.tot ? (100 * G.viol / G.tot).toFixed(1) : "0";
 document.getElementById("stats").innerHTML = [["modules", G.modules], ["components", G.comps], ["cross-layer imports", G.tot], ["break share", pct + "%"], ["split across layers", G.splits], ["unresolved imports", G.unresolved]]
   .map(([k, v]) => `<div class="stat"><b>${typeof v === "number" ? v.toLocaleString() : v}</b><span>${k}</span></div>`).join("");
-document.getElementById("key").innerHTML = ORDER.map(b => `<div data-b="${b}" title="click to show or hide this layer"><i style="background:${COL[b]}"></i>${b} &middot; ${G.bandN[b].toLocaleString()} modules</div>`).join("");
+document.getElementById("key").innerHTML = ORDER.map(b => `<div data-b="${b}" title="click to show or hide"><i style="color:${COL0[b]};border-color:${COL0[b]}"></i><span>${b}</span><em>${G.bandN[b].toLocaleString()}</em></div>`).join("");
 // layout: one row per layer (wrapped when long); order inside a row by neighbour average to cut crossings
 const NH = 28, GAP = 12, MAXW = 1100, ROWGAP = 30, LAYGAP = 90;
-ctx.font = "600 12px ui-monospace,Menlo,monospace";
+ctx.font = "500 12px IBM Plex Mono,monospace";
 G.nodes.forEach(n => { n.label = n.c + "  " + n.files; n.w = ctx.measureText(n.label).width + 22; });
+const remeasure = () => { ctx.font = "500 12px IBM Plex Mono,monospace"; G.nodes.forEach(n => { n.w = ctx.measureText(n.label).width + 22; }); place(); fit(); };
+document.fonts.load("500 12px 'IBM Plex Mono'").then(remeasure);
 const rows = Object.fromEntries(ORDER.map(b => [b, G.nodes.filter(n => n.band === b).sort((a, b) => b.files - a.files)]));
 function place() {
   let y = 0;
@@ -102,26 +117,29 @@ function shown() {
 }
 let es = shown(); const refresh = () => { es = shown(); side(); };
 side();
-function frame() {
+function frame(now) {
   const f = pin || hover, mx = Math.max(1, ...es.map(e => e.n));
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
   ctx.setTransform(k * dpr, 0, 0, k * dpr, tx * dpr, ty * dpr); ctx.lineCap = "round";
   const b0 = bounds(), pad = 80, hiBands = new Set(); if (f) hiBands.add(byId[f].band); if (traceE) { hiBands.add(byId[traceE.s].band); hiBands.add(byId[traceE.t].band); }
   ORDER.filter(b => !off.has(b)).forEach(b => { const r = rows[b]; if (!r.length) return;
     ctx.fillStyle = COL[b] + (hiBands.has(b) ? "30" : "10"); ctx.fillRect(b0.x0 - pad, r.top - 24, b0.x1 - b0.x0 + 2 * pad, r.bottom - r.top + 48);
-    ctx.fillStyle = COL[b]; ctx.font = "700 15px Inter,sans-serif"; ctx.textAlign = "left"; ctx.fillText(b.toUpperCase() + "  \u00b7  " + G.bandN[b].toLocaleString() + " modules", b0.x0 - pad + 14, r.top - 6); });
+    ctx.fillStyle = COL[b]; ctx.font = "700 15px 'Instrument Sans',system-ui,sans-serif"; ctx.textAlign = "left"; ctx.fillText(b.toUpperCase() + "  \u00b7  " + G.bandN[b].toLocaleString() + " modules", b0.x0 - pad + 14, r.top - 6); });
   es.forEach(e => {
     const a = byId[e.s], b = byId[e.t], down = b.y > a.y, ay = a.y + (down ? NH / 2 : -NH / 2), by = b.y + (down ? -NH / 2 : NH / 2), d = Math.max(50, Math.abs(by - ay) * .45) * (down ? 1 : -1);
-    const dim = f && e.s !== f && e.t !== f ? .07 : 1, col = e.up ? "255,59,76" : "150,175,215";
+    const dim = f && e.s !== f && e.t !== f ? .07 : 1, col = e.up ? "255,59,76" : T.edge;
     ctx.beginPath(); ctx.moveTo(a.x, ay); ctx.bezierCurveTo(a.x, ay + d, b.x, by - d, b.x, by);
-    ctx.strokeStyle = `rgba(${col},${traceE ? 1 : (e.up ? .65 : .12) * dim * (f ? 1.6 : 1)})`; ctx.lineWidth = (.8 + 2.6 * Math.sqrt(e.n / mx)) / Math.max(1, k * .9) * (traceE ? 2.5 : 1); ctx.stroke();
+    if (e.up && T.glow) { ctx.shadowColor = "#FF5A3C"; ctx.shadowBlur = (traceE ? 24 : 8) * (.75 + .25 * Math.sin(now / 380)); }
+    ctx.strokeStyle = `rgba(${col},${traceE ? 1 : (e.up ? .95 : .12) * dim * (f ? 1.6 : 1)})`; ctx.lineWidth = (.8 + 2.6 * Math.sqrt(e.n / mx)) / Math.max(1, k * .9) * (traceE ? 2.5 : 1); ctx.stroke(); ctx.shadowBlur = 0;
+    if (e.up) { const u = ((now / (traceE ? 1500 : 2600)) + (e.s.length + e.t.length) * .071) % 1, v = 1 - u; const bx = v * v * v * a.x + 3 * v * v * u * a.x + 3 * v * u * u * b.x + u * u * u * b.x, bY = v * v * v * ay + 3 * v * v * u * (ay + d) + 3 * v * u * u * (by - d) + u * u * u * by;
+      ctx.fillStyle = "#FFD9CF"; if (T.glow) { ctx.shadowColor = "#FF5A3C"; ctx.shadowBlur = 12; } ctx.beginPath(); ctx.arc(bx, bY, (traceE ? 5 : 3) / Math.max(1, k * .8), 0, 7); ctx.fill(); ctx.shadowBlur = 0; }
   });
   const touch = new Set(); if (pairSel) es.forEach(e => { touch.add(e.s); touch.add(e.t); }); if (traceE) { touch.add(traceE.s); touch.add(traceE.t); } if (f) { touch.add(f); [...(out[f] || []), ...(inn[f] || [])].forEach(e => { touch.add(e.s); touch.add(e.t); }); }
   G.nodes.filter(n => !off.has(n.band)).forEach(n => { const lit = !(f || traceE || pairSel) || touch.has(n.id), c = COL[n.band];
     ctx.globalAlpha = lit ? 1 : .2; ctx.beginPath(); ctx.roundRect(n.x - n.w / 2, n.y - NH / 2, n.w, NH, 7);
     ctx.fillStyle = c + "33"; ctx.fill(); const hit = query && (n.id.toLowerCase().includes(query) || n.mods.some(m => m.toLowerCase().includes(query))); if (hit) { ctx.fillStyle = "#F4CE70" + "55"; ctx.fill(); } ctx.strokeStyle = c; ctx.lineWidth = (n.id === f ? 3 : 1.5) / Math.max(1, k * .8);
     ctx.stroke();
-    ctx.fillStyle = "#fff"; ctx.font = "600 12px ui-monospace,Menlo,monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(n.c, n.x - (String(n.files).length * 3.5 + 3), n.y + 1);
+    ctx.fillStyle = T.ink; ctx.font = "500 12px 'IBM Plex Mono',monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(n.c, n.x - (String(n.files).length * 3.5 + 3), n.y + 1);
     ctx.fillStyle = c; ctx.textAlign = "right"; ctx.fillText(n.files, n.x + n.w / 2 - 8, n.y + 1); ctx.textBaseline = "alphabetic"; });
   ctx.globalAlpha = 1; requestAnimationFrame(frame);
 }
@@ -150,13 +168,13 @@ function side() {
   el.innerHTML = `<h2>${esc(n.c)}</h2><div style="color:${COL[n.band]}">${n.band} layer &middot; ${n.files} modules &middot; ${n.repo}${n.split.length ? `<br>rest of this package lives in: ${n.split.join(", ")}` : ""}</div><h3>modules</h3><div class="mods">${n.mods.map(esc).join("<br>")}</div><h3>imports</h3>${ls(out[f], "t", "")}<h3>imported by</h3>${ls(inn[f], "s", "")}${pin ? '<h3 style="color:var(--cy)">pinned <button data-unpin style="margin-left:8px;padding:1px 10px">release</button></h3>' : '<h3 style="color:var(--cy)">click to pin</h3>'}`;
 }
 const $ = id => document.getElementById(id);
-function stopTrace() { clearInterval(traceT); traceT = null; traceE = null; $("trace").setAttribute("aria-pressed", false); refresh(); }
+function stopTrace() { clearInterval(traceT); traceT = null; traceE = null; $("banner").style.display = "none"; $("trace").setAttribute("aria-pressed", false); refresh(); }
 function startTrace() {
   pairSel = null;
   const L = G.edges.filter(e => e.up && !off.has(byId[e.s].band) && !off.has(byId[e.t].band)).sort((a, b) => b.n - a.n).slice(0, 60);
   if (!L.length) return; let i = 0; pin = null; $("trace").setAttribute("aria-pressed", true);
-  const step = () => { traceE = L[i % L.length]; traceI = (i++ % L.length) + 1; traceN = L.length; es = shown(); side(); };
-  step(); traceT = setInterval(step, 1100);
+  const step = () => { traceE = L[i % L.length]; traceI = (i++ % L.length) + 1; traceN = L.length; es = shown(); side(); $("banner").style.display = "block"; $("banner").innerHTML = `<b>BREAK ${traceI}/${traceN}</b>${esc((traceE.ex[0] || "").replace(" -> ", "  →  "))}`; };
+  step(); traceT = setInterval(step, 1800);
 }
 const toggleTrace = () => traceT ? stopTrace() : startTrace();
 $("trace").onclick = toggleTrace; $("viol").onclick = toggleTrace; $("viol").style.cursor = "pointer"; $("viol").title = "click to trace each rule break";

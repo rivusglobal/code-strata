@@ -1,5 +1,5 @@
 {
-  "name": "Shop (sample)",
+  "name": "Parcel (sample)",
   "language": "python",
   "roots": [
     "."
@@ -8,98 +8,184 @@
   "component_depth": 2,
   "bands": [
     {
-      "name": "interface",
-      "color": "#FFAD66"
+      "name": "edge",
+      "color": "#8CFF7A"
+    },
+    {
+      "name": "workflows",
+      "color": "#52F0A4"
     },
     {
       "name": "services",
-      "color": "#B68AFF"
+      "color": "#3EDDD2"
     },
     {
       "name": "domain",
-      "color": "#55A6FF"
+      "color": "#3DBEFF"
     },
     {
-      "name": "infrastructure",
-      "color": "#55D9B0"
+      "name": "adapters",
+      "color": "#4C98FF"
     },
     {
-      "name": "foundation",
-      "color": "#B7C7DF"
+      "name": "platform",
+      "color": "#6E86FF"
     }
   ],
   "allow": {
-    "interface": [
+    "edge": [
+      "workflows",
       "services",
       "domain",
-      "foundation"
+      "platform"
+    ],
+    "workflows": [
+      "services",
+      "domain",
+      "platform"
     ],
     "services": [
       "domain",
-      "infrastructure",
-      "foundation"
+      "adapters",
+      "platform"
     ],
     "domain": [
-      "foundation"
+      "platform"
     ],
-    "infrastructure": [
+    "adapters": [
       "domain",
-      "foundation"
+      "platform"
     ],
-    "foundation": []
+    "platform": []
   },
   "place": [
     {
-      "prefix": "shop.cli",
-      "band": "interface"
-    },
-    {
-      "prefix": "shop.api",
-      "band": "interface"
-    },
-    {
-      "prefix": "shop.orders",
+      "prefix": "parcel.accounts",
       "band": "services"
     },
     {
-      "prefix": "shop.billing",
-      "band": "services"
+      "prefix": "parcel.admin",
+      "band": "edge"
     },
     {
-      "prefix": "shop.inventory",
-      "band": "services"
+      "prefix": "parcel.api",
+      "band": "edge"
     },
     {
-      "prefix": "shop.accounts",
-      "band": "services"
+      "prefix": "parcel.auth_tokens",
+      "band": "platform"
     },
     {
-      "prefix": "shop.models",
+      "prefix": "parcel.cache",
+      "band": "adapters"
+    },
+    {
+      "prefix": "parcel.carrier_http",
+      "band": "adapters"
+    },
+    {
+      "prefix": "parcel.carriers",
       "band": "domain"
     },
     {
-      "prefix": "shop.db",
-      "band": "infrastructure"
+      "prefix": "parcel.catalog",
+      "band": "domain"
     },
     {
-      "prefix": "shop.cache",
-      "band": "infrastructure"
+      "prefix": "parcel.checkout",
+      "band": "workflows"
     },
     {
-      "prefix": "shop.mail",
-      "band": "infrastructure"
+      "prefix": "parcel.cli",
+      "band": "edge"
     },
     {
-      "prefix": "shop.config",
-      "band": "foundation"
+      "prefix": "parcel.config",
+      "band": "platform"
     },
     {
-      "prefix": "shop.util",
-      "band": "foundation"
+      "prefix": "parcel.customers",
+      "band": "domain"
     },
     {
-      "prefix": "shop.log",
-      "band": "foundation"
+      "prefix": "parcel.db",
+      "band": "adapters"
+    },
+    {
+      "prefix": "parcel.fulfilment",
+      "band": "workflows"
+    },
+    {
+      "prefix": "parcel.inventory",
+      "band": "services"
+    },
+    {
+      "prefix": "parcel.logging",
+      "band": "platform"
+    },
+    {
+      "prefix": "parcel.mailer",
+      "band": "adapters"
+    },
+    {
+      "prefix": "parcel.metrics",
+      "band": "platform"
+    },
+    {
+      "prefix": "parcel.notifications",
+      "band": "services"
+    },
+    {
+      "prefix": "parcel.onboarding",
+      "band": "workflows"
+    },
+    {
+      "prefix": "parcel.orders",
+      "band": "domain"
+    },
+    {
+      "prefix": "parcel.payments",
+      "band": "domain"
+    },
+    {
+      "prefix": "parcel.payments_gateway",
+      "band": "adapters"
+    },
+    {
+      "prefix": "parcel.pricing",
+      "band": "services"
+    },
+    {
+      "prefix": "parcel.queue",
+      "band": "adapters"
+    },
+    {
+      "prefix": "parcel.returns",
+      "band": "workflows"
+    },
+    {
+      "prefix": "parcel.search",
+      "band": "services"
+    },
+    {
+      "prefix": "parcel.shipping",
+      "band": "services"
+    },
+    {
+      "prefix": "parcel.storage",
+      "band": "adapters"
+    },
+    {
+      "prefix": "parcel.tax",
+      "band": "services"
+    },
+    {
+      "prefix": "parcel.util",
+      "band": "platform"
+    },
+    {
+      "prefix": "parcel.webhooks",
+      "band": "edge"
     }
   ]
 }
