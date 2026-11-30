@@ -117,6 +117,14 @@ class RealExample(unittest.TestCase):
         })
 
 
+    def test_django_example_numbers(self):
+        cfg = load(REAL.parent / "django" / "layers.json", "django")
+        scan = json.loads((REAL.parent / "django" / "modules.json").read_text())
+        data = core.build_data(scan, cfg)
+        self.assertEqual((len(scan["modules"]), data["tot"], data["viol"], scan["unresolved"]), (739, 1657, 63, 0))
+        self.assertEqual({(s, t): n for s, t, n in data["W"]}[("contrib apps", "tooling")], 14)
+
+
 class Generator(unittest.TestCase):
     def test_committed_sample_matches_generator_output(self):
         spec = importlib.util.spec_from_file_location("generate_sample", SAMPLE.parent / "generate_sample.py")
