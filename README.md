@@ -69,7 +69,7 @@ The config is documented in [docs/config.md](docs/config.md). The demo repo is w
 Static scanning reads written imports. It does not see dependency injection, reflection, string lookups, plugins loaded at runtime, or calls between services. The page shows an unresolved count, which is the number of imports that look like your code but match no module, so a bad scan shows up as a high number. Third-party and standard-library imports are counted in the scan summary and left out of the drawing.
 
 - Python: imports under `if TYPE_CHECKING:` are skipped; imports inside functions count.
-- JS/TS: regex based, not a parser. Whole-line comments are skipped. tsconfig `paths` are not read; list them under `aliases`.
+- JS/TS: regex based, not a parser. Whole-line comments are skipped. `compilerOptions.paths` entries ending in `*` in the root tsconfig.json are read as aliases (comments and trailing commas are fine). `extends`, exact entries and `baseUrl`-only imports are not; list those under `aliases`.
 - Go: needs the `go` toolchain. Imports that only tests use are not counted.
 
 ## Privacy

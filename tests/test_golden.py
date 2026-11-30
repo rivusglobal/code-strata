@@ -188,6 +188,25 @@ class JavaScript(unittest.TestCase):
         self.assertEqual(res.modules["src.ui.app"]["imports"], ["src.lib", "src.lib.g"])
         self.assertEqual((res.external, res.unresolved), (1, 1))
 
+    def test_tsconfig_paths_become_aliases_and_layers_json_wins(self):
+        tsconfig = (
+            '{\n  // comment with "quotes"\n  "$schema": "https://json.schemastore.org/tsconfig",\n'
+            '  "compilerOptions": {\n    "baseUrl": ".",\n    /* block */\n'
+            '    "paths": {"@/*": ["./src/*"], "~lib/*": ["src/lib/*",], "exact": ["src/lib/g"]},\n  },\n}\n'
+        )
+        with tempfile.TemporaryDirectory() as t:
+            r = Path(t)
+            (r / "src/ui").mkdir(parents=True)
+            (r / "src/lib").mkdir()
+            (r / "tsconfig.json").write_text(tsconfig)
+            (r / "src/ui/app.ts").write_text("import g from '@/lib/g';\nimport f from '~lib/f';\nimport x from 'react';\n")
+            (r / "src/lib/g.ts").write_text("export default 1;\n")
+            (r / "src/lib/f.ts").write_text("export default 2;\n")
+            self.assertEqual(javascript.tsconfig_aliases(r), {"@/": "src", "~lib/": "src/lib"})
+            res = javascript.scan(r, [], ["."], {})
+        self.assertEqual(res.modules["src.ui.app"]["imports"], ["src.lib.f", "src.lib.g"])
+        self.assertEqual((res.external, res.unresolved), (1, 0))
+
 
 class Go(unittest.TestCase):
     LISTING = (
