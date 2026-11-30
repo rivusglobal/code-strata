@@ -28,6 +28,8 @@ python3 -m code_strata build /path/to/repo --out strata.html
 
 `init` guesses layers from the top-level folders and from which folders import which. The guess is rough. Open `layers.json`, put the layers in order (entry points first, foundations last) and fix the allow matrix. `pip install .` adds a `code-strata` command if you prefer one.
 
+To use it as a CI check, add `--max-breaks N`: the page is still written, and the command exits 1 when more than N imports break the rules.
+
 ## The page
 
 <picture>
