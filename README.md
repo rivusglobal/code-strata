@@ -6,9 +6,9 @@ You describe the layers in a small JSON file. code-strata reads your imports, pu
 
 [Live demo](https://rivusglobal.github.io/code-strata/)
 
-![Screen recording of the demo page: a ring view with 14 highlighted imports, one module pinned to show where they come from, then the rules panel with the count dropping](docs/img/tour.gif)
+![Screen recording of the page built from Django: eight layers as 3D rings, rotated, viewed from the top and side, the breaking imports traced, one package pinned, then two layer pairs allowed in the rules panel](examples/django/tour.gif)
 
-The recording is the demo page opened on a generated fake repo (148 modules, 6 layers, 14 planted breaks). [mp4](docs/img/tour.mp4), [webm](docs/img/tour.webm).
+The recording is the page built from [django/django](https://github.com/django/django) (739 modules) with a layers.json written by hand: 8 layers, 63 imports that cross the rules I wrote. The config, the numbers and what the scan misses are in [examples/django](examples/django). [mp4](examples/django/tour.mp4).
 
 ## Quickstart
 
@@ -50,9 +50,9 @@ The Rules button opens the allow matrix. Clicking a cell allows or forbids that 
 
 ![The rules panel with the allow matrix](docs/img/rules-dark.png)
 
-## On a real project
+## On real projects
 
-[examples/real](examples/real) maps Flask with a layers.json written by hand: 24 modules, 5 layers, 6 imports that cross the rules I wrote, and what the scan misses.
+[examples/django](examples/django) maps Django (739 modules, 8 layers, 63 imports across the rules I wrote). [examples/real](examples/real) maps Flask (24 modules, 5 layers, 6 imports). Each has the hand-written layers.json, the commit it was run on, and what the scan misses.
 
 ## How it works
 

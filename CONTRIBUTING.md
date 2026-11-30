@@ -10,5 +10,6 @@
   run `node tools/capture.mjs docs/index.html docs/img` (clicks through the page, fails if a check
   breaks), then `node tools/record.mjs docs/index.html /tmp/frames` and `tools/encode.sh /tmp/frames docs/img`
   for the tour (needs Chrome, ffmpeg, gifski).
-- The demo page, README images and recording come from `examples/sample` only. `examples/real` is the one
-  place a third-party project appears, as module names and counts only, with its repo and commit cited.
+- The Pages demo and the README stills come from `examples/sample`; the README recording comes from `examples/django`. `examples/real` and `examples/django` are the
+  only places a third-party project appears, as module names and counts only, with its repo and commit cited.
+- The Django recording: `python -m code_strata build <django checkout> --config examples/django/layers.json --out examples/django/strata.html`, then `node tools/record.mjs examples/django/strata.html /tmp/frames 20 tools/story-django.mjs`.

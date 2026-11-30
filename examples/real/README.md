@@ -6,10 +6,10 @@ nothing of its source is copied here, only module names and the import graph bet
 
 - [layers.json](layers.json): the rules I wrote
 - [strata.html](strata.html): the generated page, self-contained
-- [layers-dark.png](layers-dark.png): a still of its Layers tab
+- [rings-dark.png](rings-dark.png): a still of its Rings view
 - [modules.json](modules.json): the scanned graph, so the numbers below can be rebuilt without Flask
 
-![Layers tab for Flask: five layers, six highlighted imports](layers-dark.png)
+![Rings view for Flask: five layers, six highlighted imports](rings-dark.png)
 
 ## What the layers claim
 

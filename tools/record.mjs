@@ -1,5 +1,5 @@
 // Scripted tour of a built page -> numbered JPEG frames at a fixed fps (then encode with tools/encode.sh).
-// usage: node tools/record.mjs page.html frames_dir [fps]
+// usage: node tools/record.mjs page.html frames_dir [fps] [story.mjs]   (default story: the sample tour)
 import { mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { resolve, join } from "node:path";
 import { launch, sleep } from "./cdp.mjs";
@@ -47,25 +47,30 @@ const where = async (frame, sel) => { const r = JSON.parse(await c.ev(`(() => { 
 const go = async (frame, sel, ms = 700) => { const [x, y] = await where(frame, sel); await move(x, y, ms); return [x, y]; };
 
 const node = async id => JSON.parse(await c.ev(`(() => { const f = document.getElementById("rings"), o = f.getBoundingClientRect(), n = f.contentWindow.eval('byId["${id}"]'); return JSON.stringify([o.left + n.sx, o.top + n.sy]); })()`));
-await fade(0); await sleep(500);
-await say("14 imports run against the layer rules.");
-await sleep(2800); await say("");
-await move(760, 430, 700); await press(); await move(940, 455, 1500, true); await release();
-await sleep(400);
-await say("One module in the top layer is imported from five lower layers.");
-const [nx, ny] = await node("crumb.backoffice -> edge"); await move(nx, ny, 1100); await click(); await sleep(2400);
-await say(""); await click();
-await go("rings", "#trace", 700); await click(); await sleep(3300); await click();
-await go("rings", "#trace", 10);
-await move(124, 24, 700); await click(); await sleep(1700);
-await say("Allow those pairs and the count falls.");
-await go("layers", "#rulesBtn", 700); await click(); await sleep(700);
-await go("layers", '#rTbl button[data-a=workflows][data-b=edge]', 700); await click(); await sleep(900);
-await go("layers", '#rTbl button[data-a=services][data-b=edge]', 450); await click(); await sleep(1100);
-await go("layers", '#rTbl button[data-a=domain][data-b=edge]', 450); await click(); await sleep(1500);
-await say("code-strata");
-await sleep(1200);
-await say("");
+const story = process.argv[5]
+  ? (await import(resolve(process.argv[5]))).default
+  : async () => {
+  await fade(0); await sleep(500);
+  await say("14 imports run against the layer rules.");
+  await sleep(2800); await say("");
+  await move(760, 430, 700); await press(); await move(940, 455, 1500, true); await release();
+  await sleep(400);
+  await say("One module in the top layer is imported from five lower layers.");
+  const [nx, ny] = await node("crumb.backoffice -> edge"); await move(nx, ny, 1100); await click(); await sleep(2400);
+  await say(""); await click();
+  await go("rings", "#trace", 700); await click(); await sleep(3300); await click();
+  await go("rings", "#trace", 10);
+  await move(124, 24, 700); await click(); await sleep(1700);
+  await say("Allow those pairs and the count falls.");
+  await go("layers", "#rulesBtn", 700); await click(); await sleep(700);
+  await go("layers", '#rTbl button[data-a=workflows][data-b=edge]', 700); await click(); await sleep(900);
+  await go("layers", '#rTbl button[data-a=services][data-b=edge]', 450); await click(); await sleep(1100);
+  await go("layers", '#rTbl button[data-a=domain][data-b=edge]', 450); await click(); await sleep(1500);
+  await say("code-strata");
+  await sleep(1200);
+  await say("");
+  };
+await story({ c, say, fade, move, press, release, click, go, where, node, sleep });
 await fade(1); await sleep(1000);
 await c.send("Page.stopScreencast");
 c.close();
