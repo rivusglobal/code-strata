@@ -9,7 +9,7 @@ from pathlib import Path
 
 from . import __version__, core, scanners
 from .config import DEFAULT_EXCLUDE, ConfigError, load, Config
-from .init import draft
+from .init import band_stats, draft
 
 CONFIG = "layers.json"
 
@@ -76,7 +76,12 @@ def main(argv: list[str] | None = None) -> None:
             if out.exists() and not args.force:
                 raise SystemExit(f"{out} exists; pass --force to overwrite")
             scan, lang = _scan(root, None, args.lang)
-            out.write_text(json.dumps(draft(root.name, scan, lang, ["."]), indent=2) + "\n")
+            layers = draft(root.name, scan, lang, ["."])
+            out.write_text(json.dumps(layers, indent=2) + "\n")
+            print("bands, top (entry) first. Order is a guess: bands that mostly send imports go first.")
+            for r in band_stats(layers, scan):
+                where = "everything else" if r["prefixes"] == ["*"] else ", ".join(r["prefixes"])
+                print(f"  {r['band']:<18} {r['modules']:>4} modules  sends {r['sent']:>4}  receives {r['received']:>4}  <- {where}")
             print(f"wrote {out}. It is a draft: check band order and the allow matrix, then run build.")
         elif args.cmd == "scan":
             scan, _ = _scan(root, _config(root, args.config), args.lang)

@@ -62,3 +62,21 @@ def draft(name: str, scan: dict, language: str, roots: list[str]) -> dict:
         "exclude": DEFAULT_EXCLUDE,
         "_note": "Draft from folder names and import direction. Reorder bands (top = entry, bottom = foundation), then edit allow.",
     }
+
+
+def band_stats(layers: dict, scan: dict) -> list[dict]:
+    """Per drafted band: its prefix rules, module count and cross-band imports sent and received."""
+    rules = [(p["prefix"], p["band"]) for p in layers["place"]]
+
+    def band(m: str) -> str:
+        return next(b for p, b in rules if p == "*" or m == p or m.startswith(p + "."))
+
+    mods = scan["modules"]
+    rows = {b["name"]: {"band": b["name"], "prefixes": [p for p, n in rules if n == b["name"]], "modules": 0, "sent": 0, "received": 0} for b in layers["bands"]}
+    for m, info in mods.items():
+        rows[band(m)]["modules"] += 1
+        for t in info["imports"]:
+            if t in mods and band(t) != band(m):
+                rows[band(m)]["sent"] += 1
+                rows[band(t)]["received"] += 1
+    return list(rows.values())

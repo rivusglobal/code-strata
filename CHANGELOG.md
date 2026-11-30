@@ -8,6 +8,7 @@
 - `build --max-breaks N` exits 1 when more than N imports break the rules.
 - JS/TS scanner reads `compilerOptions.paths` from the root tsconfig.json as aliases.
 - CI runs the Go scanner against a real `go list` on a small fixture module.
+- `init` prints each drafted band with its module count, imports sent and received, and the folders placed in it.
 
 ## 0.1.0
 

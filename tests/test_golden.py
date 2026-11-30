@@ -1,4 +1,6 @@
+import contextlib
 import importlib.util
+import io
 import shutil
 import json
 import tempfile
@@ -8,7 +10,7 @@ from pathlib import Path
 from code_strata import core, scanners
 from code_strata.cli import main
 from code_strata.config import ConfigError, load
-from code_strata.init import draft
+from code_strata.init import band_stats, draft
 from code_strata.scanners import golang, javascript
 
 SAMPLE = Path(__file__).resolve().parent.parent / "examples" / "sample"
@@ -138,6 +140,20 @@ class Init(unittest.TestCase):
             p.write_text(json.dumps(d))
             cfg = load(p, "shop")
         self.assertTrue(all(cfg.band_of(m) for m in scan["modules"]))
+
+    def test_band_stats_account_for_every_module_and_import(self):
+        _, _, scan = sample_scan()
+        rows = band_stats(draft("shop", scan, "python", ["."]), scan)
+        self.assertEqual(sum(r["modules"] for r in rows), 148)
+        self.assertEqual(sum(r["sent"] for r in rows), sum(r["received"] for r in rows))
+        self.assertGreater(rows[0]["sent"], rows[0]["received"])
+
+    def test_cli_init_prints_the_bands(self):
+        with tempfile.TemporaryDirectory() as t, contextlib.redirect_stdout(io.StringIO()) as out:
+            main(["init", str(SAMPLE), "--out", str(Path(t) / "layers.json")])
+        text = out.getvalue()
+        self.assertIn("bands, top (entry) first", text)
+        self.assertRegex(text, r"\d+ modules  sends\s+\d+  receives\s+\d+  <- crumb\.")
 
     def test_cli_init_refuses_to_overwrite(self):
         with self.assertRaises(SystemExit):
