@@ -2,7 +2,7 @@
 `compilerOptions.paths` of <root>/tsconfig.json. A `./x.js` specifier resolves to `x.ts` or `x.tsx` (the
 TypeScript ESM convention) when no `x.js` exists.
 
-Misses: tsconfig `extends`, exact (no `*`) paths entries, `baseUrl`-only imports, computed requires, and
+Misses: tsconfig `extends`, `baseUrl`-only imports, computed requires, and
 anything a bundler resolves by convention. Module name = file path without extension, dots for slashes.
 """
 
@@ -26,22 +26,38 @@ LINE = re.compile(r"^\s*//.*$", re.M)
 JSONC = re.compile(r'("(?:\\.|[^"\\])*")|//[^\n]*|/\*.*?\*/|,(?=\s*[}\]])', re.S)
 
 
-def tsconfig_aliases(root: Path) -> dict[str, str]:
-    """`"@/*": ["src/*"]` -> {"@/": "src/"}, relative to baseUrl. First target of each pattern ending in `*`; a target like
-    `src/*.ts` drops the extension, since resolution tries every suffix."""
+def _compiler_options(root: Path) -> dict:
     path = root / "tsconfig.json"
     if not path.exists():
         return {}
     raw = JSONC.sub(lambda m: m.group(1) or "", path.read_text(encoding="utf-8-sig"))
     try:
-        opts = json.loads(raw).get("compilerOptions", {})
+        return json.loads(raw).get("compilerOptions", {})
     except json.JSONDecodeError as e:
         raise SystemExit(f"{path}: cannot parse ({e}); fix it or list the aliases in layers.json") from None
+
+
+def tsconfig_aliases(root: Path) -> dict[str, str]:
+    """`"@/*": ["src/*"]` -> {"@/": "src/"}, relative to baseUrl. First target of each pattern ending in `*`; a target like
+    `src/*.ts` drops the extension, since resolution tries every suffix."""
+    opts = _compiler_options(root)
     base = opts.get("baseUrl", ".")
     return {
         pat[:-1]: Path(base, targets[0].rpartition("*")[0]).as_posix()
         for pat, targets in opts.get("paths", {}).items()
         if pat.endswith("*") and pat != "*" and targets and targets[0].rpartition("*")[2] in ("", *SUFFIXES)
+    }
+
+
+def tsconfig_exact(root: Path) -> dict[str, str]:
+    """`"@pkg/core": ["packages/core/src/index.ts"]` -> {"@pkg/core": "packages/core/src/index.ts"}: first target of each
+    pattern without a `*`, matched only when the import is exactly that specifier."""
+    opts = _compiler_options(root)
+    base = opts.get("baseUrl", ".")
+    return {
+        pat: Path(base, targets[0]).as_posix()
+        for pat, targets in opts.get("paths", {}).items()
+        if "*" not in pat and targets and "*" not in targets[0]
     }
 
 
@@ -63,6 +79,7 @@ def scan(root: Path, exclude: list[str], roots: list[str], aliases: dict[str, st
         for path in iter_files(base, SUFFIXES, exclude):
             by_path[path.resolve()] = _name(path, base)
     aliases = {**tsconfig_aliases(root), **aliases}
+    exact = tsconfig_exact(root)
     result = ScanResult()
     for path, module in sorted(by_path.items(), key=lambda kv: kv[1]):
         edges: set[str] = set()
@@ -70,6 +87,8 @@ def scan(root: Path, exclude: list[str], roots: list[str], aliases: dict[str, st
             alias = next((a for a in sorted(aliases, key=len, reverse=True) if spec.startswith(a)), None)
             if spec.startswith("."):
                 target = (path.parent / spec).resolve()
+            elif spec in exact:
+                target = (root / exact[spec]).resolve()
             elif alias:
                 target = (root / aliases[alias] / spec[len(alias) :]).resolve()
             else:
