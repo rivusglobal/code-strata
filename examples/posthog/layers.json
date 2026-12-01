@@ -1,0 +1,732 @@
+{
+ "name": "PostHog (core and product facades)",
+ "source": "https://github.com/PostHog/posthog/blob/f03d255db2d5325d513c4e7c433459032edce6bd/products/architecture.md#L415",
+ "rule": "Each product exposes a facade via the `backend/facade/` package — the only place core and other products may import from. Core reaches a product's views only through `routes.py` (line 348).",
+ "language": "python",
+ "roots": [
+  "."
+ ],
+ "bands": [
+  {
+   "name": "core",
+   "color": "#FFAD66"
+  },
+  {
+   "name": "facade",
+   "color": "#55A6FF"
+  },
+  {
+   "name": "internals",
+   "color": "#7BD88F"
+  },
+  {
+   "name": "other",
+   "color": "#9AA0A6"
+  }
+ ],
+ "allow": {
+  "core": [
+   "facade",
+   "other"
+  ],
+  "facade": [
+   "core",
+   "internals",
+   "other"
+  ],
+  "internals": [
+   "core",
+   "facade",
+   "other"
+  ],
+  "other": [
+   "core",
+   "facade",
+   "internals"
+  ]
+ },
+ "place": [
+  {
+   "prefix": "posthog",
+   "band": "core"
+  },
+  {
+   "prefix": "common",
+   "band": "core"
+  },
+  {
+   "prefix": "products.access_control.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.access_control.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.account_audits.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.account_audits.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.actions.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.actions.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.aeo.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.aeo.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.agent_transcripts.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.agent_transcripts.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.ai_gateway.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.ai_gateway.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.ai_observability.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.ai_observability.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.ai_training.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.alerts.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.alerts.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.alerts_platform.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.alerts_platform.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.analytics_platform.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.annotations.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.annotations.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.apm.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.apm.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.approvals.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.authorization.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.autoresearch.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.autoresearch.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.batch_exports.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.batch_exports.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.billing_alerts.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.billing_alerts.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.business_knowledge.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.business_knowledge.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.canvas.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.canvas.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.cdp.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.cdp.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.cohorts.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.cohorts.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.commands.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.context_layer.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.context_layer.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.conversations.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.conversations.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.cross_project_dashboards.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.cross_project_dashboards.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.customer_analytics.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.customer_analytics.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.dashboards.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.dashboards.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.data_catalog.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.data_catalog.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.data_modeling.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.data_modeling.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.data_quality.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.data_quality.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.data_tools.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.data_warehouse.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.data_warehouse.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.demo.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.early_access_features.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.endpoints.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.endpoints.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.engineering_analytics.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.engineering_analytics.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.error_tracking.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.error_tracking.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.event_definitions.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.experiments.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.experiments.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.exports.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.exports.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.feature_flags.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.feature_flags.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.field_notes.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.groups.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.groups.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.growth.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.growth.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.highlights.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.knowledge_writer.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.legal_documents.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.legal_documents.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.logs.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.logs.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.managed_migrations.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.managed_warehouse.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.marketing_analytics.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.marketing_analytics.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.mcp_analytics.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.mcp_store.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.mcp_store.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.messaging.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.messaging.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.metrics.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.metrics.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.ml_inference.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.ml_inference.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.notebooks.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.notebooks.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.notifications.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.notifications.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.platform_features.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.posthog_ai.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.posthog_ai.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.product_analytics.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.product_analytics.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.product_tours.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.pulse.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.pulse.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.release.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.release.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.reminders.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.replay.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.replay_vision.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.replay_vision.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.revenue_analytics.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.revenue_analytics.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.review_hog.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.review_hog.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.security.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.signals.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.signals.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.skills.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.skills.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.slack_app.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.slack_app.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.stamphog.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.stamphog.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.streamlit_apps.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.streamlit_apps.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.subscriptions.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.subscriptions.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.surveys.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.surveys.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.tasks.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.tasks.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.today.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.today.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.tracing.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.tracing.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.ui_customization.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.ui_customization.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.uptime_monitoring.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.uptime_monitoring.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.visual_review.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.visual_review.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.warehouse_sources.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.warehouse_sources.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.warehouse_suggestions.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.warehouse_suggestions.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.web_analytics.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.web_analytics.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.webmcp.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.webmcp.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.wizard.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.wizard.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.workflows.backend.facade",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.workflows.backend.routes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products",
+   "band": "internals"
+  },
+  {
+   "prefix": "*",
+   "band": "other"
+  }
+ ],
+ "component_depth": 2,
+ "fold_below": 8,
+ "exclude": [
+  "tests",
+  "test",
+  "test_*.py",
+  "conftest.py",
+  "migrations",
+  "ee",
+  "frontend",
+  "node_modules",
+  "rust",
+  "nodejs",
+  "docs",
+  "playwright",
+  "livestream",
+  "hog",
+  "bin",
+  "devenv",
+  "docker",
+  "terraform",
+  "evals",
+  "eval",
+  "eval_harness",
+  ".*"
+ ]
+}

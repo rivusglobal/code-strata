@@ -1,0 +1,49 @@
+{
+  "name": "Saleor (the graphql layer)",
+  "source": "https://github.com/saleor/saleor/blob/d2f08adcb5a3ab90d29ca2b7a4ea35bcadcc2947/AGENTS.md#L273",
+  "rule": "Non-GraphQL code must never import from the `graphql` layer.",
+  "language": "python",
+  "roots": [
+    "."
+  ],
+  "bands": [
+    {
+      "name": "graphql",
+      "color": "#FFAD66"
+    },
+    {
+      "name": "domain",
+      "color": "#55A6FF"
+    }
+  ],
+  "allow": {
+    "graphql": [
+      "domain"
+    ],
+    "domain": []
+  },
+  "place": [
+    {
+      "prefix": "saleor.graphql",
+      "band": "graphql"
+    },
+    {
+      "prefix": "*",
+      "band": "domain"
+    }
+  ],
+  "component_depth": 2,
+  "fold_below": 4,
+  "exclude": [
+    "tests",
+    "test",
+    "conftest.py",
+    "test_*.py",
+    "*_test.py",
+    "fixtures",
+    "node_modules",
+    "templates",
+    "static",
+    ".*"
+  ]
+}

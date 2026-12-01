@@ -1,0 +1,45 @@
+{
+  "name": "Apache Airflow (core and Task SDK)",
+  "source": "https://github.com/apache/airflow/blob/732204be41f30e5de626a63e516464d89eaff49c/scripts/ci/prek/check_sdk_imports_in_core.py#L25",
+  "rule": "core should not gain new runtime dependencies on the Task SDK; task-sdk hook check-core-imports flags airflow-core imports (anything except airflow.sdk)",
+  "language": "python",
+  "roots": [
+    "airflow-core/src",
+    "task-sdk/src"
+  ],
+  "bands": [
+    {
+      "name": "core",
+      "color": "#FFAD66"
+    },
+    {
+      "name": "sdk",
+      "color": "#55A6FF"
+    }
+  ],
+  "allow": {
+    "core": [],
+    "sdk": []
+  },
+  "place": [
+    {
+      "prefix": "airflow.sdk",
+      "band": "sdk"
+    },
+    {
+      "prefix": "*",
+      "band": "core"
+    }
+  ],
+  "component_depth": 3,
+  "fold_below": 6,
+  "exclude": [
+    "tests",
+    "test",
+    "example_dags",
+    "_vendor",
+    "node_modules",
+    "ui",
+    ".*"
+  ]
+}
