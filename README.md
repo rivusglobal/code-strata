@@ -62,6 +62,17 @@ Each example is a real open-source project, its layers written down, and the lis
 | [Django](examples/django) | Python | eight layers I wrote | 1,657 | **63** |
 | [Flask](examples/real) | Python | five layers I wrote | 57 | **6** |
 
+## Why a break matters
+
+A break is not a bug: the code runs. It is a cost on later changes.
+
+- **Circular imports.** Superset's `daos/tag.py` carries a comment that a module must be imported lazily because it imports `TagDAO` back; in Excalidraw, `common` and `math` import each other while `package.json` shows a clean stack. Cycles cause import-order bugs and stop you splitting a package out.
+- **A lower layer you cannot use alone.** Gitea's `modules` is meant to be the foundation, but 12 of its packages import `models`, so they cannot be used or tested without the database layer.
+- **Changes ripple the wrong way.** When the base depends on a higher layer, editing the higher one can break the base.
+- **Rules erode.** Gitea writes its rule down and still has 50 breaks. A rule nobody checks drifts one import at a time until the docs no longer describe the code. Run `build --max-breaks N` in CI with N set to today's count and the number can only go down.
+
+Not every break should be fixed. Some are deliberate (many of Excalidraw's are type-only imports), and for projects where the layers are my reading rather than the project's own, a break only means "differs from my reading".
+
 ## How it works
 
 A scanner turns source into a plain graph, `modules.json`: `{"modules": {"pkg.mod": {"repo": "...", "imports": ["pkg.other"]}}, "unresolved": 0}`. Python uses `ast`, JS/TS uses regexes, Go uses `go list -json`. Anything that can write that file can feed `build --modules modules.json`.
