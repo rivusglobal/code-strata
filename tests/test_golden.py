@@ -222,23 +222,35 @@ class JavaScript(unittest.TestCase):
         self.assertEqual(res.modules["src.ui.app"]["imports"], ["src.lib", "src.lib.g"])
         self.assertEqual((res.external, res.unresolved), (1, 1))
 
+    def test_js_extension_specifier_resolves_to_ts_source(self):
+        with tempfile.TemporaryDirectory() as t:
+            r = Path(t)
+            (r / "src").mkdir()
+            (r / "src/app.ts").write_text("import { a } from './lib.js';\nimport { b } from './view.jsx';\n")
+            (r / "src/lib.ts").write_text("export const a = 1;\n")
+            (r / "src/view.tsx").write_text("export const b = 2;\n")
+            res = javascript.scan(r, [], ["."], {})
+        self.assertEqual(res.modules["src.app"]["imports"], ["src.lib", "src.view"])
+        self.assertEqual(res.unresolved, 0)
+
     def test_tsconfig_paths_become_aliases_and_layers_json_wins(self):
         tsconfig = (
             '{\n  // comment with "quotes"\n  "$schema": "https://json.schemastore.org/tsconfig",\n'
             '  "compilerOptions": {\n    "baseUrl": ".",\n    /* block */\n'
-            '    "paths": {"@/*": ["./src/*"], "~lib/*": ["src/lib/*",], "exact": ["src/lib/g"]},\n  },\n}\n'
+            '    "paths": {"@/*": ["./src/*"], "~lib/*": ["src/lib/*",], "exact": ["src/lib/g"], "sdk/*": ["./src/lib/*.ts"]},\n  },\n}\n'
         )
         with tempfile.TemporaryDirectory() as t:
             r = Path(t)
             (r / "src/ui").mkdir(parents=True)
             (r / "src/lib").mkdir()
             (r / "tsconfig.json").write_text(tsconfig)
-            (r / "src/ui/app.ts").write_text("import g from '@/lib/g';\nimport f from '~lib/f';\nimport x from 'react';\n")
+            (r / "src/ui/app.ts").write_text("import g from '@/lib/g';\nimport f from '~lib/f';\nimport h from 'sdk/h';\nimport x from 'react';\n")
             (r / "src/lib/g.ts").write_text("export default 1;\n")
             (r / "src/lib/f.ts").write_text("export default 2;\n")
-            self.assertEqual(javascript.tsconfig_aliases(r), {"@/": "src", "~lib/": "src/lib"})
+            (r / "src/lib/h.ts").write_text("export default 3;\n")
+            self.assertEqual(javascript.tsconfig_aliases(r), {"@/": "src", "~lib/": "src/lib", "sdk/": "src/lib"})
             res = javascript.scan(r, [], ["."], {})
-        self.assertEqual(res.modules["src.ui.app"]["imports"], ["src.lib.f", "src.lib.g"])
+        self.assertEqual(res.modules["src.ui.app"]["imports"], ["src.lib.f", "src.lib.g", "src.lib.h"])
         self.assertEqual((res.external, res.unresolved), (1, 0))
 
 
