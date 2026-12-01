@@ -12,6 +12,7 @@
 - Layers tab: the interaction hint sits in the header instead of over the first layer row.
 - CI installs the package into a clean venv and runs the `code-strata` command.
 - Real-project examples: Django (739 modules, 63 breaks, with a recording of the rings view) and Flask (24 modules, 6 breaks), each with a hand-written layers.json.
+- Dark theme: ordinary import edges are drawn at about a third opacity instead of a tenth, so the graph is readable; README stills, Django recording and example pages re-captured.
 - `tools/record.mjs` takes an optional story file.
 
 ## 0.1.0
