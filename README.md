@@ -1,10 +1,14 @@
 # code-strata
 
-Map your code into layers and see which imports break the layer rules.
+Write down your layers, then see every import that breaks them.
 
-You describe the layers in a small JSON file. code-strata reads your imports, puts every module in a layer, and writes one HTML file that shows the imports going the wrong way. Python 3.11+, standard library only.
+PyTorch's own README says the Inductor runtime *"should not import from other files in `torch._inductor.*`"*. code-strata reads the imports and finds **31** that do. Gitea's guide says `cmd -> routers -> services -> models -> modules` and nothing may go the other way; **50** imports do. VS Code enforces its layers in CI, and the same scan finds **2** in 58,678.
 
-[Live demo](https://rivusglobal.github.io/code-strata/)
+![The PyTorch graph: three layers as rings, the 31 imports from the runtime back into the compiler in lime](examples/pytorch/rings-dark.png)
+
+You describe the layers in a small JSON file. code-strata reads your imports, puts every module in a layer, and writes one HTML file that shows the imports going the wrong way, so a vague "this code is tangled" becomes a list a maintainer can act on. Python 3.11+, standard library only; it reads Python, JS/TS and Go.
+
+[Live demo](https://rivusglobal.github.io/code-strata/) · [nine real projects, with every breaking import listed](#on-real-projects) · [why a break matters](#why-a-break-matters)
 
 ![Screen recording of the page built from Django: eight layers as 3D rings, rotated, viewed from the top and side, the breaking imports traced, one package pinned, then two layer pairs allowed in the rules panel](examples/django/tour.gif)
 
