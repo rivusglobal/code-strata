@@ -2,14 +2,16 @@
 
 ## Unreleased
 
-- Examples checked against a rule each project wrote itself: Hermes Agent (260 crossings of its core/plugin boundary), Univer (116 imports up its per-plugin folder order) and Ray (67 imports from its libraries into `ray._private`). `docs/real-project-candidates.md` now ranks every project tried by GitHub stars.
-
 ## 0.2.0 - 2026-12-01
 
 Real projects:
 
-- Examples on eight open-source projects, each with a hand-written layers.json, the commit it was run on, the import graph (`modules.json`) and what the scan misses: PyTorch (31 imports from `torch._inductor.runtime` back into the compiler, against its own README), Home Assistant (48), Gitea (50 against its own stated rule), scikit-learn (14), Excalidraw (52), Apache Superset (34), Django (63, with a recording of the rings view) and Flask (6).
-- README opens with real-project results, has a table of every example, and a section on why a break matters.
+- Examples on fourteen open-source projects, each with a hand-written layers.json, the commit it was run on, the import graph (`modules.json`) and what the scan misses. Each count is the number of imports that cross the rule as written, for the maintainers to judge.
+  - Against a rule the project wrote itself: PostHog (580), Apache Airflow (149), Saleor (73), Hermes Agent (260), Ray (67), Univer (116), PyTorch (31 imports from `torch._inductor.runtime` back into the compiler, against its own README), Gitea (50) and Excalidraw (52).
+  - Against layers read from the code: Home Assistant (48), scikit-learn (14), Apache Superset (34), Django (63, with a recording of the rings view) and Flask (6).
+- `docs/real-project-candidates.md` lists every project tried, ranked by GitHub stars, with the rule found (or not) and why each was kept or dropped.
+- README opens with real-project results, has a table of every example, and a section on why a break matters. VS Code is not an example.
+- README media is about 0.9 MB instead of 5.7 MB: a WebP poster first, WebP stills, and GIFs at 640 px. The terminal GIF at the top (`docs/img/try-it.gif`) shows `init` and `build` on the sample.
 
 Command line:
 
@@ -33,7 +35,7 @@ Packaging:
 - Ready for PyPI as `code-strata`: full metadata (license expression, classifiers, project URLs), and a `publish` workflow that uploads with Trusted Publishing when a GitHub release is published. See RELEASING.md.
 - CI installs the package into a clean venv and runs the `code-strata` command.
 - README links and images use absolute URLs so they also work on PyPI.
-- `tools/record.mjs` takes an optional story file; `tools/try-it.mjs` records the terminal GIF at the top of the README.
+- `tools/record.mjs` takes an optional story file.
 
 ## 0.1.0 - 2026-11-30
 
