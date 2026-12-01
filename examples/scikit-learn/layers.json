@@ -1,0 +1,90 @@
+{
+ "name": "scikit-learn",
+ "language": "python",
+ "roots": [
+  "."
+ ],
+ "bands": [
+  {
+   "name": "estimators",
+   "color": "#FFAD66"
+  },
+  {
+   "name": "base",
+   "color": "#55A6FF"
+  },
+  {
+   "name": "utils",
+   "color": "#7BD88F"
+  }
+ ],
+ "allow": {
+  "estimators": [
+   "base",
+   "utils"
+  ],
+  "base": [
+   "utils"
+  ],
+  "utils": []
+ },
+ "place": [
+  {
+   "prefix": "sklearn.__init__",
+   "band": "utils"
+  },
+  {
+   "prefix": "sklearn.utils",
+   "band": "utils"
+  },
+  {
+   "prefix": "sklearn.exceptions",
+   "band": "utils"
+  },
+  {
+   "prefix": "sklearn.externals",
+   "band": "utils"
+  },
+  {
+   "prefix": "sklearn._config",
+   "band": "utils"
+  },
+  {
+   "prefix": "sklearn._build_utils",
+   "band": "utils"
+  },
+  {
+   "prefix": "sklearn.base",
+   "band": "base"
+  },
+  {
+   "prefix": "sklearn",
+   "band": "estimators"
+  },
+  {
+   "prefix": "*",
+   "band": "estimators"
+  }
+ ],
+ "component_depth": 2,
+ "fold_below": 5,
+ "exclude": [
+  "tests",
+  "test",
+  "benchmarks",
+  "examples",
+  "doc",
+  "build_tools",
+  "maint_tools",
+  "asv_benchmarks",
+  "conftest.py",
+  ".*",
+  "*.pyx",
+  "estimator_checks.py",
+  "_test_common",
+  "_testing.py",
+  "_mocking.py",
+  "discovery.py",
+  "_show_versions.py"
+ ]
+}
