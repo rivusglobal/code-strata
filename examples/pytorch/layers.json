@@ -1,0 +1,24 @@
+{
+  "name": "PyTorch (torch._inductor.runtime)",
+  "language": "python",
+  "roots": ["."],
+  "bands": [
+    {"name": "inductor", "color": "#FFAD66"},
+    {"name": "runtime", "color": "#55A6FF"},
+    {"name": "torch", "color": "#9AA0A6"}
+  ],
+  "allow": {
+    "inductor": ["runtime", "torch"],
+    "runtime": ["torch"],
+    "torch": ["inductor", "runtime"]
+  },
+  "place": [
+    {"prefix": "torch._inductor.runtime", "band": "runtime"},
+    {"prefix": "torch._inductor", "band": "inductor"},
+    {"prefix": "torch", "band": "torch"},
+    {"prefix": "*", "band": "torch"}
+  ],
+  "component_depth": 3,
+  "fold_below": 15,
+  "exclude": ["test", "tests", "benchmarks", "tools", "docs", "caffe2", "third_party", "build", ".*", "functorch", "android", "ios", "scripts", "binaries", "c10", "aten", "cmake", "csrc", "*.pyi"]
+}

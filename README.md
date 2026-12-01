@@ -56,8 +56,11 @@ Each example is a real open-source project, its layers written down, and the lis
 
 | project | language | the rule | imports across layers | break it |
 |---|---|---|---|---|
+| [PyTorch](examples/pytorch) | Python | `torch._inductor.runtime` must not import the rest of `torch._inductor`, as PyTorch's own README states | 1,521 | **31** imports back into the compiler, in 12 modules |
+| [VS Code](examples/vscode) | TypeScript | `base < platform < editor < workbench`, as its contributor guide states and CI checks | 58,678 | **2**: what a well-governed project looks like |
 | [Home Assistant](examples/home-assistant) | Python | integrations depend on the framework, not the other way (my reading) | 36,921 | **48**: framework helpers import specific integrations; `helpers/service` names 19 |
 | [Gitea](examples/gitea) | Go | `cmd > routers > services > models > modules`, as Gitea's own guide states it | 2,562 | **50**: the bottom layer (`modules`) imports `models` 47 times |
+| [scikit-learn](examples/scikit-learn) | Python | helpers < `base` < estimators (my reading) | 985 | **14** |
 | [Excalidraw](examples/excalidraw) | TypeScript | `app > excalidraw > element > math > common`, from the packages' own dependencies | 812 | **52**: `common` imports `math`, which depends on `common` |
 | [Apache Superset](examples/superset) | Python | `api > commands > daos > models > utils` | 3,086 | **34**: DAOs import their exceptions from `commands`, models import DAOs |
 | [Django](examples/django) | Python | eight layers I wrote | 1,657 | **63** |
