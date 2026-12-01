@@ -125,7 +125,7 @@ function frame(now) {
   const b0 = bounds(), pad = 80, hiBands = new Set(); if (f) hiBands.add(byId[f].band); if (traceE) { hiBands.add(byId[traceE.s].band); hiBands.add(byId[traceE.t].band); }
   ORDER.filter(b => !off.has(b)).forEach(b => { const r = rows[b]; if (!r.length) return;
     ctx.fillStyle = COL[b] + (hiBands.has(b) ? "30" : "10"); ctx.fillRect(b0.x0 - pad, r.top - 24, b0.x1 - b0.x0 + 2 * pad, r.bottom - r.top + 48);
-    ctx.fillStyle = COL[b]; ctx.font = "700 15px 'Instrument Sans',system-ui,sans-serif"; ctx.textAlign = "left"; ctx.fillText(b.toUpperCase() + "  \u00b7  " + G.bandN[b].toLocaleString() + " modules", b0.x0 - pad + 14, r.top - 6); });
+    ctx.fillStyle = COL[b]; ctx.font = "700 15px 'Instrument Sans',system-ui,sans-serif"; ctx.textAlign = "left"; ctx.fillText(b + "  \u00b7  " + G.bandN[b].toLocaleString() + " modules", b0.x0 - pad + 14, r.top - 6); });
   es.forEach(e => {
     const a = byId[e.s], b = byId[e.t], down = b.y > a.y, ay = a.y + (down ? NH / 2 : -NH / 2), by = b.y + (down ? -NH / 2 : NH / 2), d = Math.max(50, Math.abs(by - ay) * .45) * (down ? 1 : -1);
     const dim = f && e.s !== f && e.t !== f ? .07 : 1, col = e.up ? T.up : T.edge;

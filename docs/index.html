@@ -89,7 +89,7 @@ aside{position:fixed;right:24px;top:24px;max-height:calc(100% - 48px);width:300p
 #rules .box{background:var(--pbg);color:var(--ink);border:1px solid var(--pbd);border-radius:6px;padding:22px 24px;width:min(760px,94vw);max-height:92vh;overflow:auto}
 #rules h2{margin:0 0 4px;font-size:18px}#rules p{margin:0 0 12px;color:var(--mut)}
 #rules table{border-collapse:collapse;margin:0 0 12px;width:100%}
-#rules th{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);padding:4px 6px;text-align:center}
+#rules th{font-size:11px;letter-spacing:.02em;color:var(--mut);padding:4px 6px;text-align:center}
 #rules th.r{text-align:right;padding-right:10px}
 #rules td{padding:0;border:1px solid var(--pbd2);text-align:center}
 #rules td button{all:unset;display:block;box-sizing:border-box;width:100%;padding:7px 4px;cursor:pointer;font:500 12px var(--mono)}
@@ -177,7 +177,7 @@ function frame(now) {
     ctx.beginPath(); for (let i = 0; i &lt;= 120; i++) { const a = i / 120 * 2 * Math.PI, p = P(Math.cos(a) * ringR[b] * sc, ringY[b], Math.sin(a) * ringR[b] * sc); i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y); }
     ctx.strokeStyle = hi ? COL[b] : COL[b] + &quot;90&quot;; ctx.lineWidth = hi ? 2.6 : 1.2; ctx.stroke();
     let best = null; for (let i = 0; i &lt; 48; i++) { const a = i / 48 * 2 * Math.PI, p = P(Math.cos(a) * ringR[b], ringY[b], Math.sin(a) * ringR[b]); if (!best || p.x &gt; best.x) best = p; }
-    ctx.globalAlpha = sc; ctx.fillStyle = COL[b]; ctx.font = &quot;600 12px &#x27;Instrument Sans&#x27;,system-ui,sans-serif&quot;; ctx.textAlign = &quot;left&quot;; ctx.fillText(b.toUpperCase(), best.x + 14, best.y + 4); ctx.globalAlpha = 1;
+    ctx.globalAlpha = sc; ctx.fillStyle = COL[b]; ctx.font = &quot;600 12px &#x27;Instrument Sans&#x27;,system-ui,sans-serif&quot;; ctx.textAlign = &quot;left&quot;; ctx.fillText(b, best.x + 14, best.y + 4); ctx.globalAlpha = 1;
   });
   ctx.globalAlpha = edgeA;
   es.forEach(e =&gt; {
@@ -358,7 +358,7 @@ aside{overflow:auto;padding:18px;border-radius:2px;background:var(--panel);borde
 #rules .box{background:var(--pbg);color:var(--ink);border:1px solid var(--pbd);border-radius:6px;padding:22px 24px;width:min(760px,94vw);max-height:92vh;overflow:auto}
 #rules h2{margin:0 0 4px;font-size:18px}#rules p{margin:0 0 12px;color:var(--mut)}
 #rules table{border-collapse:collapse;margin:0 0 12px;width:100%}
-#rules th{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);padding:4px 6px;text-align:center}
+#rules th{font-size:11px;letter-spacing:.02em;color:var(--mut);padding:4px 6px;text-align:center}
 #rules th.r{text-align:right;padding-right:10px}
 #rules td{padding:0;border:1px solid var(--pbd2);text-align:center}
 #rules td button{all:unset;display:block;box-sizing:border-box;width:100%;padding:7px 4px;cursor:pointer;font:500 12px var(--mono)}
@@ -446,7 +446,7 @@ function frame(now) {
   const b0 = bounds(), pad = 80, hiBands = new Set(); if (f) hiBands.add(byId[f].band); if (traceE) { hiBands.add(byId[traceE.s].band); hiBands.add(byId[traceE.t].band); }
   ORDER.filter(b =&gt; !off.has(b)).forEach(b =&gt; { const r = rows[b]; if (!r.length) return;
     ctx.fillStyle = COL[b] + (hiBands.has(b) ? &quot;30&quot; : &quot;10&quot;); ctx.fillRect(b0.x0 - pad, r.top - 24, b0.x1 - b0.x0 + 2 * pad, r.bottom - r.top + 48);
-    ctx.fillStyle = COL[b]; ctx.font = &quot;700 15px &#x27;Instrument Sans&#x27;,system-ui,sans-serif&quot;; ctx.textAlign = &quot;left&quot;; ctx.fillText(b.toUpperCase() + &quot;  \u00b7  &quot; + G.bandN[b].toLocaleString() + &quot; modules&quot;, b0.x0 - pad + 14, r.top - 6); });
+    ctx.fillStyle = COL[b]; ctx.font = &quot;700 15px &#x27;Instrument Sans&#x27;,system-ui,sans-serif&quot;; ctx.textAlign = &quot;left&quot;; ctx.fillText(b + &quot;  \u00b7  &quot; + G.bandN[b].toLocaleString() + &quot; modules&quot;, b0.x0 - pad + 14, r.top - 6); });
   es.forEach(e =&gt; {
     const a = byId[e.s], b = byId[e.t], down = b.y &gt; a.y, ay = a.y + (down ? NH / 2 : -NH / 2), by = b.y + (down ? -NH / 2 : NH / 2), d = Math.max(50, Math.abs(by - ay) * .45) * (down ? 1 : -1);
     const dim = f &amp;&amp; e.s !== f &amp;&amp; e.t !== f ? .07 : 1, col = e.up ? T.up : T.edge;

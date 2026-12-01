@@ -120,7 +120,7 @@ function frame(now) {
     ctx.beginPath(); for (let i = 0; i <= 120; i++) { const a = i / 120 * 2 * Math.PI, p = P(Math.cos(a) * ringR[b] * sc, ringY[b], Math.sin(a) * ringR[b] * sc); i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y); }
     ctx.strokeStyle = hi ? COL[b] : COL[b] + "90"; ctx.lineWidth = hi ? 2.6 : 1.2; ctx.stroke();
     let best = null; for (let i = 0; i < 48; i++) { const a = i / 48 * 2 * Math.PI, p = P(Math.cos(a) * ringR[b], ringY[b], Math.sin(a) * ringR[b]); if (!best || p.x > best.x) best = p; }
-    ctx.globalAlpha = sc; ctx.fillStyle = COL[b]; ctx.font = "600 12px 'Instrument Sans',system-ui,sans-serif"; ctx.textAlign = "left"; ctx.fillText(b.toUpperCase(), best.x + 14, best.y + 4); ctx.globalAlpha = 1;
+    ctx.globalAlpha = sc; ctx.fillStyle = COL[b]; ctx.font = "600 12px 'Instrument Sans',system-ui,sans-serif"; ctx.textAlign = "left"; ctx.fillText(b, best.x + 14, best.y + 4); ctx.globalAlpha = 1;
   });
   ctx.globalAlpha = edgeA;
   es.forEach(e => {
