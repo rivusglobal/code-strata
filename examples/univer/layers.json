@@ -1,0 +1,549 @@
+{
+ "name": "Univer (folder limits inside each plugin)",
+ "source": "https://github.com/dream-num/univer/blob/c15a0c54389b89035316ddf036716ddae41db640/CONTRIBUTING.md#L90-L95",
+ "rule": "common cannot import file in other folders; models can only import files from common; services can only import files from models and common; commands can only import files from common, models and services",
+ "language": "js",
+ "roots": [
+  "."
+ ],
+ "bands": [
+  {
+   "name": "commands",
+   "color": "#FFAD66"
+  },
+  {
+   "name": "services",
+   "color": "#55A6FF"
+  },
+  {
+   "name": "models",
+   "color": "#7BD88F"
+  },
+  {
+   "name": "common",
+   "color": "#C792EA"
+  },
+  {
+   "name": "rest",
+   "color": "#9AA0A6"
+  }
+ ],
+ "allow": {
+  "commands": [
+   "services",
+   "models",
+   "common",
+   "rest"
+  ],
+  "services": [
+   "models",
+   "common",
+   "rest"
+  ],
+  "models": [
+   "common",
+   "rest"
+  ],
+  "common": [
+   "rest"
+  ],
+  "rest": [
+   "commands",
+   "services",
+   "models",
+   "common"
+  ]
+ },
+ "place": [
+  {
+   "prefix": "packages.action-recorder.src.services",
+   "band": "services"
+  },
+  {
+   "prefix": "packages.action-recorder.src.commands",
+   "band": "commands"
+  },
+  {
+   "prefix": "packages.core.src.common",
+   "band": "common"
+  },
+  {
+   "prefix": "packages.core.src.services",
+   "band": "services"
+  },
+  {
+   "prefix": "packages.data-validation.src.common",
+   "band": "common"
+  },
+  {
+   "prefix": "packages.data-validation.src.models",
+   "band": "models"
+  },
+  {
+   "prefix": "packages.data-validation.src.services",
+   "band": "services"
+  },
+  {
+   "prefix": "packages.data-validation.src.commands",
+   "band": "commands"
+  },
+  {
+   "prefix": "packages.docs.src.services",
+   "band": "services"
+  },
+  {
+   "prefix": "packages.docs.src.commands",
+   "band": "commands"
+  },
+  {
+   "prefix": "packages.docs-drawing.src.services",
+   "band": "services"
+  },
+  {
+   "prefix": "packages.docs-drawing.src.commands",
+   "band": "commands"
+  },
+  {
+   "prefix": "packages.docs-drawing-ui.src.services",
+   "band": "services"
+  },
+  {
+   "prefix": "packages.docs-drawing-ui.src.commands",
+   "band": "commands"
+  },
+  {
+   "prefix": "packages.docs-find-replace.src.models",
+   "band": "models"
+  },
+  {
+   "prefix": "packages.docs-find-replace.src.services",
+   "band": "services"
+  },
+  {
+   "prefix": "packages.docs-find-replace.src.commands",
+   "band": "commands"
+  },
+  {
+   "prefix": "packages.docs-hyper-link.src.commands",
+   "band": "commands"
+  },
+  {
+   "prefix": "packages.docs-hyper-link-ui.src.services",
+   "band": "services"
+  },
+  {
+   "prefix": "packages.docs-hyper-link-ui.src.commands",
+   "band": "commands"
+  },
+  {
+   "prefix": "packages.docs-thread-comment.src.common",
+   "band": "common"
+  },
+  {
+   "prefix": "packages.docs-thread-comment.src.services",
+   "band": "services"
+  },
+  {
+   "prefix": "packages.docs-thread-comment.src.commands",
+   "band": "commands"
+  },
+  {
+   "prefix": "packages.docs-thread-comment-ui.src.common",
+   "band": "common"
+  },
+  {
+   "prefix": "packages.docs-thread-comment-ui.src.services",
+   "band": "services"
+  },
+  {
+   "prefix": "packages.docs-thread-comment-ui.src.commands",
+   "band": "commands"
+  },
+  {
+   "prefix": "packages.docs-toc.src.commands",
+   "band": "commands"
+  },
+  {
+   "prefix": "packages.docs-toc-ui.src.commands",
+   "band": "commands"
+  },
+  {
+   "prefix": "packages.docs-ui.src.services",
+   "band": "services"
+  },
+  {
+   "prefix": "packages.docs-ui.src.commands",
+   "band": "commands"
+  },
+  {
+   "prefix": "packages.drawing.src.models",
+   "band": "models"
+  },
+  {
+   "prefix": "packages.drawing.src.services",
+   "band": "services"
+  },
+  {
+   "prefix": "packages.drawing.src.commands",
+   "band": "commands"
+  },
+  {
+   "prefix": "packages.drawing-ui.src.services",
+   "band": "services"
+  },
+  {
+   "prefix": "packages.drawing-ui.src.commands",
+   "band": "commands"
+  },
+  {
+   "prefix": "packages.engine-formula.src.models",
+   "band": "models"
+  },
+  {
+   "prefix": "packages.engine-formula.src.services",
+   "band": "services"
+  },
+  {
+   "prefix": "packages.engine-formula.src.commands",
+   "band": "commands"
+  },
+  {
+   "prefix": "packages.engine-render.src.services",
+   "band": "services"
+  },
+  {
+   "prefix": "packages.find-replace.src.services",
+   "band": "services"
+  },
+  {
+   "prefix": "packages.find-replace.src.commands",
+   "band": "commands"
+  },
+  {
+   "prefix": "packages.network.src.services",
+   "band": "services"
+  },
+  {
+   "prefix": "packages.rpc.src.services",
+   "band": "services"
+  },
+  {
+   "prefix": "packages.sheets.src.models",
+   "band": "models"
+  },
+  {
+   "prefix": "packages.sheets.src.services",
+   "band": "services"
+  },
+  {
+   "prefix": "packages.sheets.src.commands",
+   "band": "commands"
+  },
+  {
+   "prefix": "packages.sheets-conditional-formatting.src.models",
+   "band": "models"
+  },
+  {
+   "prefix": "packages.sheets-conditional-formatting.src.services",
+   "band": "services"
+  },
+  {
+   "prefix": "packages.sheets-conditional-formatting.src.commands",
+   "band": "commands"
+  },
+  {
+   "prefix": "packages.sheets-conditional-formatting-ui.src.commands",
+   "band": "commands"
+  },
+  {
+   "prefix": "packages.sheets-crosshair-highlight.src.services",
+   "band": "services"
+  },
+  {
+   "prefix": "packages.sheets-crosshair-highlight.src.commands",
+   "band": "commands"
+  },
+  {
+   "prefix": "packages.sheets-data-validation.src.common",
+   "band": "common"
+  },
+  {
+   "prefix": "packages.sheets-data-validation.src.models",
+   "band": "models"
+  },
+  {
+   "prefix": "packages.sheets-data-validation.src.services",
+   "band": "services"
+  },
+  {
+   "prefix": "packages.sheets-data-validation.src.commands",
+   "band": "commands"
+  },
+  {
+   "prefix": "packages.sheets-data-validation-ui.src.services",
+   "band": "services"
+  },
+  {
+   "prefix": "packages.sheets-data-validation-ui.src.commands",
+   "band": "commands"
+  },
+  {
+   "prefix": "packages.sheets-drawing.src.common",
+   "band": "common"
+  },
+  {
+   "prefix": "packages.sheets-drawing.src.services",
+   "band": "services"
+  },
+  {
+   "prefix": "packages.sheets-drawing.src.commands",
+   "band": "commands"
+  },
+  {
+   "prefix": "packages.sheets-drawing-ui.src.services",
+   "band": "services"
+  },
+  {
+   "prefix": "packages.sheets-drawing-ui.src.commands",
+   "band": "commands"
+  },
+  {
+   "prefix": "packages.sheets-filter.src.common",
+   "band": "common"
+  },
+  {
+   "prefix": "packages.sheets-filter.src.models",
+   "band": "models"
+  },
+  {
+   "prefix": "packages.sheets-filter.src.services",
+   "band": "services"
+  },
+  {
+   "prefix": "packages.sheets-filter.src.commands",
+   "band": "commands"
+  },
+  {
+   "prefix": "packages.sheets-filter-ui.src.models",
+   "band": "models"
+  },
+  {
+   "prefix": "packages.sheets-filter-ui.src.services",
+   "band": "services"
+  },
+  {
+   "prefix": "packages.sheets-filter-ui.src.commands",
+   "band": "commands"
+  },
+  {
+   "prefix": "packages.sheets-find-replace.src.commands",
+   "band": "commands"
+  },
+  {
+   "prefix": "packages.sheets-formula.src.common",
+   "band": "common"
+  },
+  {
+   "prefix": "packages.sheets-formula.src.services",
+   "band": "services"
+  },
+  {
+   "prefix": "packages.sheets-formula.src.commands",
+   "band": "commands"
+  },
+  {
+   "prefix": "packages.sheets-formula-ui.src.common",
+   "band": "common"
+  },
+  {
+   "prefix": "packages.sheets-formula-ui.src.services",
+   "band": "services"
+  },
+  {
+   "prefix": "packages.sheets-formula-ui.src.commands",
+   "band": "commands"
+  },
+  {
+   "prefix": "packages.sheets-hyper-link.src.models",
+   "band": "models"
+  },
+  {
+   "prefix": "packages.sheets-hyper-link.src.services",
+   "band": "services"
+  },
+  {
+   "prefix": "packages.sheets-hyper-link.src.commands",
+   "band": "commands"
+  },
+  {
+   "prefix": "packages.sheets-hyper-link-ui.src.common",
+   "band": "common"
+  },
+  {
+   "prefix": "packages.sheets-hyper-link-ui.src.services",
+   "band": "services"
+  },
+  {
+   "prefix": "packages.sheets-hyper-link-ui.src.commands",
+   "band": "commands"
+  },
+  {
+   "prefix": "packages.sheets-note.src.models",
+   "band": "models"
+  },
+  {
+   "prefix": "packages.sheets-note.src.commands",
+   "band": "commands"
+  },
+  {
+   "prefix": "packages.sheets-note-ui.src.services",
+   "band": "services"
+  },
+  {
+   "prefix": "packages.sheets-note-ui.src.commands",
+   "band": "commands"
+  },
+  {
+   "prefix": "packages.sheets-numfmt.src.commands",
+   "band": "commands"
+  },
+  {
+   "prefix": "packages.sheets-numfmt-ui.src.commands",
+   "band": "commands"
+  },
+  {
+   "prefix": "packages.sheets-sort.src.services",
+   "band": "services"
+  },
+  {
+   "prefix": "packages.sheets-sort.src.commands",
+   "band": "commands"
+  },
+  {
+   "prefix": "packages.sheets-sort-ui.src.services",
+   "band": "services"
+  },
+  {
+   "prefix": "packages.sheets-sort-ui.src.commands",
+   "band": "commands"
+  },
+  {
+   "prefix": "packages.sheets-table.src.models",
+   "band": "models"
+  },
+  {
+   "prefix": "packages.sheets-table.src.services",
+   "band": "services"
+  },
+  {
+   "prefix": "packages.sheets-table.src.commands",
+   "band": "commands"
+  },
+  {
+   "prefix": "packages.sheets-table-ui.src.services",
+   "band": "services"
+  },
+  {
+   "prefix": "packages.sheets-table-ui.src.commands",
+   "band": "commands"
+  },
+  {
+   "prefix": "packages.sheets-thread-comment.src.models",
+   "band": "models"
+  },
+  {
+   "prefix": "packages.sheets-thread-comment.src.services",
+   "band": "services"
+  },
+  {
+   "prefix": "packages.sheets-thread-comment-ui.src.services",
+   "band": "services"
+  },
+  {
+   "prefix": "packages.sheets-thread-comment-ui.src.commands",
+   "band": "commands"
+  },
+  {
+   "prefix": "packages.sheets-ui.src.common",
+   "band": "common"
+  },
+  {
+   "prefix": "packages.sheets-ui.src.services",
+   "band": "services"
+  },
+  {
+   "prefix": "packages.sheets-ui.src.commands",
+   "band": "commands"
+  },
+  {
+   "prefix": "packages.telemetry.src.services",
+   "band": "services"
+  },
+  {
+   "prefix": "packages.thread-comment.src.common",
+   "band": "common"
+  },
+  {
+   "prefix": "packages.thread-comment.src.models",
+   "band": "models"
+  },
+  {
+   "prefix": "packages.thread-comment.src.services",
+   "band": "services"
+  },
+  {
+   "prefix": "packages.thread-comment.src.commands",
+   "band": "commands"
+  },
+  {
+   "prefix": "packages.thread-comment-ui.src.services",
+   "band": "services"
+  },
+  {
+   "prefix": "packages.thread-comment-ui.src.commands",
+   "band": "commands"
+  },
+  {
+   "prefix": "packages.ui.src.common",
+   "band": "common"
+  },
+  {
+   "prefix": "packages.ui.src.services",
+   "band": "services"
+  },
+  {
+   "prefix": "packages.ui.src.commands",
+   "band": "commands"
+  },
+  {
+   "prefix": "packages.watermark.src.common",
+   "band": "common"
+  },
+  {
+   "prefix": "packages.watermark.src.services",
+   "band": "services"
+  },
+  {
+   "prefix": "*",
+   "band": "rest"
+  }
+ ],
+ "component_depth": 2,
+ "fold_below": 4,
+ "exclude": [
+  "__tests__",
+  "__test__",
+  "__testing__",
+  "node_modules",
+  "dist",
+  "lib",
+  "examples",
+  "mockdata",
+  "*.spec.ts",
+  "*.test.ts",
+  "*.spec.tsx",
+  "*.test.tsx",
+  "*.d.ts",
+  ".*"
+ ]
+}
