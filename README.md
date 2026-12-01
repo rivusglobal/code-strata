@@ -4,15 +4,17 @@ Write down your layers, then see every import that breaks them.
 
 PyTorch's own README says the Inductor runtime *"should not import from other files in `torch._inductor.*`"*. code-strata reads the imports and finds **31** that do. Gitea's guide says `cmd -> routers -> services -> models -> modules` and nothing may go the other way; **50** imports do. VS Code enforces its layers in CI, and the same scan finds **2** in 58,678.
 
-![The PyTorch graph: three layers as rings, the 31 imports from the runtime back into the compiler in lime](examples/pytorch/rings-dark.png)
+![The PyTorch graph: three layers as rings, the 31 imports from the runtime back into the compiler in lime](https://raw.githubusercontent.com/rivusglobal/code-strata/main/examples/pytorch/rings-dark.png)
+
+![Terminal recording: code-strata init . drafts a layers.json for the sample repo, code-strata build . reports 54 imports that break the draft, and open strata.html shows the page](https://raw.githubusercontent.com/rivusglobal/code-strata/main/docs/img/try-it.gif)
 
 You describe the layers in a small JSON file. code-strata reads your imports, puts every module in a layer, and writes one HTML file that shows the imports going the wrong way, so a vague "this code is tangled" becomes a list a maintainer can act on. Python 3.11+, standard library only; it reads Python, JS/TS and Go.
 
 [Live demo](https://rivusglobal.github.io/code-strata/) · [nine real projects, with every breaking import listed](#on-real-projects) · [why a break matters](#why-a-break-matters)
 
-![Screen recording of the page built from Django: eight layers as 3D rings, rotated, viewed from the top and side, the breaking imports traced, one package pinned, then two layer pairs allowed in the rules panel](examples/django/tour.gif)
+![Screen recording of the page built from Django: eight layers as 3D rings, rotated, viewed from the top and side, the breaking imports traced, one package pinned, then two layer pairs allowed in the rules panel](https://raw.githubusercontent.com/rivusglobal/code-strata/main/examples/django/tour.gif)
 
-The recording is the page built from [django/django](https://github.com/django/django) (739 modules) with a layers.json written by hand: 8 layers, 63 imports that cross the rules I wrote. The config, the numbers and what the scan misses are in [examples/django](examples/django). [mp4](examples/django/tour.mp4).
+The recording is the page built from [django/django](https://github.com/django/django) (739 modules) with a layers.json written by hand: 8 layers, 63 imports that cross the rules I wrote. The config, the numbers and what the scan misses are in [examples/django](https://github.com/rivusglobal/code-strata/blob/main/examples/django). [mp4](https://github.com/rivusglobal/code-strata/blob/main/examples/django/tour.mp4).
 
 ## Quickstart
 
@@ -37,8 +39,8 @@ To use it as a CI check, add `--max-breaks N`: the page is still written, and th
 ## The page
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="docs/img/hero-light.png">
-  <img alt="Rings view: six layers drawn as stacked rings, imports as thin grey arcs, the 14 breaking imports in lime" src="docs/img/hero-dark.png" width="880">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/rivusglobal/code-strata/main/docs/img/hero-light.png">
+  <img alt="Rings view: six layers drawn as stacked rings, imports as thin grey arcs, the 14 breaking imports in lime" src="https://raw.githubusercontent.com/rivusglobal/code-strata/main/docs/img/hero-dark.png" width="880">
 </picture>
 
 The Rings tab opens first. Each ring is a layer and each dot is a component. Drag to rotate, hover a dot to light its imports, click to pin it. "Trace breaks" steps through the breaking imports and names each one.
@@ -46,13 +48,13 @@ The Rings tab opens first. Each ring is a layer and each dot is a component. Dra
 The Layers tab draws the same graph as rows. The list on the right groups the breaks by layer pair; click a pair to isolate it.
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="docs/img/layers-light.png">
-  <img alt="Layers view with the breaks grouped by layer pair" src="docs/img/layers-dark.png" width="880">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/rivusglobal/code-strata/main/docs/img/layers-light.png">
+  <img alt="Layers view with the breaks grouped by layer pair" src="https://raw.githubusercontent.com/rivusglobal/code-strata/main/docs/img/layers-dark.png" width="880">
 </picture>
 
 The Rules button opens the allow matrix. Clicking a cell allows or forbids that layer pair and every count updates, so you can see what a rule change would do before you change it. "Copy rules as JSON" gives you the edited matrix to paste back into `layers.json`.
 
-![The rules panel with the allow matrix](docs/img/rules-dark.png)
+![The rules panel with the allow matrix](https://raw.githubusercontent.com/rivusglobal/code-strata/main/docs/img/rules-dark.png)
 
 ## On real projects
 
@@ -60,15 +62,15 @@ Each example is a real open-source project, its layers written down, and the lis
 
 | project | language | the rule | imports across layers | break it |
 |---|---|---|---|---|
-| [PyTorch](examples/pytorch) | Python | `torch._inductor.runtime` must not import the rest of `torch._inductor`, as PyTorch's own README states | 1,521 | **31** imports back into the compiler, in 12 modules |
-| [VS Code](examples/vscode) | TypeScript | `base < platform < editor < workbench`, as its contributor guide states and CI checks | 58,678 | **2**: what a well-governed project looks like |
-| [Home Assistant](examples/home-assistant) | Python | integrations depend on the framework, not the other way (my reading) | 36,921 | **48**: framework helpers import specific integrations; `helpers/service` names 19 |
-| [Gitea](examples/gitea) | Go | `cmd > routers > services > models > modules`, as Gitea's own guide states it | 2,562 | **50**: the bottom layer (`modules`) imports `models` 47 times |
-| [scikit-learn](examples/scikit-learn) | Python | helpers < `base` < estimators (my reading) | 985 | **14** |
-| [Excalidraw](examples/excalidraw) | TypeScript | `app > excalidraw > element > math > common`, from the packages' own dependencies | 812 | **52**: `common` imports `math`, which depends on `common` |
-| [Apache Superset](examples/superset) | Python | `api > commands > daos > models > utils` | 3,086 | **34**: DAOs import their exceptions from `commands`, models import DAOs |
-| [Django](examples/django) | Python | eight layers I wrote | 1,657 | **63** |
-| [Flask](examples/real) | Python | five layers I wrote | 57 | **6** |
+| [PyTorch](https://github.com/rivusglobal/code-strata/blob/main/examples/pytorch) | Python | `torch._inductor.runtime` must not import the rest of `torch._inductor`, as PyTorch's own README states | 1,521 | **31** imports back into the compiler, in 12 modules |
+| [VS Code](https://github.com/rivusglobal/code-strata/blob/main/examples/vscode) | TypeScript | `base < platform < editor < workbench`, as its contributor guide states and CI checks | 58,678 | **2**: what a well-governed project looks like |
+| [Home Assistant](https://github.com/rivusglobal/code-strata/blob/main/examples/home-assistant) | Python | integrations depend on the framework, not the other way (my reading) | 36,921 | **48**: framework helpers import specific integrations; `helpers/service` names 19 |
+| [Gitea](https://github.com/rivusglobal/code-strata/blob/main/examples/gitea) | Go | `cmd > routers > services > models > modules`, as Gitea's own guide states it | 2,562 | **50**: the bottom layer (`modules`) imports `models` 47 times |
+| [scikit-learn](https://github.com/rivusglobal/code-strata/blob/main/examples/scikit-learn) | Python | helpers < `base` < estimators (my reading) | 985 | **14** |
+| [Excalidraw](https://github.com/rivusglobal/code-strata/blob/main/examples/excalidraw) | TypeScript | `app > excalidraw > element > math > common`, from the packages' own dependencies | 812 | **52**: `common` imports `math`, which depends on `common` |
+| [Apache Superset](https://github.com/rivusglobal/code-strata/blob/main/examples/superset) | Python | `api > commands > daos > models > utils` | 3,086 | **34**: DAOs import their exceptions from `commands`, models import DAOs |
+| [Django](https://github.com/rivusglobal/code-strata/blob/main/examples/django) | Python | eight layers I wrote | 1,657 | **63** |
+| [Flask](https://github.com/rivusglobal/code-strata/blob/main/examples/real) | Python | five layers I wrote | 57 | **6** |
 
 ## Why a break matters
 
@@ -89,7 +91,7 @@ Placement maps each module to a layer with the first matching prefix rule in `la
 
 An import between two different layers is a break unless the allow matrix permits that pair. Imports inside one layer are always allowed.
 
-The config is documented in [docs/config.md](docs/config.md). The demo repo is written by [examples/generate_sample.py](examples/generate_sample.py), and the tests pin its counts.
+The config is documented in [docs/config.md](https://github.com/rivusglobal/code-strata/blob/main/docs/config.md). The demo repo is written by [examples/generate_sample.py](https://github.com/rivusglobal/code-strata/blob/main/examples/generate_sample.py), and the tests pin its counts.
 
 ## What it cannot see
 
@@ -109,7 +111,7 @@ It reads your source from disk and writes one file. Nothing is uploaded and the 
 python3 -m unittest discover -s tests
 ```
 
-[CONTRIBUTING.md](CONTRIBUTING.md) covers the sample repo, the screenshots and the recording. There is a Claude Code skill in `skills/code-strata/`.
+[CONTRIBUTING.md](https://github.com/rivusglobal/code-strata/blob/main/CONTRIBUTING.md) covers the sample repo, the screenshots and the recording. There is a Claude Code skill in `skills/code-strata/`.
 
 ## License
 
