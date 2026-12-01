@@ -1,0 +1,931 @@
+{
+ "name": "Hermes Agent (core and bundled plugins)",
+ "source": "https://github.com/NousResearch/hermes-agent/blob/3edbb071473066bd8a4e1203135fd6d7febd1bca/AGENTS.md#L140-L142",
+ "rule": "Don't add core/plugin crossings: core never imports a specific bundled plugin, and plugins use only the published plugin API (hermes_cli/data/plugin_api.json, ctx).",
+ "language": "python",
+ "roots": [
+  "."
+ ],
+ "bands": [
+  {
+   "name": "plugin modules",
+   "color": "#FFAD66"
+  },
+  {
+   "name": "plugin API",
+   "color": "#55A6FF"
+  },
+  {
+   "name": "core",
+   "color": "#7BD88F"
+  }
+ ],
+ "allow": {
+  "plugin modules": [
+   "plugin API"
+  ],
+  "plugin API": [
+   "core"
+  ],
+  "core": [
+   "plugin API"
+  ]
+ },
+ "place": [
+  {
+   "prefix": "plugins.browser.browser_use",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.browser.browserbase",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.browser.firecrawl",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.computer_use.cua",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.config_backends.remote",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.cron_providers.chronos",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.dashboard_auth.basic",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.dashboard_auth.drain",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.dashboard_auth.nous",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.dashboard_auth.self_hosted",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.dashboard_auth.session_token",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.delegation.default",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.disk-cleanup",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.hermes-achievements",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.image_gen.deepinfra",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.image_gen.fal",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.image_gen.krea",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.image_gen.meta-ai",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.image_gen.openai",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.image_gen.openai-codex",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.image_gen.openrouter",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.image_gen.xai",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.kanban",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.model-providers.actual",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.model-providers.ai-gateway",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.model-providers.alibaba",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.model-providers.alibaba-coding-plan",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.model-providers.anthropic",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.model-providers.arcee",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.model-providers.azure-foundry",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.model-providers.bedrock",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.model-providers.commandcode",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.model-providers.custom",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.model-providers.deepinfra",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.model-providers.deepseek",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.model-providers.fireworks",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.model-providers.gmi",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.model-providers.google",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.model-providers.huggingface",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.model-providers.kilocode",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.model-providers.kimi-coding",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.model-providers.lmstudio",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.model-providers.meta-ai",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.model-providers.minimax",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.model-providers.nebius-token-factory",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.model-providers.nous",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.model-providers.novita",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.model-providers.nvidia",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.model-providers.ollama-cloud",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.model-providers.openai-codex",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.model-providers.opencode-zen",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.model-providers.openrouter",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.model-providers.qwen-oauth",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.model-providers.router",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.model-providers.stepfun",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.model-providers.tencent-tokenhub",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.model-providers.upstage",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.model-providers.vertex",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.model-providers.xai",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.model-providers.xiaomi",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.model-providers.zai",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.platforms.a2a",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.platforms.bluebubbles",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.platforms.buzz",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.platforms.discord",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.platforms.email",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.platforms.google_chat",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.platforms.irc",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.platforms.line",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.platforms.matrix",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.platforms.mattermost",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.platforms.ntfy",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.platforms.photon",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.platforms.raft",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.platforms.signal",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.platforms.simplex",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.platforms.slack",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.platforms.sms",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.platforms.teams",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.platforms.telegram",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.platforms.whatsapp",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.platforms.whatsapp_cloud",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.security-guidance",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.video_gen.deepinfra",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.video_gen.fal",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.video_gen.openrouter",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.video_gen.xai",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.web.brave_free",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.web.ddgs",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.web.exa",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.web.firecrawl",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.web.keenable",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.web.openai_native",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.web.parallel",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.web.perplexity",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.web.searxng",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.web.tavily",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "plugins.web.xai",
+   "band": "plugin modules"
+  },
+  {
+   "prefix": "agent.account_usage",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "agent.acp_client",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "agent.aux_accounting",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "agent.bounded_response",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "agent.browser_page_backend",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "agent.browser_provider",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "agent.context_engine",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "agent.context_references",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "agent.credential_pool",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "agent.credential_pool_plugin",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "agent.delegation_backends",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "agent.delegation_provider",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "agent.file_safety",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "agent.gemini_model_family",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "agent.gemini_urls",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "agent.image_gen_provider",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "agent.memory_manager",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "agent.memory_provider",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "agent.output_budget_timeout",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "agent.plugin_llm",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "agent.process_bootstrap",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "agent.reasoning_effort",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "agent.redact",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "agent.retry_utils",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "agent.runtime_cwd",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "agent.secret_scope",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "agent.secret_sources.base",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "agent.ssl_verify",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "agent.subagent_lifecycle",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "agent.terminal_env_provider",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "agent.transcription_provider",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "agent.transports",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "agent.transports.chat_completions",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "agent.tts_provider",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "agent.usage_pricing",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "agent.vault_backends.base",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "agent.vault_store",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "agent.video_gen_provider",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "agent.web_search_provider",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "approval.clarify_gateway",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "approval.gate",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "browser.supervisor",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "browser.supervisor_capture",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "cli",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "cron.execution_identity",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "cron.plugin_api",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "gateway.approval_actor",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "gateway.config",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "gateway.platform_registry",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "gateway.platforms._http_client_limits",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "gateway.platforms._shared",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "gateway.platforms.access_policy_mixin",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "gateway.platforms.base",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "gateway.platforms.event",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "gateway.platforms.helpers",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "gateway.platforms.session_model",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "gateway.response_filters",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "gateway.session_context",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "gateway.status",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "hermes_cli.auth",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "hermes_cli.auth_constants",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "hermes_cli.auth_model_picker",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "hermes_cli.auth_oauth_pkce_plugin",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "hermes_cli.auth_xai",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "hermes_cli.chat_launch",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "hermes_cli.cli_output",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "hermes_cli.config",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "hermes_cli.config_providers",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "hermes_cli.dashboard_auth",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "hermes_cli.gateway_chat",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "hermes_cli.gateway_setup_wizard",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "hermes_cli.model_setup",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "hermes_cli.platform_actions",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "hermes_cli.plugin_events",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "hermes_cli.plugin_provider_requests",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "hermes_cli.plugin_session",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "hermes_cli.plugins",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "hermes_cli.plugins_ledger",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "hermes_cli.plugins_state",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "hermes_cli.profiles_run_elsewhere",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "hermes_cli.session_worktree",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "hermes_cli.setup",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "hermes_cli.urllib_security",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "hermes_cli.version_info",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "hermes_constants",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "hermes_dir_acl",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "hermes_platform",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "hermes_state",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "hermes_state_registry",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "hermes_time",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "hermes_yaml",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "persistence",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "persistence.conversation.messages",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "persistence.conversation.search",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "persistence.conversation.sessions",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "persistence.housekeeping.maintenance",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "persistence.housekeeping.state_meta",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "persistence_assembly",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "plugins.plugin_storage",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "plugins.plugin_utils",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "pm",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "process_identity",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "providers",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "providers.base",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "session_rescue",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "sqlite_support",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "storage_errors",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "storage_limits",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "storage_user_copy",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "terminal_backends",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "terminal_backends.environment",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "tools.computer_use.backend",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "tools.registry",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "tools.schema_sanitizer",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "tools.skill_usage",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "tools.skills_sync",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "tools.skills_tool",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "utils",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "utils.url_safety",
+   "band": "plugin API"
+  },
+  {
+   "prefix": "*",
+   "band": "core"
+  }
+ ],
+ "component_depth": 2,
+ "fold_below": 4,
+ "exclude": [
+  "tests",
+  "tests-js",
+  "scripts",
+  "website",
+  "skills",
+  "optional-skills",
+  "optional-mcps",
+  "evals",
+  "docs",
+  "plugin-catalog",
+  "nix",
+  "docker",
+  "contributors",
+  "conftest.py",
+  "test_*.py",
+  "node_modules",
+  "dist",
+  "venv",
+  ".*"
+ ]
+}

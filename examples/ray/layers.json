@@ -1,0 +1,29 @@
+{
+  "name": "Ray (libraries and ray._private)",
+  "source": "https://github.com/ray-project/ray/blob/8ac9c86ee5dc101bb73844675381fa28e15e6e5b/python/ray/_common/README.md",
+  "rule": "Libraries should _not_ depend on `ray._private`.",
+  "language": "python",
+  "roots": ["python"],
+  "bands": [
+    {"name": "libraries", "color": "#FFAD66"},
+    {"name": "core", "color": "#55A6FF"},
+    {"name": "private", "color": "#7BD88F"}
+  ],
+  "allow": {
+    "libraries": ["core"],
+    "core": ["libraries", "private"],
+    "private": ["libraries", "core"]
+  },
+  "place": [
+    {"prefix": "ray.data", "band": "libraries"},
+    {"prefix": "ray.train", "band": "libraries"},
+    {"prefix": "ray.tune", "band": "libraries"},
+    {"prefix": "ray.serve", "band": "libraries"},
+    {"prefix": "ray.rllib", "band": "libraries"},
+    {"prefix": "ray._private", "band": "private"},
+    {"prefix": "*", "band": "core"}
+  ],
+  "component_depth": 2,
+  "fold_below": 4,
+  "exclude": ["tests", "test", "conftest.py", "test_*.py", "*_test.py", "fixtures", "examples", "node_modules", ".*"]
+}

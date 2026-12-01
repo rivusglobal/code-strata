@@ -2,12 +2,14 @@
 
 ## Unreleased
 
+- Examples checked against a rule each project wrote itself: Hermes Agent (260 crossings of its core/plugin boundary), Univer (116 imports up its per-plugin folder order) and Ray (67 imports from its libraries into `ray._private`). `docs/real-project-candidates.md` now ranks every project tried by GitHub stars.
+
 ## 0.2.0 - 2026-12-01
 
 Real projects:
 
-- Examples on nine open-source projects, each with a hand-written layers.json, the commit it was run on, the import graph (`modules.json`) and what the scan misses: PyTorch (31 imports from `torch._inductor.runtime` back into the compiler, against its own README), VS Code (2 in 58,678), Home Assistant (48), Gitea (50 against its own stated rule), scikit-learn (14), Excalidraw (52), Apache Superset (34), Django (63, with a recording of the rings view) and Flask (6).
-- README opens with the PyTorch, Gitea and VS Code results, has a table of all nine, and a section on why a break matters.
+- Examples on eight open-source projects, each with a hand-written layers.json, the commit it was run on, the import graph (`modules.json`) and what the scan misses: PyTorch (31 imports from `torch._inductor.runtime` back into the compiler, against its own README), Home Assistant (48), Gitea (50 against its own stated rule), scikit-learn (14), Excalidraw (52), Apache Superset (34), Django (63, with a recording of the rings view) and Flask (6).
+- README opens with real-project results, has a table of every example, and a section on why a break matters.
 
 Command line:
 
