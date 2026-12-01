@@ -2,7 +2,7 @@
 
 Write down your layers, then see every import that breaks them.
 
-PyTorch's own README says the Inductor runtime *"should not import from other files in `torch._inductor.*`"*. code-strata reads the imports and finds **31** that do. Gitea's guide says `cmd -> routers -> services -> models -> modules` and nothing may go the other way; **50** imports do. VS Code enforces its layers in CI, and the same scan finds **2** in 58,678.
+PyTorch's own README says the Inductor runtime *"should not import from other files in `torch._inductor.*`"*. code-strata reads the imports and finds **31** that do. Gitea's guide says `cmd -> routers -> services -> models -> modules` and nothing may go the other way; **50** imports do. PostHog's architecture doc says core may import a product only through its facade; **580** imports go around it. VS Code enforces its layers in CI, and the same scan finds **2** in 58,678.
 
 ![The PyTorch graph: three layers as rings, the 31 imports from the runtime back into the compiler in lime](https://raw.githubusercontent.com/rivusglobal/code-strata/main/examples/pytorch/rings-dark.png)
 
@@ -10,7 +10,7 @@ PyTorch's own README says the Inductor runtime *"should not import from other fi
 
 You describe the layers in a small JSON file. code-strata reads your imports, puts every module in a layer, and writes one HTML file that shows the imports going the wrong way, so a vague "this code is tangled" becomes a list a maintainer can act on. Python 3.11+, standard library only; it reads Python, JS/TS and Go.
 
-[Live demo](https://rivusglobal.github.io/code-strata/) · [nine real projects, with every breaking import listed](#on-real-projects) · [why a break matters](#why-a-break-matters)
+[Live demo](https://rivusglobal.github.io/code-strata/) · [twelve real projects, with every breaking import listed](#on-real-projects) · [why a break matters](#why-a-break-matters)
 
 ![Screen recording of the page built from Django: eight layers as 3D rings, rotated, viewed from the top and side, the breaking imports traced, one package pinned, then two layer pairs allowed in the rules panel](https://raw.githubusercontent.com/rivusglobal/code-strata/main/examples/django/tour.gif)
 
@@ -58,10 +58,13 @@ The Rules button opens the allow matrix. Clicking a cell allows or forbids that 
 
 ## On real projects
 
-Each example is a real open-source project, its layers written down, and the list of imports that break them. Nothing is changed in the projects; the page turns "this code feels tangled" into a list a maintainer can act on. Each folder has the layers.json, the commit it was run on, the graph (`modules.json`, so you can rebuild the page without the project), and what the scan misses.
+Each example is a real open-source project, its layers written down, and the list of imports that break them. Nothing is changed in the projects; the page turns "this code feels tangled" into a list a maintainer can act on. Each folder has the layers.json, the commit it was run on, the graph (`modules.json`, so you can rebuild the page without the project), and what the scan misses. Every project tried for these examples, kept or not, is in [docs/real-project-candidates.md](https://github.com/rivusglobal/code-strata/blob/main/docs/real-project-candidates.md).
 
 | project | language | the rule | imports across layers | break it |
 |---|---|---|---|---|
+| [PostHog](https://github.com/rivusglobal/code-strata/blob/main/examples/posthog) | Python | core imports a product only through its `backend/facade/`, as PostHog's architecture doc states | 23,735 | **580**: core into product internals, 286 of them into `backend.models` |
+| [Apache Airflow](https://github.com/rivusglobal/code-strata/blob/main/examples/airflow) | Python | core and the Task SDK do not import each other, as Airflow's own pre-commit hooks check | 149 | **149**: 103 core to SDK, 46 SDK to core |
+| [Saleor](https://github.com/rivusglobal/code-strata/blob/main/examples/saleor) | Python | non-GraphQL code never imports the `graphql` layer, as Saleor's AGENTS.md states | 2,657 | **73**, from 54 domain modules |
 | [PyTorch](https://github.com/rivusglobal/code-strata/blob/main/examples/pytorch) | Python | `torch._inductor.runtime` must not import the rest of `torch._inductor`, as PyTorch's own README states | 1,521 | **31** imports back into the compiler, in 12 modules |
 | [VS Code](https://github.com/rivusglobal/code-strata/blob/main/examples/vscode) | TypeScript | `base < platform < editor < workbench`, as its contributor guide states and CI checks | 58,678 | **2**: what a well-governed project looks like |
 | [Home Assistant](https://github.com/rivusglobal/code-strata/blob/main/examples/home-assistant) | Python | integrations depend on the framework, not the other way (my reading) | 36,921 | **48**: framework helpers import specific integrations; `helpers/service` names 19 |
