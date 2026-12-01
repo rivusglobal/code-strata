@@ -1,0 +1,116 @@
+{
+ "name": "Apache Superset",
+ "language": "python",
+ "roots": [
+  "."
+ ],
+ "bands": [
+  {
+   "name": "api",
+   "color": "#FFAD66"
+  },
+  {
+   "name": "commands",
+   "color": "#55A6FF"
+  },
+  {
+   "name": "daos",
+   "color": "#7BD88F"
+  },
+  {
+   "name": "models",
+   "color": "#B48EAD"
+  },
+  {
+   "name": "utils",
+   "color": "#9AA0A6"
+  },
+  {
+   "name": "shared",
+   "color": "#6B7280"
+  }
+ ],
+ "allow": {
+  "api": [
+   "commands",
+   "daos",
+   "models",
+   "utils",
+   "shared"
+  ],
+  "commands": [
+   "daos",
+   "models",
+   "utils",
+   "shared"
+  ],
+  "daos": [
+   "models",
+   "utils",
+   "shared"
+  ],
+  "models": [
+   "utils",
+   "shared"
+  ],
+  "utils": [
+   "shared"
+  ],
+  "shared": [
+   "api",
+   "commands",
+   "daos",
+   "models",
+   "utils"
+  ]
+ },
+ "place": [
+  {
+   "prefix": "superset.commands",
+   "band": "commands"
+  },
+  {
+   "prefix": "superset.daos",
+   "band": "daos"
+  },
+  {
+   "prefix": "superset.models",
+   "band": "models"
+  },
+  {
+   "prefix": "superset.utils",
+   "band": "utils"
+  },
+  {
+   "prefix": "superset.views",
+   "band": "api"
+  },
+  {
+   "prefix": "superset.views",
+   "band": "api"
+  },
+  {
+   "prefix": "*",
+   "band": "shared"
+  }
+ ],
+ "component_depth": 2,
+ "fold_below": 6,
+ "exclude": [
+  "tests",
+  "migrations",
+  "superset-frontend",
+  "docs",
+  "scripts",
+  "node_modules",
+  "static",
+  "translations",
+  "templates",
+  ".*",
+  "docker",
+  "RELEASING",
+  "superset-websocket",
+  "superset-extensions-cli",
+  "superset-core"
+ ]
+}
