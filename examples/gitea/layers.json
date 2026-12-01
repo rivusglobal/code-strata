@@ -1,0 +1,31 @@
+{
+  "name": "Gitea",
+  "language": "go",
+  "roots": ["."],
+  "bands": [
+    {"name": "cmd", "color": "#FFAD66"},
+    {"name": "routers", "color": "#55A6FF"},
+    {"name": "services", "color": "#7BD88F"},
+    {"name": "models", "color": "#B48EAD"},
+    {"name": "modules", "color": "#9AA0A6"}
+  ],
+  "allow": {
+    "cmd": ["routers", "services", "models", "modules"],
+    "routers": ["services", "models", "modules"],
+    "services": ["models", "modules"],
+    "models": ["modules"],
+    "modules": []
+  },
+  "place": [
+    {"prefix": "cmd", "band": "cmd"},
+    {"prefix": "gitea", "band": "cmd"},
+    {"prefix": "routers", "band": "routers"},
+    {"prefix": "services", "band": "services"},
+    {"prefix": "models", "band": "models"},
+    {"prefix": "modules", "band": "modules"},
+    {"prefix": "*", "band": "cmd"}
+  ],
+  "component_depth": 2,
+  "fold_below": 3,
+  "exclude": ["tests", "tools", "build", "contrib", "modelmigration", "node_modules", ".*"]
+}

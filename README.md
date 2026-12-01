@@ -52,7 +52,15 @@ The Rules button opens the allow matrix. Clicking a cell allows or forbids that 
 
 ## On real projects
 
-[examples/superset](examples/superset) maps Apache Superset (1,286 modules, 34 imports that go up the api > commands > daos > models > utils rule, listed one by one). [examples/django](examples/django) maps Django (739 modules, 8 layers, 63 imports across the rules I wrote). [examples/real](examples/real) maps Flask (24 modules, 5 layers, 6 imports). Each has the hand-written layers.json, the commit it was run on, and what the scan misses.
+Each example is a real open-source project, its layers written down, and the list of imports that break them. Nothing is changed in the projects; the page turns "this code feels tangled" into a list a maintainer can act on. Each folder has the layers.json, the commit it was run on, the graph (`modules.json`, so you can rebuild the page without the project), and what the scan misses.
+
+| project | language | the rule | imports across layers | break it |
+|---|---|---|---|---|
+| [Gitea](examples/gitea) | Go | `cmd > routers > services > models > modules`, as Gitea's own guide states it | 2,562 | **50**: the bottom layer (`modules`) imports `models` 47 times |
+| [Excalidraw](examples/excalidraw) | TypeScript | `app > excalidraw > element > math > common`, from the packages' own dependencies | 812 | **52**: `common` imports `math`, which depends on `common` |
+| [Apache Superset](examples/superset) | Python | `api > commands > daos > models > utils` | 3,086 | **34**: DAOs import their exceptions from `commands`, models import DAOs |
+| [Django](examples/django) | Python | eight layers I wrote | 1,657 | **63** |
+| [Flask](examples/real) | Python | five layers I wrote | 57 | **6** |
 
 ## How it works
 
