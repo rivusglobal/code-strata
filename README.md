@@ -52,7 +52,7 @@ The Rules button opens the allow matrix. Clicking a cell allows or forbids that 
 
 ## On real projects
 
-[examples/django](examples/django) maps Django (739 modules, 8 layers, 63 imports across the rules I wrote). [examples/real](examples/real) maps Flask (24 modules, 5 layers, 6 imports). Each has the hand-written layers.json, the commit it was run on, and what the scan misses.
+[examples/superset](examples/superset) maps Apache Superset (1,286 modules, 34 imports that go up the api > commands > daos > models > utils rule, listed one by one). [examples/django](examples/django) maps Django (739 modules, 8 layers, 63 imports across the rules I wrote). [examples/real](examples/real) maps Flask (24 modules, 5 layers, 6 imports). Each has the hand-written layers.json, the commit it was run on, and what the scan misses.
 
 ## How it works
 
