@@ -131,7 +131,7 @@ function frame(now) {
     const dim = f && e.s !== f && e.t !== f ? .07 : 1, col = e.up ? T.up : T.edge;
     ctx.beginPath(); ctx.moveTo(a.x, ay); ctx.bezierCurveTo(a.x, ay + d, b.x, by - d, b.x, by);
     if (e.up && T.glow) { ctx.shadowColor = T.sig; ctx.shadowBlur = traceE ? 16 : 5; }
-    ctx.strokeStyle = `rgba(${col},${traceE ? 1 : (e.up ? .95 : .12) * dim * (f ? 1.6 : 1)})`; ctx.lineWidth = (.8 + 2.6 * Math.sqrt(e.n / mx)) / Math.max(1, k * .9) * (traceE ? 2.5 : 1); ctx.stroke(); ctx.shadowBlur = 0;
+    ctx.strokeStyle = `rgba(${col},${traceE ? 1 : (e.up ? .95 : T.glow ? .35 : .12) * dim * (f ? 1.6 : 1)})`; ctx.lineWidth = (.8 + 2.6 * Math.sqrt(e.n / mx)) / Math.max(1, k * .9) * (traceE ? 2.5 : 1); ctx.stroke(); ctx.shadowBlur = 0;
     if (e.up) { const u = ((now / (traceE ? 1500 : 2600)) + (e.s.length + e.t.length) * .071) % 1, v = 1 - u; const bx = v * v * v * a.x + 3 * v * v * u * a.x + 3 * v * u * u * b.x + u * u * u * b.x, bY = v * v * v * ay + 3 * v * v * u * (ay + d) + 3 * v * u * u * (by - d) + u * u * u * by;
       ctx.fillStyle = T.pulse; if (T.glow) { ctx.shadowColor = T.sig; ctx.shadowBlur = 12; } ctx.beginPath(); ctx.arc(bx, bY, (traceE ? 5 : 3) / Math.max(1, k * .8), 0, 7); ctx.fill(); ctx.shadowBlur = 0; }
   });

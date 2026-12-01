@@ -185,7 +185,7 @@ function frame(now) {
     const dim = f &amp;&amp; e.s !== f &amp;&amp; e.t !== f ? .08 : 1, col = e.up ? T.up : T.edge;
     ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.quadraticCurveTo(pc.x, pc.y, pb.x, pb.y);
     if (e.up &amp;&amp; T.glow) { ctx.shadowColor = T.sig; ctx.shadowBlur = traceE ? 18 : 6; }
-    ctx.strokeStyle = `rgba(${col},${traceE ? 1 : (e.up ? .95 : .1) * dim * (f ? 1.6 : 1)})`; ctx.lineWidth = (.6 + 2.2 * Math.sqrt(e.n / mx)) * Math.max(.8, (pa.s + pb.s) / 2 / k) * (traceE ? 2.5 : 1); ctx.stroke(); ctx.shadowBlur = 0;
+    ctx.strokeStyle = `rgba(${col},${traceE ? 1 : (e.up ? .95 : T.glow ? .32 : .1) * dim * (f ? 1.6 : 1)})`; ctx.lineWidth = (.6 + 2.2 * Math.sqrt(e.n / mx)) * Math.max(.8, (pa.s + pb.s) / 2 / k) * (traceE ? 2.5 : 1); ctx.stroke(); ctx.shadowBlur = 0;
     if (e.up || (f &amp;&amp; (e.s === f || e.t === f))) { const u = ((tm / (e.up ? 2.2 : 1.6)) + (e.s.length * 7 + e.t.length) * .053) % 1, v = 1 - u, px = v * v * pa.x + 2 * v * u * pc.x + u * u * pb.x, py = v * v * pa.y + 2 * v * u * pc.y + u * u * pb.y;
       ctx.fillStyle = e.up ? T.pulse : T.ink; if (T.glow &amp;&amp; e.up) { ctx.shadowColor = T.sig; ctx.shadowBlur = 12; } ctx.beginPath(); ctx.arc(px, py, e.up ? (traceE ? 5 : 3.2) : 2.4, 0, 7); ctx.fill(); ctx.shadowBlur = 0; }
   });
@@ -329,7 +329,7 @@ h1{margin:0 0 12px;font:600 15px var(--sans);color:var(--mut)}
 .key{display:flex;flex-wrap:wrap;gap:0 22px}.key div{border-bottom:0;padding:3px 0}
 .stage{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:2px;background:var(--stage)}
 canvas{touch-action:none;position:absolute;inset:0;width:100%;height:100%;cursor:grab}canvas.drag{cursor:grabbing}
-.hint{position:absolute;right:14px;top:10px;color:var(--mut);font:400 11px var(--mono);pointer-events:none}
+.hint{color:var(--mut);font:400 11px var(--mono)}
 aside{overflow:auto;padding:18px;border-radius:2px;background:var(--panel);border:1px solid var(--line)}
 @media (max-width:900px){.hint{display:none}.app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 60vh auto}.top{grid-column:1}}
 &lt;/style&gt;
@@ -342,9 +342,10 @@ aside{overflow:auto;padding:18px;border-radius:2px;background:var(--panel);borde
   &lt;div class=&quot;ctl&quot;&gt;
    &lt;div class=&quot;row&quot;&gt;&lt;button id=&quot;mA&quot; aria-pressed=&quot;true&quot;&gt;All imports&lt;/button&gt;&lt;button id=&quot;mB&quot; aria-pressed=&quot;false&quot;&gt;Breaks only&lt;/button&gt;&lt;button id=&quot;trace&quot;&gt;Trace breaks&lt;/button&gt;&lt;button id=&quot;rs&quot;&gt;Fit all&lt;/button&gt;&lt;button id=&quot;rulesBtn&quot;&gt;Rules&lt;/button&gt;&lt;input id=&quot;q&quot; type=&quot;search&quot; placeholder=&quot;search component or module&quot; aria-label=&quot;search&quot;&gt;&lt;/div&gt;
    &lt;div class=&quot;key&quot; id=&quot;key&quot;&gt;&lt;/div&gt;
+   &lt;div class=&quot;hint&quot;&gt;scroll to move &amp;middot; pinch or &amp;#8984;/ctrl + scroll to zoom &amp;middot; drag to pan &amp;middot; hover a box to trace its imports &amp;middot; click to pin&lt;/div&gt;
   &lt;/div&gt;
  &lt;/header&gt;
- &lt;main class=&quot;stage&quot;&gt;&lt;canvas id=&quot;c&quot;&gt;&lt;/canvas&gt;&lt;div class=&quot;hint&quot;&gt;scroll to move &amp;middot; pinch or &amp;#8984;/ctrl + scroll to zoom &amp;middot; drag to pan &amp;middot; hover a box to trace its imports &amp;middot; click to pin&lt;/div&gt;&lt;/main&gt;
+ &lt;main class=&quot;stage&quot;&gt;&lt;canvas id=&quot;c&quot;&gt;&lt;/canvas&gt;&lt;/main&gt;
  &lt;aside id=&quot;side&quot;&gt;&lt;/aside&gt;
 &lt;/div&gt;
 &lt;div id=&quot;banner&quot;&gt;&lt;/div&gt;
@@ -451,7 +452,7 @@ function frame(now) {
     const dim = f &amp;&amp; e.s !== f &amp;&amp; e.t !== f ? .07 : 1, col = e.up ? T.up : T.edge;
     ctx.beginPath(); ctx.moveTo(a.x, ay); ctx.bezierCurveTo(a.x, ay + d, b.x, by - d, b.x, by);
     if (e.up &amp;&amp; T.glow) { ctx.shadowColor = T.sig; ctx.shadowBlur = traceE ? 16 : 5; }
-    ctx.strokeStyle = `rgba(${col},${traceE ? 1 : (e.up ? .95 : .12) * dim * (f ? 1.6 : 1)})`; ctx.lineWidth = (.8 + 2.6 * Math.sqrt(e.n / mx)) / Math.max(1, k * .9) * (traceE ? 2.5 : 1); ctx.stroke(); ctx.shadowBlur = 0;
+    ctx.strokeStyle = `rgba(${col},${traceE ? 1 : (e.up ? .95 : T.glow ? .35 : .12) * dim * (f ? 1.6 : 1)})`; ctx.lineWidth = (.8 + 2.6 * Math.sqrt(e.n / mx)) / Math.max(1, k * .9) * (traceE ? 2.5 : 1); ctx.stroke(); ctx.shadowBlur = 0;
     if (e.up) { const u = ((now / (traceE ? 1500 : 2600)) + (e.s.length + e.t.length) * .071) % 1, v = 1 - u; const bx = v * v * v * a.x + 3 * v * v * u * a.x + 3 * v * u * u * b.x + u * u * u * b.x, bY = v * v * v * ay + 3 * v * v * u * (ay + d) + 3 * v * u * u * (by - d) + u * u * u * by;
       ctx.fillStyle = T.pulse; if (T.glow) { ctx.shadowColor = T.sig; ctx.shadowBlur = 12; } ctx.beginPath(); ctx.arc(bx, bY, (traceE ? 5 : 3) / Math.max(1, k * .8), 0, 7); ctx.fill(); ctx.shadowBlur = 0; }
   });
