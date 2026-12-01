@@ -1,0 +1,99 @@
+{
+ "name": "Excalidraw",
+ "language": "js",
+ "roots": [
+  "."
+ ],
+ "bands": [
+  {
+   "name": "app",
+   "color": "#FFAD66"
+  },
+  {
+   "name": "excalidraw",
+   "color": "#55A6FF"
+  },
+  {
+   "name": "element",
+   "color": "#7BD88F"
+  },
+  {
+   "name": "math",
+   "color": "#B48EAD"
+  },
+  {
+   "name": "common",
+   "color": "#9AA0A6"
+  }
+ ],
+ "allow": {
+  "app": [
+   "excalidraw",
+   "element",
+   "math",
+   "common"
+  ],
+  "excalidraw": [
+   "element",
+   "math",
+   "common"
+  ],
+  "element": [
+   "math",
+   "common"
+  ],
+  "math": [
+   "common"
+  ],
+  "common": []
+ },
+ "place": [
+  {
+   "prefix": "packages.utils",
+   "band": "excalidraw"
+  },
+  {
+   "prefix": "packages.excalidraw",
+   "band": "excalidraw"
+  },
+  {
+   "prefix": "packages.element",
+   "band": "element"
+  },
+  {
+   "prefix": "packages.math",
+   "band": "math"
+  },
+  {
+   "prefix": "packages.common",
+   "band": "common"
+  },
+  {
+   "prefix": "packages",
+   "band": "common"
+  },
+  {
+   "prefix": "*",
+   "band": "app"
+  }
+ ],
+ "component_depth": 3,
+ "fold_below": 4,
+ "exclude": [
+  "node_modules",
+  "dist",
+  "build",
+  "tests",
+  "test",
+  "*.test.ts",
+  "*.test.tsx",
+  "*.d.ts",
+  "examples",
+  "scripts",
+  "public",
+  "firebase-project",
+  "dev-docs",
+  "*.js",
+  "*.mjs"
+ ]
+}
