@@ -233,6 +233,20 @@ class JavaScript(unittest.TestCase):
         self.assertEqual(res.modules["src.app"]["imports"], ["src.lib", "src.view"])
         self.assertEqual(res.unresolved, 0)
 
+    def test_tsconfig_exact_paths_entry_resolves_only_the_exact_specifier(self):
+        tsconfig = '{"compilerOptions": {"paths": {"@pkg/core": ["./packages/core/src/index.ts"]}}}'
+        with tempfile.TemporaryDirectory() as t:
+            r = Path(t)
+            (r / "packages/core/src").mkdir(parents=True)
+            (r / "packages/app").mkdir()
+            (r / "tsconfig.json").write_text(tsconfig)
+            (r / "packages/core/src/index.ts").write_text("export const c = 1;\n")
+            (r / "packages/app/main.ts").write_text("import { c } from '@pkg/core';\nimport x from '@pkg/core-extra';\n")
+            self.assertEqual(javascript.tsconfig_exact(r), {"@pkg/core": "packages/core/src/index.ts"})
+            res = javascript.scan(r, [], ["."], {})
+        self.assertEqual(res.modules["packages.app.main"]["imports"], ["packages.core.src"])
+        self.assertEqual(res.external, 1)
+
     def test_tsconfig_paths_become_aliases_and_layers_json_wins(self):
         tsconfig = (
             '{\n  // comment with "quotes"\n  "$schema": "https://json.schemastore.org/tsconfig",\n'
