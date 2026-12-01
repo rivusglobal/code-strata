@@ -1,5 +1,6 @@
 """JS/TS scanner (regex, basic). Relative imports and aliases: those in layers.json plus the
-`compilerOptions.paths` of <root>/tsconfig.json.
+`compilerOptions.paths` of <root>/tsconfig.json. A `./x.js` specifier resolves to `x.ts` or `x.tsx` (the
+TypeScript ESM convention) when no `x.js` exists.
 
 Misses: tsconfig `extends`, exact (no `*`) paths entries, `baseUrl`-only imports, computed requires, and
 anything a bundler resolves by convention. Module name = file path without extension, dots for slashes.
@@ -14,6 +15,7 @@ from pathlib import Path
 from . import ScanResult, iter_files
 
 SUFFIXES = (".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".mts", ".cts")
+TS_FOR_JS = {".js": (".ts", ".tsx"), ".jsx": (".tsx",), ".mjs": (".mts",), ".cjs": (".cts",)}
 SPEC = re.compile(
     r"""(?:\bimport\s+(?:[^'"()]*?\bfrom\s*)?|\bexport\s+[^'"()]*?\bfrom\s*|\brequire\s*\(\s*|\bimport\s*\(\s*)(['"])([^'"\n]+)\1"""
 )
@@ -25,7 +27,8 @@ JSONC = re.compile(r'("(?:\\.|[^"\\])*")|//[^\n]*|/\*.*?\*/|,(?=\s*[}\]])', re.S
 
 
 def tsconfig_aliases(root: Path) -> dict[str, str]:
-    """`"@/*": ["src/*"]` -> {"@/": "src/"}, relative to baseUrl. First target of each pattern ending in `*`."""
+    """`"@/*": ["src/*"]` -> {"@/": "src/"}, relative to baseUrl. First target of each pattern ending in `*`; a target like
+    `src/*.ts` drops the extension, since resolution tries every suffix."""
     path = root / "tsconfig.json"
     if not path.exists():
         return {}
@@ -36,9 +39,9 @@ def tsconfig_aliases(root: Path) -> dict[str, str]:
         raise SystemExit(f"{path}: cannot parse ({e}); fix it or list the aliases in layers.json") from None
     base = opts.get("baseUrl", ".")
     return {
-        pat[:-1]: Path(base, targets[0][:-1]).as_posix()
+        pat[:-1]: Path(base, targets[0].rpartition("*")[0]).as_posix()
         for pat, targets in opts.get("paths", {}).items()
-        if pat.endswith("*") and pat != "*" and targets and targets[0].endswith("*")
+        if pat.endswith("*") and pat != "*" and targets and targets[0].rpartition("*")[2] in ("", *SUFFIXES)
     }
 
 
@@ -72,10 +75,11 @@ def scan(root: Path, exclude: list[str], roots: list[str], aliases: dict[str, st
             else:
                 result.external += 1
                 continue
+            ts_sources = [target.with_suffix(s) for s in TS_FOR_JS.get(target.suffix, ())]
             hit = next(
                 (
                     c
-                    for c in [target, *(Path(f"{target}{s}") for s in SUFFIXES), *(target / f"index{s}" for s in SUFFIXES)]
+                    for c in [target, *ts_sources, *(Path(f"{target}{s}") for s in SUFFIXES), *(target / f"index{s}" for s in SUFFIXES)]
                     if c in by_path
                 ),
                 None,
