@@ -9,9 +9,9 @@
 - Page changes: rebuild the demo (`python -m code_strata build examples/sample --out docs/index.html`),
   run `node tools/capture.mjs docs/index.html docs/img` (clicks through the page, fails if a check
   breaks), then `node tools/record.mjs docs/index.html /tmp/frames` and `tools/encode.sh /tmp/frames docs/img`
-  for the tour (needs Chrome, ffmpeg, gifski).
+  for the tour (needs Chrome, ffmpeg, gifski). `tools/media.sh` turns the PNG captures into the 880 px WebP stills the README loads (needs cwebp). Keep README media light: the first image under 150 KB, each GIF under 600 KB, each still under 100 KB.
 - The Pages demo and the README stills come from `examples/sample`; the README recording comes from `examples/django`. `examples/real` and `examples/django` are the
   only places a third-party project appears, as module names and counts only, with its repo and commit cited.
-- The Django recording: `python -m code_strata build <django checkout> --config examples/django/layers.json --out examples/django/strata.html`, then `node tools/record.mjs examples/django/strata.html /tmp/frames 20 tools/story-django.mjs`.
+- The Django recording: `python -m code_strata build <django checkout> --config examples/django/layers.json --out examples/django/strata.html`, then `node tools/record.mjs examples/django/strata.html /tmp/frames 20 tools/story-django.mjs` and `tools/encode.sh /tmp/frames examples/django` (tour.gif at 640 px and 10 fps, tour.mp4; delete the stray tour.webm).
 - The README terminal GIF: `PYTHON=python3.13 tools/try-it.sh` (runs init and build on a copy of `examples/sample`, writes `docs/img/try-it.gif`; needs Chrome, ffmpeg, gifski).
 - Releases: see [RELEASING.md](RELEASING.md).
