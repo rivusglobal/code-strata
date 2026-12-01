@@ -1,6 +1,6 @@
 {
   "name": "code-strata",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Map your code into layers and see which imports break the layer rules.",
   "license": "MIT",
   "skills": "./skills"

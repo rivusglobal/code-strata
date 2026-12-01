@@ -13,3 +13,5 @@
 - The Pages demo and the README stills come from `examples/sample`; the README recording comes from `examples/django`. `examples/real` and `examples/django` are the
   only places a third-party project appears, as module names and counts only, with its repo and commit cited.
 - The Django recording: `python -m code_strata build <django checkout> --config examples/django/layers.json --out examples/django/strata.html`, then `node tools/record.mjs examples/django/strata.html /tmp/frames 20 tools/story-django.mjs`.
+- The README terminal GIF: `PYTHON=python3.13 tools/try-it.sh` (runs init and build on a copy of `examples/sample`, writes `docs/img/try-it.gif`; needs Chrome, ffmpeg, gifski).
+- Releases: see [RELEASING.md](RELEASING.md).
