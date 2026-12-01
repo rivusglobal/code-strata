@@ -1,0 +1,26 @@
+{
+  "name": "Home Assistant core",
+  "language": "python",
+  "roots": ["."],
+  "bands": [
+    {"name": "startup", "color": "#FFAD66"},
+    {"name": "integrations", "color": "#55A6FF"},
+    {"name": "framework", "color": "#7BD88F"}
+  ],
+  "allow": {
+    "startup": ["integrations", "framework"],
+    "integrations": ["framework"],
+    "framework": []
+  },
+  "place": [
+    {"prefix": "homeassistant.bootstrap", "band": "startup"},
+    {"prefix": "homeassistant.__main__", "band": "startup"},
+    {"prefix": "homeassistant.runner", "band": "startup"},
+    {"prefix": "homeassistant.components", "band": "integrations"},
+    {"prefix": "homeassistant", "band": "framework"},
+    {"prefix": "*", "band": "framework"}
+  ],
+  "component_depth": 3,
+  "fold_below": 12,
+  "exclude": ["tests", "script", "scripts", "docs", ".*", "node_modules", "pylint", "generated", "brands", "benchmarks", "packages"]
+}
