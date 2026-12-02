@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Example: Diffusers (25 imports from modular pipeline blocks into `diffusers.pipelines`, against its own `.ai/references/modular.md`). Kubernetes' `AGENTS.md` staging rule added to the candidates list (0).
+
 ## 0.2.0 - 2026-12-01
 
 Real projects:

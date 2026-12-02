@@ -1,0 +1,30 @@
+{
+  "name": "Diffusers (modular pipelines and standard pipelines)",
+  "source": "https://github.com/huggingface/diffusers/blob/facc812ea3c686f9a3d5d0503a4650d3ed0ff432/.ai/references/modular.md#L317",
+  "rule": "The modular and standard pipeline systems are parallel — modular blocks must not import from `diffusers.pipelines.*`.",
+  "language": "python",
+  "roots": ["src"],
+  "bands": [
+    {"name": "blocks", "color": "#FFAD66"},
+    {"name": "pipelines", "color": "#55A6FF"},
+    {"name": "rest", "color": "#7BD88F"}
+  ],
+  "allow": {
+    "blocks": ["rest"],
+    "pipelines": ["blocks", "rest"],
+    "rest": ["blocks", "pipelines"]
+  },
+  "place": [
+    {"prefix": "diffusers.modular_pipelines.modular_pipeline", "band": "rest"},
+    {"prefix": "diffusers.modular_pipelines.modular_pipeline_utils", "band": "rest"},
+    {"prefix": "diffusers.modular_pipelines.components_manager", "band": "rest"},
+    {"prefix": "diffusers.modular_pipelines.mellon_node_utils", "band": "rest"},
+    {"prefix": "diffusers.modular_pipelines.step_callback", "band": "rest"},
+    {"prefix": "diffusers.modular_pipelines", "band": "blocks"},
+    {"prefix": "diffusers.pipelines", "band": "pipelines"},
+    {"prefix": "*", "band": "rest"}
+  ],
+  "component_depth": 3,
+  "fold_below": 6,
+  "exclude": ["tests", "test", "conftest.py", "test_*.py", "*_test.py", "fixtures", "examples", "node_modules", ".*"]
+}
