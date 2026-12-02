@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Examples on three projects that are popular now, each against a rule it states itself: Langflow (49 imports from `lfx` into `langflow`, against `docs/agents/ARCHITECTURE.md`), RAGFlow (40 imports from shared web code into `src/pages`, against `web/AGENTS.md`) and OpenSRE (23 imports across its package tiers, matching its `.importlinter` debt list). Pages in the gallery. The candidates list gains the trending projects tried for these, most of which enforce their rule and scan at or near 0.
 - Example: Diffusers (25 imports from modular pipeline blocks into `diffusers.pipelines`, against its own `.ai/references/modular.md`). Kubernetes' `AGENTS.md` staging rule added to the candidates list (0).
 
 ## 0.2.0 - 2026-12-01

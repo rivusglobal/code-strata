@@ -10,7 +10,7 @@ Hermes Agent's own `AGENTS.md` says core never imports a specific bundled plugin
 
 You describe the layers in a small JSON file. code-strata reads your imports, puts every module in a layer, and writes one HTML file that shows the imports going the wrong way, so a vague "this code is tangled" becomes a list a maintainer can act on. Python 3.11+, standard library only; it reads Python, JS/TS and Go.
 
-[Live demo](https://rivusglobal.github.io/code-strata/) · [fifteen real projects, with every breaking import listed](#on-real-projects) · [why a break matters](#why-a-break-matters)
+[Live demo](https://rivusglobal.github.io/code-strata/) · [eighteen real projects, with every breaking import listed](#on-real-projects) · [why a break matters](#why-a-break-matters)
 
 <img alt="Screen recording of the page built from Django: eight layers as 3D rings, rotated, viewed from the top and side, the breaking imports traced, one package pinned, then two layer pairs allowed in the rules panel" src="https://raw.githubusercontent.com/rivusglobal/code-strata/main/examples/django/tour.gif" width="640" height="360">
 
@@ -70,6 +70,9 @@ Each example is a real open-source project, its layers written down, and the lis
 | [Ray](https://github.com/rivusglobal/code-strata/blob/main/examples/ray) | Python | the five libraries do not depend on `ray._private`, as Ray's `_common/README.md` states | 1,964 | **67**: `ray.train` 34, `ray.data` 21 |
 | [PyTorch](https://github.com/rivusglobal/code-strata/blob/main/examples/pytorch) | Python | `torch._inductor.runtime` must not import the rest of `torch._inductor`, as PyTorch's own README states | 1,521 | **31** imports back into the compiler, in 12 modules |
 | [Diffusers](https://github.com/rivusglobal/code-strata/blob/main/examples/diffusers) | Python | modular pipeline blocks do not import `diffusers.pipelines.*`, as Diffusers' own modular-pipelines reference states | 3,705 | **25** from 19 modules; `ltx2` 8, `cosmos` 4 |
+| [Langflow](https://github.com/rivusglobal/code-strata/blob/main/examples/langflow) | Python | `lfx` must not import `langflow.*`, as Langflow's architecture guide states (it calls the existing ones known violations) | 2,214 | **49** from 20 `lfx` modules; `lfx.components` 16, `lfx.mcp` 11 |
+| [RAGFlow](https://github.com/rivusglobal/code-strata/blob/main/examples/ragflow) | TypeScript | the shared web layers (`components`, `hooks`, `services`, `utils`) do not import `src/pages`, as RAGFlow's `web/AGENTS.md` states | 3,736 | **40**: 28 into `pages/agent`; 12 from the legacy exception the guide names |
+| [OpenSRE](https://github.com/rivusglobal/code-strata/blob/main/examples/opensre) | Python | a lower package tier never imports a higher one, as OpenSRE's `docs/ARCHITECTURE.md` states and import-linter checks against a debt list | 3,248 | **23**, the debt list one for one: 16 `tools` into `integrations` |
 | [Home Assistant](https://github.com/rivusglobal/code-strata/blob/main/examples/home-assistant) | Python | integrations depend on the framework, not the other way (my reading) | 36,921 | **48**: framework helpers import specific integrations; `helpers/service` names 19 |
 | [Gitea](https://github.com/rivusglobal/code-strata/blob/main/examples/gitea) | Go | `cmd > routers > services > models > modules`, as Gitea's own guide states it | 2,562 | **50**: the bottom layer (`modules`) imports `models` 47 times |
 | [scikit-learn](https://github.com/rivusglobal/code-strata/blob/main/examples/scikit-learn) | Python | helpers < `base` < estimators (my reading) | 985 | **14** |

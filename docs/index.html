@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>code-strata · real projects, layer by layer</title>
-<meta name="description" content="Fourteen open-source projects mapped into layers, with every import that crosses the rule. Interactive pages, one click each.">
+<meta name="description" content="Seventeen open-source projects mapped into layers, with every import that crosses the rule. Interactive pages, one click each.">
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
@@ -54,7 +54,7 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>Fourteen real codebases,<br><span class="lime">every import that crosses a layer.</span></h1>
+    <h1>Seventeen real codebases,<br><span class="lime">every import that crosses a layer.</span></h1>
     <p class="lead">code-strata reads a repo's imports, puts every module in a layer you write down, and draws the
       imports going the wrong way. Each page below is one project, built from its committed import graph — drag it,
       trace the breaks, flip a rule and watch the count move.</p>
@@ -64,10 +64,10 @@
       <a href="https://github.com/rivusglobal/code-strata/tree/main/examples">The layers.json files</a>
     </nav>
     <div class="stats">
-      <div><b>14</b>real projects</div>
-      <div><b>48,717</b>modules scanned</div>
-      <div><b>1,543</b>imports that cross a rule</div>
-      <div><b>8</b>rules the projects state themselves</div>
+      <div><b>17</b>real projects</div>
+      <div><b>54,869</b>modules scanned</div>
+      <div><b>1,655</b>imports that cross a rule</div>
+      <div><b>11</b>rules the projects state themselves</div>
     </div>
   </header>
 
@@ -83,6 +83,20 @@
           <p class="meta"><span class="tag stated">rule the project states</span>
             <span class="src">AGENTS.md</span> · 3,139 modules ·
             <a href="https://github.com/NousResearch/hermes-agent/commit/3edbb07" onclick="event.stopPropagation()">3edbb07</a></p>
+          <span class="open">Open the page →</span>
+        </div>
+      </a>
+      <a class="card" href="demo/langflow/index.html">
+        <div class="shot"><img loading="lazy" decoding="async" width="640" height="360"
+          src="demo/langflow/ring.webp"
+          alt="Rings view of Langflow: 49 imports that break the layers, in lime"></div>
+        <div class="body">
+          <div class="top"><h2>Langflow</h2><span class="stars">157k ★</span></div>
+          <p class="count"><b>49</b> imports break</p>
+          <p class="rule">lfx must not import langflow.*; existing upward imports are known violations</p>
+          <p class="meta"><span class="tag stated">rule the project states</span>
+            <span class="src">docs/agents/ARCHITECTURE.md</span> · 2,303 modules ·
+            <a href="https://github.com/langflow-ai/langflow/commit/3863c7f" onclick="event.stopPropagation()">3863c7f</a></p>
           <span class="open">Open the page →</span>
         </div>
       </a>
@@ -111,6 +125,20 @@
           <p class="meta"><span class="tag stated">rule the project states</span>
             <span class="src">torch/_inductor/runtime/README.md</span> · 2,606 modules ·
             <a href="https://github.com/pytorch/pytorch/commit/dda1c90" onclick="event.stopPropagation()">dda1c90</a></p>
+          <span class="open">Open the page →</span>
+        </div>
+      </a>
+      <a class="card" href="demo/ragflow/index.html">
+        <div class="shot"><img loading="lazy" decoding="async" width="640" height="360"
+          src="demo/ragflow/ring.webp"
+          alt="Rings view of RAGFlow: 40 imports that break the layers, in lime"></div>
+        <div class="body">
+          <div class="top"><h2>RAGFlow</h2><span class="stars">95k ★</span></div>
+          <p class="count"><b>40</b> imports break</p>
+          <p class="rule">shared web layers (components, hooks, services, utils) must not import from pages</p>
+          <p class="meta"><span class="tag stated">rule the project states</span>
+            <span class="src">web/AGENTS.md</span> · 1,542 modules ·
+            <a href="https://github.com/infiniflow/ragflow/commit/dd7018c" onclick="event.stopPropagation()">dd7018c</a></p>
           <span class="open">Open the page →</span>
         </div>
       </a>
@@ -265,6 +293,20 @@
           <p class="meta"><span class="tag stated">rule the project states</span>
             <span class="src">AGENTS.md</span> · 2,628 modules ·
             <a href="https://github.com/saleor/saleor/commit/d2f08ad" onclick="event.stopPropagation()">d2f08ad</a></p>
+          <span class="open">Open the page →</span>
+        </div>
+      </a>
+      <a class="card" href="demo/opensre/index.html">
+        <div class="shot"><img loading="lazy" decoding="async" width="640" height="360"
+          src="demo/opensre/ring.webp"
+          alt="Rings view of OpenSRE: 23 imports that break the layers, in lime"></div>
+        <div class="body">
+          <div class="top"><h2>OpenSRE</h2><span class="stars">18k ★</span></div>
+          <p class="count"><b>23</b> imports break</p>
+          <p class="rule">a lower package tier never imports a higher one; tools and integrations are peers</p>
+          <p class="meta"><span class="tag stated">rule the project states</span>
+            <span class="src">docs/ARCHITECTURE.md</span> · 2,307 modules ·
+            <a href="https://github.com/Tracer-Cloud/opensre/commit/804081b" onclick="event.stopPropagation()">804081b</a></p>
           <span class="open">Open the page →</span>
         </div>
       </a>
