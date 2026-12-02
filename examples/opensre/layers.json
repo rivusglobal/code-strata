@@ -1,0 +1,37 @@
+{
+  "name": "OpenSRE (package tiers)",
+  "source": "https://github.com/Tracer-Cloud/opensre/blob/804081b3dd58c423b07299e0cf43d6f6096f53fb/docs/ARCHITECTURE.md#L10-L20",
+  "rule": "Higher tiers may import lower tiers; a lower tier may never import a higher one. Packages on the same tier are peers.",
+  "language": "python",
+  "roots": ["."],
+  "bands": [
+    {"name": "surfaces", "color": "#FFAD66"},
+    {"name": "gateway", "color": "#FF7A90"},
+    {"name": "tools", "color": "#55A6FF"},
+    {"name": "integrations", "color": "#5ED4F2"},
+    {"name": "core", "color": "#7BD88F"},
+    {"name": "infrastructure", "color": "#B4E06C"},
+    {"name": "config", "color": "#C792EA"}
+  ],
+  "allow": {
+    "surfaces": ["tools", "integrations", "core", "infrastructure", "config"],
+    "gateway": ["tools", "integrations", "core", "infrastructure", "config"],
+    "tools": ["core", "infrastructure", "config"],
+    "integrations": ["core", "infrastructure", "config"],
+    "core": ["infrastructure", "config"],
+    "infrastructure": ["core", "config"],
+    "config": []
+  },
+  "place": [
+    {"prefix": "surfaces", "band": "surfaces"},
+    {"prefix": "gateway", "band": "gateway"},
+    {"prefix": "tools", "band": "tools"},
+    {"prefix": "integrations", "band": "integrations"},
+    {"prefix": "core", "band": "core"},
+    {"prefix": "infrastructure", "band": "infrastructure"},
+    {"prefix": "config", "band": "config"}
+  ],
+  "component_depth": 2,
+  "fold_below": 6,
+  "exclude": ["tests", "test", "conftest.py", "test_*.py", "*_test.py", "fixtures", "examples", "node_modules", "docs", "scripts", "benchmarks", "main.py", ".*"]
+}

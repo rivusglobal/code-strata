@@ -1,0 +1,28 @@
+{
+  "name": "Langflow (lfx, langflow-base, bundles)",
+  "source": "https://github.com/langflow-ai/langflow/blob/3863c7fbf4e2b95c1261edb84133c5468e5c1d8a/docs/agents/ARCHITECTURE.md#L26-L33",
+  "rule": "lfx MUST NOT import langflow.* ... Standalone lfx-* extensions MAY import the public LFX bundle API. They MUST NOT import application services from langflow-base.",
+  "language": "python",
+  "roots": ["src/lfx/src", "src/backend/base", "src/sdk/src", "src/bundles/amazon/src","src/bundles/anthropic/src","src/bundles/arxiv/src","src/bundles/azure/src","src/bundles/cohere/src","src/bundles/confluent/src","src/bundles/datastax/src","src/bundles/docling/src","src/bundles/duckduckgo/src","src/bundles/empiriolabs/src","src/bundles/exa/src","src/bundles/firecrawl/src","src/bundles/google/src","src/bundles/ibm/src","src/bundles/lfx-bundles/src","src/bundles/microsoft/src","src/bundles/nextplaid/src","src/bundles/ollama/src","src/bundles/openai-compatible/src","src/bundles/openai/src","src/bundles/oracle/src","src/bundles/paddle/src","src/bundles/serpingapi/src","src/bundles/serply/src","src/bundles/slack/src","src/bundles/toolguard/src","src/bundles/valkey/src","src/bundles/vllm/src"],
+  "bands": [
+    {"name": "bundles", "color": "#FFAD66"},
+    {"name": "langflow-base", "color": "#55A6FF"},
+    {"name": "lfx", "color": "#7BD88F"},
+    {"name": "sdk", "color": "#C792EA"}
+  ],
+  "allow": {
+    "bundles": ["lfx", "sdk"],
+    "langflow-base": ["lfx", "sdk", "bundles"],
+    "lfx": ["sdk", "bundles"],
+    "sdk": []
+  },
+  "place": [
+    {"prefix": "langflow_sdk", "band": "sdk"},
+    {"prefix": "langflow", "band": "langflow-base"},
+    {"prefix": "lfx", "band": "lfx"},
+    {"prefix": "*", "band": "bundles"}
+  ],
+  "component_depth": 2,
+  "fold_below": 6,
+  "exclude": ["tests", "test", "conftest.py", "test_*.py", "*_test.py", "fixtures", "examples", "node_modules", ".*"]
+}
