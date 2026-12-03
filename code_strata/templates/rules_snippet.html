@@ -21,8 +21,8 @@
 </style>
 <div id="rules" role="dialog" aria-modal="true" aria-label="Layer rules"><div class="box">
  <h2>Layer rules</h2>
- <p>A row may import the column when its cell is green. Red means the pair is forbidden: imports across it are breaking the rule, and every one can be improved. Click a cell to allow or forbid it; the break count and every view update at once. Same-layer imports are always allowed.</p>
- <div class="tot"><b id="rTot"></b> imports break the rules</div>
+ <p>A row may import the column when its cell is green. Red means the pair is forbidden, so imports across it count as breaks: each break is one import line, fixed by moving that import or by allowing the pair here. Click a cell to allow or forbid it; the count and every view update at once. Same-layer imports are always allowed.</p>
+ <div class="tot"><b id="rTot"></b> import lines break the rule</div>
  <table id="rTbl"></table>
  <div class="acts"><button id="rCopy">Copy rules as JSON</button><button id="rApply">Apply JSON below</button><button id="rReset">Reset to layers.json</button><button class="x" id="rClose">Close</button></div>
  <textarea id="rJson" spellcheck="false" aria-label="rules as JSON"></textarea>
