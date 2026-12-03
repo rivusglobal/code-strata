@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The README stills and the eleven tracked `examples/*/strata.html` snapshots are re-shot with the red break palette, so the poster, hero, rules panel and example pages match the live demo. The PyTorch poster source (`examples/pytorch/rings-dark.png`) is regenerated too.
 - Broken rules are marked in red and labelled: the break count and the imports that cross a rule draw in red rather than the lime accent, on the rings view, the layers view and the rules matrix, in both themes. The line under the count reads "import lines that break the layer rule, from N components...", and the gallery says the number counts import lines, not components: a component can contain several, so it is not a count of badly designed components.
 - Examples on three projects that are popular now, each against a rule it states itself: Langflow (49 imports from `lfx` into `langflow`, against `docs/agents/ARCHITECTURE.md`), RAGFlow (40 imports from shared web code into `src/pages`, against `web/AGENTS.md`) and OpenSRE (23 imports across its package tiers, matching its `.importlinter` debt list). Pages in the gallery. The candidates list gains the trending projects tried for these, most of which enforce their rule and scan at or near 0.
 - Example: Diffusers (25 imports from modular pipeline blocks into `diffusers.pipelines`, against its own `.ai/references/modular.md`). Kubernetes' `AGENTS.md` staging rule added to the candidates list (0).

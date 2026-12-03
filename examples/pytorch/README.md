@@ -4,7 +4,7 @@
 `dda1c907ad430a353606c7dfcd98e61c7b763f49` (2,606 Python modules of the `torch` package, tests and benchmarks excluded). PyTorch is BSD-3-licensed;
 nothing of its source is copied here, only module names and the import graph between them.
 
-![Rings view for PyTorch: the 31 imports from torch._inductor.runtime back into torch._inductor, in lime](rings-dark.png)
+![Rings view for PyTorch: the 31 imports from torch._inductor.runtime back into torch._inductor, in red](rings-dark.png)
 
 ## The rule
 

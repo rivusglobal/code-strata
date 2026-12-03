@@ -17,7 +17,7 @@ On real projects, the counts below are imports that cross the rule as written, f
 
 Hermes Agent's own `AGENTS.md` says core never imports a specific bundled plugin, and plugins use only the published plugin API; code-strata reads the imports and finds **260** that cross that line. PyTorch's own README says the Inductor runtime *"should not import from other files in `torch._inductor.*`"*; **31** do. PostHog's architecture doc says core may import a product only through its facade; **580** imports go around it. Ray's docs say its libraries should not depend on `ray._private`; **67** imports do.
 
-<a href="https://rivusglobal.github.io/code-strata/"><img alt="Diagram of the PyTorch Inductor code base as three concentric rings, one per layer, with the 31 imports that go from the runtime layer back into the compiler layer drawn as lime arcs" src="https://rivusglobal.github.io/code-strata/img/poster-pytorch.webp" width="880" height="495"></a>
+<a href="https://rivusglobal.github.io/code-strata/"><img alt="Diagram of the PyTorch Inductor code base as three concentric rings, one per layer, with the 31 imports that go from the runtime layer back into the compiler layer drawn as red arcs" src="https://rivusglobal.github.io/code-strata/img/poster-pytorch.webp" width="880" height="495"></a>
 
 <img alt="Terminal recording: code-strata init drafts a layers.json for the sample repo, code-strata build reports 54 imports that break the draft layers, and the generated strata.html page opens in a browser" src="https://rivusglobal.github.io/code-strata/img/try-it.gif" width="640" height="360">
 
@@ -55,7 +55,7 @@ To use it as a CI check, add `--max-breaks N`: the page is still written, and th
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="https://rivusglobal.github.io/code-strata/img/hero-light.webp">
-  <img alt="Rings view of the sample repo: six layers as stacked rings, imports as thin grey arcs, the 14 imports that break the layer rules in lime" src="https://rivusglobal.github.io/code-strata/img/hero-dark.webp" width="880" height="495">
+  <img alt="Rings view of the sample repo: six layers as stacked rings, imports as thin grey arcs, the 14 imports that break the layer rules in red" src="https://rivusglobal.github.io/code-strata/img/hero-dark.webp" width="880" height="495">
 </picture>
 
 The Rings tab opens first. Each ring is a layer and each dot is a component. Drag to rotate, hover a dot to light its imports, click to pin it. "Trace breaks" steps through the breaking imports and names each one.
