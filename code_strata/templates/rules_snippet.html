@@ -1,6 +1,6 @@
 <style>
-:root{--pbg:#121315;--pbd:rgba(255,255,255,.2);--pbd2:rgba(255,255,255,.12);--okbg:#17181A;--ok:#8A8D91;--nobg:#1E2308;--no:#D4FF3A;--self:#0C0D0F;--selfc:#4A4D51;--pbtn:#17181A;--ta:#0C0D0F;--shade:rgba(0,0,0,.55)}
-:root[data-theme=light]{--pbg:#FFFFFF;--pbd:rgba(0,0,0,.25);--pbd2:rgba(0,0,0,.12);--okbg:#EDEDE9;--ok:#5D6064;--nobg:#EEF3D6;--no:#587300;--self:#F4F4F1;--selfc:#A0A3A7;--pbtn:#EDEDE9;--ta:#F4F4F1;--shade:rgba(20,30,50,.35)}
+:root{--pbg:#121315;--pbd:rgba(255,255,255,.2);--pbd2:rgba(255,255,255,.12);--okbg:#17181A;--ok:#8A8D91;--nobg:#2A1113;--no:#FF6B6B;--self:#0C0D0F;--selfc:#4A4D51;--pbtn:#17181A;--ta:#0C0D0F;--shade:rgba(0,0,0,.55)}
+:root[data-theme=light]{--pbg:#FFFFFF;--pbd:rgba(0,0,0,.25);--pbd2:rgba(0,0,0,.12);--okbg:#EDEDE9;--ok:#5D6064;--nobg:#FDE8E8;--no:#C02626;--self:#F4F4F1;--selfc:#A0A3A7;--pbtn:#EDEDE9;--ta:#F4F4F1;--shade:rgba(20,30,50,.35)}
 #rulesBtn{white-space:nowrap}
 #rules{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:var(--shade);font:13px/1.45 var(--sans)}
 #rules.on{display:flex}
@@ -21,7 +21,7 @@
 </style>
 <div id="rules" role="dialog" aria-modal="true" aria-label="Layer rules"><div class="box">
  <h2>Layer rules</h2>
- <p>A row may import the column when its cell is green. Click a cell to allow or forbid it; the break count and every view update at once. Same-layer imports are always allowed.</p>
+ <p>A row may import the column when its cell is green. Red means the pair is forbidden: imports across it are breaking the rule, and every one can be improved. Click a cell to allow or forbid it; the break count and every view update at once. Same-layer imports are always allowed.</p>
  <div class="tot"><b id="rTot"></b> imports break the rules</div>
  <table id="rTbl"></table>
  <div class="acts"><button id="rCopy">Copy rules as JSON</button><button id="rApply">Apply JSON below</button><button id="rReset">Reset to layers.json</button><button class="x" id="rClose">Close</button></div>
