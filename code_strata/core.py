@@ -128,15 +128,18 @@ def render(data: dict, cfg: Config) -> str:
         "__COL__": _json_for_script(cfg.colors),
         "__NAME__": html_lib.escape(cfg.name),
         "__FONTS__": _font_css(),
-        "__DATA__": _json_for_script(data),
     }
 
-    def page(filename: str) -> str:
-        return _fill(_fill((TEMPLATES / filename).read_text(), {"__RULES_HTML__": rules_html, "__RULES_JS__": rules_js}), values)
+    # shortcut: the Rings tab never reads n.mods (the module lists are most of the bytes), so it gets the graph without them
+    rings_data = {**data, "nodes": [{k: v for k, v in n.items() if k != "mods"} for n in data["nodes"]]}
+
+    def page(filename: str, data: dict) -> str:
+        v = {**values, "__DATA__": _json_for_script(data)}
+        return _fill(_fill((TEMPLATES / filename).read_text(), {"__RULES_HTML__": rules_html, "__RULES_JS__": rules_js}), v)
 
     frames = {
-        "__RINGS__": html_lib.escape(page("radial_template.html")),
-        "__LAYERS__": html_lib.escape(page("layers_template.html")),
+        "__RINGS__": html_lib.escape(page("radial_template.html", rings_data)),
+        "__LAYERS__": html_lib.escape(page("layers_template.html", data)),
         "__NAME__": values["__NAME__"],
         "__FONTS__": values["__FONTS__"],
     }

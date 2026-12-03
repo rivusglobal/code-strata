@@ -49,7 +49,7 @@ aside{overflow:auto;padding:18px;border-radius:2px;background:var(--panel);borde
   <div><h1>__NAME__</h1><div class="big" id="viol" title="click to trace each rule break"></div><p class="sub" id="sub"></p></div>
   <div class="stats" id="stats"></div>
   <div class="ctl">
-   <div class="row"><button id="mA" aria-pressed="true">All imports</button><button id="mB" aria-pressed="false">Breaks only</button><button id="trace">Trace breaks</button><button id="rs">Fit all</button><button id="rulesBtn">Rules</button><input id="q" type="search" placeholder="search component or module" aria-label="search"></div>
+   <div class="row"><button id="mA" aria-pressed="true">All imports</button><button id="mB" aria-pressed="false">Breaks only</button><button id="trace">Trace breaks</button><button id="more" style="display:none"></button><button id="rs">Fit all</button><button id="rulesBtn">Rules</button><input id="q" type="search" placeholder="search component or module" aria-label="search"></div>
    <div class="key" id="key"></div>
    <div class="hint">scroll to move &middot; pinch or &#8984;/ctrl + scroll to zoom &middot; drag to pan &middot; hover a box to trace its imports &middot; click to pin</div>
   </div>
@@ -110,19 +110,22 @@ for (let it = 0; it < 8; it++) {
   });
 }
 const off = new Set();
-let k = 1, tx = 0, ty = 0, W = 0, H = 0, dpr = 1, breaksOnly = false, hover = null, pin = null, drag = null;
+let k = 1, tx = 0, ty = 0, W = 0, H = 0, dpr = 1, breaksOnly = false, capped = true, hover = null, pin = null, drag = null;
 const bounds = () => { const xs = G.nodes.map(n => n.x - n.w / 2), xe = G.nodes.map(n => n.x + n.w / 2); return {x0: Math.min(...xs), x1: Math.max(...xe), y1: Math.max(...G.nodes.map(n => n.y)) + NH}; };
 function fit(all) { dpr = devicePixelRatio || 1; const r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr;
   const b = bounds(), ww = b.x1 - b.x0 + 170; k = all === true ? Math.min(W * .98 / ww, (H - 20) / (b.y1 + 80)) : W * .98 / ww;
   tx = W / 2 - (b.x0 + b.x1) / 2 * k; ty = 40 * k + 14; }
 fit(); addEventListener("resize", () => fit());
+const CAP = 400; // big graphs open on the breaks alone and never draw more than CAP lines until asked
 function shown() {
   if (traceE) return [traceE];
   if (pairSel) return G.edges.filter(e => e.up && byId[e.s].band === pairSel[0] && byId[e.t].band === pairSel[1]).sort((a, b) => a.n - b.n);
   const f = pin || hover, base = f ? [...(out[f] || []), ...(inn[f] || [])] : G.edges;
-  return base.filter(e => (!breaksOnly || e.up) && !off.has(byId[e.s].band) && !off.has(byId[e.t].band)).sort((a, b) => a.up - b.up || a.n - b.n);
+  const all = base.filter(e => (!breaksOnly || e.up) && !off.has(byId[e.s].band) && !off.has(byId[e.t].band)).sort((a, b) => a.up - b.up || a.n - b.n);
+  if (f || !capped || all.length <= CAP) return all;
+  const nUp = all.filter(e => e.up).length; return all.slice(Math.max(0, all.length - Math.max(CAP, nUp)));
 }
-let es = shown(); const refresh = () => { es = shown(); side(); };
+let es = shown(); const refresh = () => { es = shown(); side(); const m = document.getElementById("more"), hidden = G.edges.filter(e => !breaksOnly && !off.has(byId[e.s].band) && !off.has(byId[e.t].band)).length - es.length; m.style.display = capped && !breaksOnly && !pin && !hover && !traceE && !pairSel && hidden > 0 ? "" : "none"; m.textContent = `${hidden.toLocaleString()} more, show all`; };
 side();
 function frame(now) {
   const f = pin || hover, mx = Math.max(1, ...es.map(e => e.n));
@@ -188,6 +191,8 @@ $("trace").onclick = toggleTrace; $("viol").onclick = toggleTrace; $("viol").sty
 addEventListener("keydown", ev => { if (ev.key === "Escape") { if (traceT) stopTrace(); else if (pin) { pin = null; refresh(); } } });
 const mode = b => { breaksOnly = b; $("mB").setAttribute("aria-pressed", b); $("mA").setAttribute("aria-pressed", !b); refresh(); };
 $("mB").onclick = () => mode(true); $("mA").onclick = () => mode(false); $("rs").onclick = () => fit(true);
+document.getElementById("more").onclick = () => { capped = false; refresh(); };
+if (G.edges.length > 300) mode(true);
 document.getElementById("side").addEventListener("click", ev => { if (ev.target.closest("[data-unpin]")) { pin = null; refresh(); return; } const r = ev.target.closest("li.pair"); if (!r) return; const p = r.dataset.p.split(">"); pairSel = pairSel && pairSel[0] === p[0] && pairSel[1] === p[1] ? null : p; refresh(); });
 $("q").oninput = e => { query = e.target.value.trim().toLowerCase(); };
 document.querySelectorAll("#key div").forEach(d => d.onclick = () => { const b = d.dataset.b; off.has(b) ? off.delete(b) : off.add(b); d.classList.toggle("off", off.has(b)); if (pin && off.has(byId[pin].band)) pin = null; refresh(); });
