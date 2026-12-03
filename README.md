@@ -1,22 +1,24 @@
 # code-strata
 
-Write down your layers, then see every import that breaks them.
+code-strata is a layered-architecture violation checker for Python, JavaScript/TypeScript and Go: you write your layers in a small `layers.json`, and it lists every import that breaks a layer rule and draws them on one HTML page. It is a dependency and import rule checker that shows architecture drift, and it also runs as a Claude Code skill so an AI coding agent can scan a repo for layer violations.
 
 Hermes Agent's own `AGENTS.md` says core never imports a specific bundled plugin, and plugins use only the published plugin API; code-strata reads the imports and finds **260** that cross that line. PyTorch's own README says the Inductor runtime *"should not import from other files in `torch._inductor.*`"*; **31** do. PostHog's architecture doc says core may import a product only through its facade; **580** imports go around it. Ray's docs say its libraries should not depend on `ray._private`; **67** imports do.
 
-<a href="https://rivusglobal.github.io/code-strata/"><img alt="The PyTorch graph: three layers as rings, the 31 imports from the runtime back into the compiler in lime" src="https://rivusglobal.github.io/code-strata/img/poster-pytorch.webp" width="880" height="495"></a>
+<a href="https://rivusglobal.github.io/code-strata/"><img alt="Diagram of the PyTorch Inductor code base as three concentric rings, one per layer, with the 31 imports that go from the runtime layer back into the compiler layer drawn as lime arcs" src="https://rivusglobal.github.io/code-strata/img/poster-pytorch.webp" width="880" height="495"></a>
 
-<img alt="Terminal recording: code-strata init . drafts a layers.json for the sample repo, code-strata build . reports 54 imports that break the draft, and open strata.html shows the page" src="https://rivusglobal.github.io/code-strata/img/try-it.gif" width="640" height="360">
+<img alt="Terminal recording: code-strata init drafts a layers.json for the sample repo, code-strata build reports 54 imports that break the draft layers, and the generated strata.html page opens in a browser" src="https://rivusglobal.github.io/code-strata/img/try-it.gif" width="640" height="360">
+
+## What does code-strata do?
 
 You describe the layers in a small JSON file. code-strata reads your imports, puts every module in a layer, and writes one HTML file that shows the imports going the wrong way, so a vague "this code is tangled" becomes a list a maintainer can act on. Python 3.11+, standard library only; it reads Python, JS/TS and Go.
 
-[Live demo](https://rivusglobal.github.io/code-strata/) · [eighteen real projects, with every breaking import listed](#on-real-projects) · [why a break matters](#why-a-break-matters)
+[Live demo](https://rivusglobal.github.io/code-strata/) · [eighteen real projects, with every breaking import listed](#which-real-projects-have-layer-violations) · [why a break matters](#why-does-a-layer-violation-matter) · [FAQ](#faq)
 
-<img alt="Screen recording of the page built from Django: eight layers as 3D rings, rotated, viewed from the top and side, the breaking imports traced, one package pinned, then two layer pairs allowed in the rules panel" src="https://rivusglobal.github.io/code-strata/img/tour-django.gif" width="400" height="225">
+<img alt="Screen recording of the Django layer map: eight layers drawn as 3D rings that rotate, the breaking imports stepped through one by one, then two layer pairs switched to allowed in the rules panel" src="https://rivusglobal.github.io/code-strata/img/tour-django.gif" width="400" height="225">
 
 The recording is the page built from [django/django](https://github.com/django/django) (739 modules) with a layers.json written by hand: 8 layers, 63 imports that cross the rules I wrote. The config, the numbers and what the scan misses are in [examples/django](https://github.com/rivusglobal/code-strata/blob/main/examples/django). [mp4](https://github.com/rivusglobal/code-strata/blob/main/examples/django/tour.mp4).
 
-## Quickstart
+## How do I find imports that break my layers?
 
 ```sh
 git clone https://github.com/rivusglobal/code-strata
@@ -36,11 +38,11 @@ python3 -m code_strata build /path/to/repo --out strata.html
 
 To use it as a CI check, add `--max-breaks N`: the page is still written, and the command exits 1 when more than N imports break the rules.
 
-## The page
+## What does the layer-violation page show?
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="https://rivusglobal.github.io/code-strata/img/hero-light.webp">
-  <img alt="Rings view: six layers drawn as stacked rings, imports as thin grey arcs, the 14 breaking imports in lime" src="https://rivusglobal.github.io/code-strata/img/hero-dark.webp" width="880" height="495">
+  <img alt="Rings view of the sample repo: six layers as stacked rings, imports as thin grey arcs, the 14 imports that break the layer rules in lime" src="https://rivusglobal.github.io/code-strata/img/hero-dark.webp" width="880" height="495">
 </picture>
 
 The Rings tab opens first. Each ring is a layer and each dot is a component. Drag to rotate, hover a dot to light its imports, click to pin it. "Trace breaks" steps through the breaking imports and names each one.
@@ -49,14 +51,14 @@ The Layers tab draws the same graph as rows. The list on the right groups the br
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="https://rivusglobal.github.io/code-strata/img/layers-light.webp">
-  <img alt="Layers view with the breaks grouped by layer pair" src="https://rivusglobal.github.io/code-strata/img/layers-dark.webp" width="880" height="495">
+  <img alt="Layers view of the sample repo: modules in horizontal rows by layer, with the layer-rule breaks grouped by layer pair in a list on the right" src="https://rivusglobal.github.io/code-strata/img/layers-dark.webp" width="880" height="495">
 </picture>
 
 The Rules button opens the allow matrix. Clicking a cell allows or forbids that layer pair and every count updates, so you can see what a rule change would do before you change it. "Copy rules as JSON" gives you the edited matrix to paste back into `layers.json`.
 
-<img alt="The rules panel with the allow matrix" src="https://rivusglobal.github.io/code-strata/img/rules-dark.webp" width="880" height="495">
+<img alt="Rules panel: a grid of layer pairs where each cell allows or forbids imports between two layers, and the break counts update on click" src="https://rivusglobal.github.io/code-strata/img/rules-dark.webp" width="880" height="495">
 
-## On real projects
+## Which real projects have layer violations?
 
 Each example is a real open-source project, its layers written down, and the list of imports that break them. Nothing is changed in the projects; the page turns "this code feels tangled" into a list a maintainer can act on. Each folder has the layers.json, the commit it was run on, the graph (`modules.json`, so you can rebuild the page without the project), and what the scan misses. Every project tried for these examples, kept or not, is in [docs/real-project-candidates.md](https://github.com/rivusglobal/code-strata/blob/main/docs/real-project-candidates.md).
 
@@ -81,7 +83,7 @@ Each example is a real open-source project, its layers written down, and the lis
 | [Django](https://github.com/rivusglobal/code-strata/blob/main/examples/django) | Python | eight layers I wrote | 1,657 | **63** |
 | [Flask](https://github.com/rivusglobal/code-strata/blob/main/examples/real) | Python | five layers I wrote | 57 | **6** |
 
-## Why a break matters
+## Why does a layer violation matter?
 
 A break is not a bug: the code runs. It is a cost on later changes.
 
@@ -92,7 +94,7 @@ A break is not a bug: the code runs. It is a cost on later changes.
 
 Not every break should be fixed. Some are deliberate (many of Excalidraw's are type-only imports), and for projects where the layers are my reading rather than the project's own, a break only means "differs from my reading".
 
-## How it works
+## How does the import rule check work?
 
 A scanner turns source into a plain graph, `modules.json`: `{"modules": {"pkg.mod": {"repo": "...", "imports": ["pkg.other"]}}, "unresolved": 0}`. Python uses `ast`, JS/TS uses regexes, Go uses `go list -json`. Anything that can write that file can feed `build --modules modules.json`.
 
@@ -102,7 +104,7 @@ An import between two different layers is a break unless the allow matrix permit
 
 The config is documented in [docs/config.md](https://github.com/rivusglobal/code-strata/blob/main/docs/config.md). The demo repo is written by [examples/generate_sample.py](https://github.com/rivusglobal/code-strata/blob/main/examples/generate_sample.py), and the tests pin its counts.
 
-## What it cannot see
+## What can a static import scan not see?
 
 Static scanning reads written imports. It does not see dependency injection, reflection, string lookups, plugins loaded at runtime, or calls between services. The page shows an unresolved count, which is the number of imports that look like your code but match no module, so a bad scan shows up as a high number. Third-party and standard-library imports are counted in the scan summary and left out of the drawing.
 
@@ -110,9 +112,27 @@ Static scanning reads written imports. It does not see dependency injection, ref
 - JS/TS: regex based, not a parser. Whole-line comments are skipped. `compilerOptions.paths` entries ending in `*` in the root tsconfig.json are read as aliases (comments and trailing commas are fine). `extends`, exact entries and `baseUrl`-only imports are not; list those under `aliases`.
 - Go: needs the `go` toolchain. Imports that only tests use are not counted.
 
-## Privacy
+## Does it upload my code?
 
 It reads your source from disk and writes one file. Nothing is uploaded and the page makes no network requests; the two fonts are embedded. The page does contain your module names, so do not publish it for a private repo.
+
+## Can an AI coding agent run it?
+
+Yes. `skills/code-strata/` is a Claude Code skill: the agent runs `init`, asks you to confirm the layers, runs `build`, and reports the breaks and the worst layer pairs. It is the same scan you run by hand, so the same limits apply. This repo makes no claim that it improves what an agent writes.
+
+## FAQ
+
+**What is architecture drift, and how does this catch it?** Drift is code slowly stopping to match the layering you wrote down. Set `--max-breaks N` to today's count in CI and a new breaking import fails the check.
+
+**What is a layer violation?** An import from one layer into another that your allow matrix forbids, for example a foundation module importing an entry-point module.
+
+**Which languages does it support?** Python, JavaScript/TypeScript and Go. Anything that can write `modules.json` can feed it.
+
+**Is it on PyPI?** No. Clone the repo and run `python3 -m code_strata`, or `pip install .` from the checkout.
+
+**Does a break mean a bug?** No. The code runs; a break is an import line that crosses a rule as written, for maintainers to judge.
+
+**Machine-readable summary:** [llms.txt](https://rivusglobal.github.io/code-strata/llms.txt).
 
 ## Development
 
@@ -120,7 +140,7 @@ It reads your source from disk and writes one file. Nothing is uploaded and the 
 python3 -m unittest discover -s tests
 ```
 
-[CONTRIBUTING.md](https://github.com/rivusglobal/code-strata/blob/main/CONTRIBUTING.md) covers the sample repo, the screenshots and the recording. There is a Claude Code skill in `skills/code-strata/`.
+[CONTRIBUTING.md](https://github.com/rivusglobal/code-strata/blob/main/CONTRIBUTING.md) covers the sample repo, the screenshots and the recording. The Claude Code skill is in `skills/code-strata/`.
 
 ## License
 

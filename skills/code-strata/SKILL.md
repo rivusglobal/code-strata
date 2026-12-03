@@ -1,6 +1,6 @@
 ---
 name: code-strata
-description: Draw a code base as layers and show every import that breaks a layer rule, as one self-contained HTML page. Use when asked to map imports to a target architecture, find layer violations, or visualise module dependencies in a Python, JS/TS or Go repo.
+description: Find layer violations and architecture drift in a Python, JS/TS or Go repo. Checks import and dependency rules against layers the user writes in layers.json, lists every import that breaks them, and writes one HTML page. Use when asked to check layering, enforce import rules, find forbidden or circular dependencies between layers or packages, map imports to a target architecture, or visualise module dependencies.
 ---
 
 # code-strata
