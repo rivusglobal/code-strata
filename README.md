@@ -1,6 +1,19 @@
 # code-strata
 
-code-strata is a layered-architecture violation checker for Python, JavaScript/TypeScript and Go: you write your layers in a small `layers.json`, and it lists every import that breaks a layer rule and draws them on one HTML page. It is a dependency and import rule checker that shows architecture drift, and it also runs as a Claude Code skill so an AI coding agent can scan a repo for layer violations.
+**A skill you give your AI coding agent so it checks the architecture it is changing, and shows you where the layers break.**
+
+Coding agents add code fast, and nothing checks the structure as the codebase grows: imports pile up across layers until nobody can say what depends on what. code-strata is the check. You give the agent a layer map, a small `layers.json`; it scans your imports, lists every one that crosses a layer rule you wrote, and opens one HTML page so you can see them. It makes the breaks visible; whether and how to fix each one stays your call.
+
+**The loop** (the agent follows [`skills/code-strata/SKILL.md`](skills/code-strata/SKILL.md)):
+
+1. The agent runs `init`, drafts a `layers.json` and asks you to confirm the layers.
+2. It runs `build` and reads the breaks: the count, the worst layer pairs, example imports.
+3. For each one it explains the break, then fixes it or flags it for you. It does not call the repo clean from a count of zero without checking the unresolved count.
+4. You open the page and see the rings, the breaks and what changed.
+
+In technical terms, code-strata is a layered-architecture violation checker for Python, JavaScript/TypeScript and Go: you write your layers in a small `layers.json`, and it lists every import that breaks a layer rule and draws them on one HTML page. It is a dependency and import rule checker that shows architecture drift, and a Claude Code skill. It is a static scan: it cannot see dependency injection, reflection or plugins loaded at runtime, and a count of zero is not proof the layering is clean. Run it from a clone of this repo; it is not on PyPI.
+
+On real projects, the counts below are imports that cross the rule as written, for the maintainers to judge, not bugs.
 
 Hermes Agent's own `AGENTS.md` says core never imports a specific bundled plugin, and plugins use only the published plugin API; code-strata reads the imports and finds **260** that cross that line. PyTorch's own README says the Inductor runtime *"should not import from other files in `torch._inductor.*`"*; **31** do. PostHog's architecture doc says core may import a product only through its facade; **580** imports go around it. Ray's docs say its libraries should not depend on `ray._private`; **67** imports do.
 
@@ -118,7 +131,7 @@ It reads your source from disk and writes one file. Nothing is uploaded and the 
 
 ## Can an AI coding agent run it?
 
-Yes. `skills/code-strata/` is a Claude Code skill: the agent runs `init`, asks you to confirm the layers, runs `build`, and reports the breaks and the worst layer pairs. It is the same scan you run by hand, so the same limits apply. This repo makes no claim that it improves what an agent writes.
+Yes, that is the main way to use it. `skills/code-strata/` is a Claude Code skill: the agent runs `init`, asks you to confirm the layers, runs `build`, reads the breaks and the worst layer pairs, explains each one, then fixes it or flags it for you, and you open the page. It is the same scan you run by hand, so the same limits apply. It makes the breaks visible; this repo makes no claim that it improves what an agent writes or prevents a messy codebase.
 
 ## FAQ
 

@@ -2,10 +2,10 @@
 
 GitHub settings can't be committed; apply these by hand. Name stays `code-strata`.
 
-## Repository description (312 characters, limit 350)
+## Repository description (262 characters, limit 350)
 
 ```
-Layered-architecture violation checker for Python, JS/TS and Go. Write your layers in layers.json; it lists every import that breaks a layer rule and draws them on one HTML page. Catches architecture drift in CI (--max-breaks). Also a Claude Code skill for AI coding agents. Static scan, MIT, clone-only for now.
+A skill for your AI coding agent: it scans a Python, JS/TS or Go repo against layers you write in layers.json, lists every import that breaks a layer rule and shows them on one HTML page. Also a CLI with --max-breaks for CI. Static scan, MIT, clone-only for now.
 ```
 
 ## Website

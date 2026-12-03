@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "code-strata"
 version = "0.2.0"
-description = "Layered-architecture violation checker for Python, JS/TS and Go: lists every import that breaks the layer rules you write, on one HTML page."
+description = "A skill for your AI coding agent, and a CLI: lists every import in a Python, JS/TS or Go repo that breaks the layer rules you write, on one HTML page."
 readme = { file = "README.md", content-type = "text/markdown" }
 license = "MIT AND OFL-1.1"
 license-files = ["LICENSE", "code_strata/fonts/*.txt"]

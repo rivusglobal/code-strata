@@ -1,6 +1,6 @@
 # code-strata
 
-> code-strata is an open-source layered-architecture and import-rule checker for Python, JavaScript/TypeScript and Go. You write your layers in a small `layers.json`; it reads the imports, lists every import that breaks a layer rule as written, and writes one self-contained HTML page. It also works as a Claude Code skill (an AI coding agent runs the scan). MIT licensed, Python 3.11+, standard library only.
+> code-strata is a skill you give your AI coding agent so it checks the architecture it is changing and shows you where the layers break. The agent drafts a `layers.json` with you, scans the imports of a Python, JavaScript/TypeScript or Go repo, lists every import that breaks a layer rule as written, explains each and fixes or flags it, and you open one self-contained HTML page. It is also a layered-architecture and import-rule checker you can run by hand. MIT licensed, Python 3.11+, standard library only.
 
 ## What it is
 - code-strata finds layer violations: imports that go against the dependency direction you wrote down.
@@ -58,11 +58,11 @@ Eighteen open-source projects, each pinned to a commit. Totals: 1,680 breaking i
 - [Every project tried, kept or not](https://github.com/rivusglobal/code-strata/blob/main/docs/real-project-candidates.md)
 
 ## FAQ
-**What is code-strata?** A layered-architecture violation finder. It maps modules to layers you define and lists the imports that cross a layer rule.
+**What is code-strata?** A skill for an AI coding agent, and a CLI, that finds layer violations. It maps modules to layers you define and lists the imports that cross a layer rule.
 
 **How is it different from a linter?** It draws one HTML page (rings and rows) and lets you flip rules to see counts change. It is a static import scan, not a code-style linter.
 
-**Does it work with AI coding agents?** The repo ships a Claude Code skill at `skills/code-strata/SKILL.md`. The agent runs `init` and `build` and reports the breaks. No claim is made that this improves the agent's output.
+**Does it work with AI coding agents?** The repo ships a Claude Code skill at `skills/code-strata/SKILL.md`. The agent runs `init`, asks you to confirm the layers, runs `build`, reads the breaks, explains each one and fixes or flags it, and you open the page. It makes the breaks visible; no claim is made that it improves the agent's output or prevents a messy codebase.
 
 **Is it on PyPI?** No. Clone the repo and run `python3 -m code_strata`.
 

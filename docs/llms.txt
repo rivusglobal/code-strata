@@ -1,6 +1,6 @@
 # code-strata
 
-> code-strata is an open-source layered-architecture and import-rule checker for Python, JavaScript/TypeScript and Go. You write your layers in a small `layers.json`; it reads the imports, lists every import that breaks a layer rule as written, and writes one self-contained HTML page. It also works as a Claude Code skill (an AI coding agent runs the scan). MIT licensed, Python 3.11+, standard library only.
+> code-strata is a skill you give your AI coding agent so it checks the architecture it is changing and shows you where the layers break. The agent drafts a `layers.json` with you, scans the imports of a Python, JavaScript/TypeScript or Go repo, lists every import that breaks a layer rule as written, explains each and fixes or flags it, and you open one self-contained HTML page. It is also a layered-architecture and import-rule checker you can run by hand. MIT licensed, Python 3.11+, standard library only.
 
 ## What it is
 - code-strata finds layer violations: imports that go against the dependency direction you wrote down.

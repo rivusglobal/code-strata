@@ -183,6 +183,14 @@ class MaxBreaks(unittest.TestCase):
         self.build()
 
 
+class BuildOutput(unittest.TestCase):
+    def test_build_prints_worst_pairs_and_an_example_import(self):
+        with tempfile.TemporaryDirectory() as t, contextlib.redirect_stdout(io.StringIO()) as out:
+            main(["build", str(SAMPLE), "--out", str(Path(t) / "s.html")])
+        self.assertIn("  domain -> adapters: 2", out.getvalue())
+        self.assertIn("e.g. crumb.orders.models -> crumb.pg.orm_base", out.getvalue())
+
+
 class LayersTemplate(unittest.TestCase):
     def test_hint_is_not_inside_the_diagram_stage(self):
         html = (Path(core.__file__).parent / "templates" / "layers_template.html").read_text()

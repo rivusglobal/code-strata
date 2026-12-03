@@ -1,19 +1,27 @@
 ---
 name: code-strata
-description: Find layer violations and architecture drift in a Python, JS/TS or Go repo. Checks import and dependency rules against layers the user writes in layers.json, lists every import that breaks them, and writes one HTML page. Use when asked to check layering, enforce import rules, find forbidden or circular dependencies between layers or packages, map imports to a target architecture, or visualise module dependencies.
+description: Check the architecture of a Python, JS/TS or Go repo while an AI agent changes it. Scans imports against layers the user writes in layers.json, lists every import that breaks a layer rule, explains each and fixes or flags it, and writes one HTML page for the user. Use when asked to check layering, find layer violations, architecture drift, forbidden or circular dependencies, enforce import rules, or review what an agent's changes did to the structure.
 ---
 
 # code-strata
 
-Run from a checkout of code-strata (Python 3.11+, no dependencies):
+Run from a checkout of code-strata (Python 3.11+, no dependencies, not on PyPI). Follow these steps in order.
 
-1. `python -m code_strata init <repo>` drafts `<repo>/layers.json` from the top-level folders.
-   Read it with the user: confirm band order (top = entry, bottom = foundation) and the allow matrix.
-2. `python -m code_strata build <repo> --out strata.html` scans, places and writes the page.
-   Read the `scan:` line: a large unresolved count or zero internal imports means a weak scan
-   (check `roots`, `language`, `exclude`).
-3. Report the break count and the worst band pairs. Static scanning misses dependency injection,
-   reflection, runtime plugin loading and cross-service calls; say so.
+1. **Draft the layers.** `python -m code_strata init <repo>` writes `<repo>/layers.json` from the top-level folders.
+   Show it to the user and confirm band order (top = entry, bottom = foundation) and the allow matrix. Do not build until they agree.
+2. **Build.** `python -m code_strata build <repo> --out strata.html` scans, places and writes the page, and prints the
+   `scan:` line, the break count, the worst layer pairs and example imports. A large unresolved count or zero internal
+   imports means a weak scan (check `roots`, `language`, `exclude`); fix that before reading breaks.
+3. **Read the breaks.** Start with the worst layer pairs. A break is an import line that crosses the rule as written; it is not a bug.
+4. **Explain, then fix or flag.** For each break, say in one sentence which import it is and why it crosses the rule.
+   Then either fix it (move the code, invert the dependency) or flag it for the user when it needs their decision,
+   for example a deliberate exception or a rule that should change. Never fix by editing `layers.json` to allow the pair
+   unless the user asks. No blame: describe imports, not people.
+5. **Rebuild and compare.** Run `build` again and report the count before and after, and what is still flagged.
+6. **Hand over the page.** Tell the user to open `strata.html` (rings, breaks, rules panel).
 
-Config reference: `docs/config.md`. Never claim the layering is "clean" from a count of zero without
-checking the unresolved count.
+Static scanning misses dependency injection, reflection, string lookups, runtime plugin loading and cross-service calls;
+say so in the report. Never claim the layering is "clean" from a count of zero without checking the unresolved count.
+This makes breaks visible; do not claim it improves the code or prevents a mess.
+
+Config reference: `docs/config.md`.
