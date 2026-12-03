@@ -1,7 +1,7 @@
 {
   "name": "code-strata",
   "version": "0.2.0",
-  "description": "Map your code into layers and see which imports break the layer rules.",
+  "description": "A skill for your AI coding agent: it scans imports against your layer map, lists the ones that break a layer rule, and shows them on one page.",
   "license": "MIT",
   "skills": "./skills"
 }
