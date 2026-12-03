@@ -46,7 +46,7 @@ aside{position:fixed;right:24px;top:24px;max-height:calc(100% - 48px);width:300p
  <h1>__NAME__</h1>
  <div class="big" id="viol"></div>
  <p class="sub" id="sub"></p>
- <div class="row"><button id="mA" aria-pressed="true">All imports</button><button id="mB" aria-pressed="false">Breaks only</button><button id="trace">Trace breaks</button><button id="rulesBtn">Rules</button></div>
+ <div class="row"><button id="mA" aria-pressed="true">All imports</button><button id="mB" aria-pressed="false">Breaks only</button><button id="trace">Trace breaks</button><button id="more" style="display:none"></button><button id="rulesBtn">Rules</button></div>
  <div class="key" id="key"></div>
 </div>
 <div class="dock"><button id="spin" aria-pressed="true">Spin</button><button id="vTop" aria-pressed="false">Top</button><button id="vSide" aria-pressed="false">Side</button><button id="v3d" aria-pressed="false">3D</button><button id="rs">Reset</button><button id="replay">Replay</button><label>Spread <input id="sep" type="range" min="0" max="100" value="44"></label></div>
@@ -94,7 +94,7 @@ function stack() { ORDER.forEach((b, i) => { ringY[b] = (i - (ORDER.length - 1) 
 stack();
 const D = RMAX * 3;
 const HOME = .22; // low, near-side-on tilt: the stack reads as separate rings
-let CX = 0, CY = 0, k = 1, yaw = .5, pitch = HOME, W = 0, H = 0, dpr = 1, breaksOnly = false, hover = null, pin = null, drag = null, spin = true;
+let CX = 0, CY = 0, k = 1, yaw = .5, pitch = HOME, W = 0, H = 0, dpr = 1, breaksOnly = false, capped = true, hover = null, pin = null, drag = null, spin = true;
 function fit() { dpr = devicePixelRatio || 1; W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; const narrow = W < 760; CX = narrow ? W / 2 : W * .6; CY = narrow ? H * .66 : H / 2; k = Math.min(narrow ? (W - 24) / 2 : (W - 380) / 2 * .9, (narrow ? H * .5 : H * .8) / ((ORDER.length - 1) * sepK + .35)) / RMAX; }
 fit(); addEventListener("resize", fit);
 function P(x, y, z) {
@@ -102,12 +102,15 @@ function P(x, y, z) {
   const x1 = x * cy + z * sy, z1 = -x * sy + z * cy, y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp, s = D / (D + z2);
   return {x: CX + x1 * s * k, y: CY + y2 * s * k, s: s * k, d: z2};
 }
+const CAP = 400; // big graphs open on the breaks alone and never draw more than CAP lines until asked
 function shown() {
   if (traceE) return [traceE];
   const f = pin || hover, base = f ? [...(out[f] || []), ...(inn[f] || [])] : G.edges;
-  return base.filter(e => (!breaksOnly || e.up) && !off.has(byId[e.s].band) && !off.has(byId[e.t].band)).sort((a, b) => a.up - b.up || a.n - b.n);
+  const all = base.filter(e => (!breaksOnly || e.up) && !off.has(byId[e.s].band) && !off.has(byId[e.t].band)).sort((a, b) => a.up - b.up || a.n - b.n);
+  if (f || !capped || all.length <= CAP) return all;
+  const nUp = all.filter(e => e.up).length; return all.slice(Math.max(0, all.length - Math.max(CAP, nUp)));
 }
-let es = shown(); const refresh = () => { es = shown(); side(); };
+let es = shown(); const refresh = () => { es = shown(); side(); const m = document.getElementById("more"), hidden = G.edges.filter(e => !breaksOnly && !off.has(byId[e.s].band) && !off.has(byId[e.t].band)).length - es.length; m.style.display = capped && !breaksOnly && !pin && !hover && !traceE && hidden > 0 ? "" : "none"; m.textContent = `${hidden.toLocaleString()} more, show all`; };
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches, ease = x => x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.pow(1 - x, 3);
 let introT0 = performance.now();
 const dust = Array.from({length: 90}, (_, i) => { const r = RMAX * (.4 + 1.1 * ((i * 7919) % 100) / 100), a = i * 2.399, h = (((i * 104729) % 100) / 100 - .5) * RMAX * 1.6; return {x: Math.cos(a) * r, y: h, z: Math.sin(a) * r, s: .3 + ((i * 31) % 10) / 12, ph: i}; });
@@ -167,6 +170,8 @@ function side() {
 }
 const mode = b => { breaksOnly = b; document.getElementById("mB").setAttribute("aria-pressed", b); document.getElementById("mA").setAttribute("aria-pressed", !b); refresh(); };
 document.getElementById("mB").onclick = () => mode(true); document.getElementById("mA").onclick = () => mode(false);
+document.getElementById("more").onclick = () => { capped = false; refresh(); };
+if (G.edges.length > 300) mode(true);
 const $ = id => document.getElementById(id);
 $("side").addEventListener("click", ev => { if (ev.target.closest("[data-unpin]")) { pin = null; refresh(); } });
 function stopTrace() { clearInterval(traceT); traceT = null; traceE = null; $("banner").style.display = "none"; $("trace").setAttribute("aria-pressed", false); refresh(); }

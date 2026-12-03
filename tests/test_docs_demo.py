@@ -57,5 +57,28 @@ class GalleryCoversEveryExample(unittest.TestCase):
         self.assertEqual(int(h1.group(1)), len(self.cards))
 
 
+class ReadmeImagesRender(unittest.TestCase):
+    """GitHub README images broke twice: relative and raw URLs both hit raw.githubusercontent.com."""
+
+    PAGES = "https://rivusglobal.github.io/code-strata/img/"
+
+    def test_every_image_is_a_light_pages_file(self):
+        readme = (ROOT / "README.md").read_text()
+        urls = re.findall(r'(?:src|srcset)="([^"]+)"', readme)
+        self.assertTrue(urls)
+        for url in urls:
+            with self.subTest(url=url):
+                self.assertTrue(url.startswith(self.PAGES), url)
+                f = DOCS / "img" / url[len(self.PAGES):]
+                self.assertTrue(f.is_file())
+                self.assertLess(f.stat().st_size, 150_000)
+
+    def test_big_graphs_open_on_the_breaks_only(self):
+        for name in ("radial", "layers"):
+            tpl = (ROOT / "code_strata" / "templates" / f"{name}_template.html").read_text()
+            self.assertIn("if (G.edges.length > 300) mode(true);", tpl)
+            self.assertIn('id="more"', tpl)
+
+
 if __name__ == "__main__":
     unittest.main()
