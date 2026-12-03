@@ -40,11 +40,13 @@ class GalleryCoversEveryExample(unittest.TestCase):
     def test_pages_mark_breaks_in_red(self):
         page = (DOCS / "demo" / "ray" / "index.html").read_text()
         self.assertIn("--red:#FF6B6B", page)
-        self.assertIn("imports breaking the layer rules (each one can be improved)", page)
+        self.assertIn("import lines that break the layer rule, from", page)
+        self.assertIn("Each break is one line", page)
 
     def test_gallery_marks_breaks_in_red(self):
         self.assertIn(".count b { color: #FF6B6B;", self.html)
-        self.assertEqual(self.html.count('class="improvable">can be improved'), len(self.cards))
+        self.assertEqual(self.html.count('class="improvable">one line each'), len(self.cards))
+        self.assertIn("import lines, not components", self.html)
 
     def test_header_count_matches_the_cards(self):
         shown = re.search(r"<b>(\d+)</b>real projects", self.html)
