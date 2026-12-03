@@ -5,13 +5,13 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "code-strata"
 version = "0.2.0"
-description = "Map your code into layers and see which imports break the layer rules."
+description = "Layered-architecture violation checker for Python, JS/TS and Go: lists every import that breaks the layer rules you write, on one HTML page."
 readme = { file = "README.md", content-type = "text/markdown" }
 license = "MIT AND OFL-1.1"
 license-files = ["LICENSE", "code_strata/fonts/*.txt"]
 requires-python = ">=3.11"
 dependencies = []
-keywords = ["architecture", "layers", "imports", "dependency-graph", "visualization"]
+keywords = ["architecture", "layers", "layer-violations", "architecture-drift", "imports", "import-rules", "dependency-graph", "visualization", "claude-code-skill"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Environment :: Console",

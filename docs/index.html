@@ -3,8 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>code-strata · real projects, layer by layer</title>
-<meta name="description" content="Seventeen open-source projects mapped into layers, with every import that crosses the rule. Interactive pages, one click each.">
+<title>code-strata: layered architecture violations in 18 real projects</title>
+<meta name="description" content="Layered architecture violations in 18 real open-source projects (Python, JS/TS, Go): each import that breaks a layer rule is listed, with the rule, the commit and an interactive page.">
+<link rel="canonical" href="https://rivusglobal.github.io/code-strata/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="code-strata">
+<meta property="og:title" content="code-strata: layered architecture violations in 18 real projects">
+<meta property="og:description" content="Layered architecture violations in 18 real open-source projects (Python, JS/TS, Go): each import that breaks a layer rule is listed, with the rule, the commit and an interactive page.">
+<meta property="og:url" content="https://rivusglobal.github.io/code-strata/">
+<meta property="og:image" content="https://rivusglobal.github.io/code-strata/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="code-strata: layered architecture violations in 18 real projects">
+<meta name="twitter:description" content="Layered architecture violations in 18 real open-source projects (Python, JS/TS, Go): each import that breaks a layer rule is listed, with the rule, the commit and an interactive page.">
+<meta name="twitter:image" content="https://rivusglobal.github.io/code-strata/social-preview.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "code-strata", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "Dependency and import rule checker: you write your architecture layers in a JSON file, code-strata lists every import that breaks them and writes one HTML page. Python, JavaScript/TypeScript and Go; also usable as a Claude Code skill.", "url": "https://rivusglobal.github.io/code-strata/", "codeRepository": "https://github.com/rivusglobal/code-strata", "license": "https://opensource.org/licenses/MIT", "programmingLanguage": ["Python", "JavaScript", "TypeScript", "Go"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "ItemList", "name": "Real projects scanned with code-strata", "numberOfItems": 18, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hermes Agent", "url": "https://rivusglobal.github.io/code-strata/demo/hermes-agent/index.html"}, {"@type": "ListItem", "position": 2, "name": "Langflow", "url": "https://rivusglobal.github.io/code-strata/demo/langflow/index.html"}, {"@type": "ListItem", "position": 3, "name": "Excalidraw", "url": "https://rivusglobal.github.io/code-strata/demo/excalidraw/index.html"}, {"@type": "ListItem", "position": 4, "name": "PyTorch", "url": "https://rivusglobal.github.io/code-strata/demo/pytorch/index.html"}, {"@type": "ListItem", "position": 5, "name": "RAGFlow", "url": "https://rivusglobal.github.io/code-strata/demo/ragflow/index.html"}, {"@type": "ListItem", "position": 6, "name": "Home Assistant", "url": "https://rivusglobal.github.io/code-strata/demo/home-assistant/index.html"}, {"@type": "ListItem", "position": 7, "name": "Django", "url": "https://rivusglobal.github.io/code-strata/demo/django/index.html"}, {"@type": "ListItem", "position": 8, "name": "Apache Superset", "url": "https://rivusglobal.github.io/code-strata/demo/superset/index.html"}, {"@type": "ListItem", "position": 9, "name": "Flask", "url": "https://rivusglobal.github.io/code-strata/demo/flask/index.html"}, {"@type": "ListItem", "position": 10, "name": "scikit-learn", "url": "https://rivusglobal.github.io/code-strata/demo/scikit-learn/index.html"}, {"@type": "ListItem", "position": 11, "name": "Gitea", "url": "https://rivusglobal.github.io/code-strata/demo/gitea/index.html"}, {"@type": "ListItem", "position": 12, "name": "Apache Airflow", "url": "https://rivusglobal.github.io/code-strata/demo/airflow/index.html"}, {"@type": "ListItem", "position": 13, "name": "Ray", "url": "https://rivusglobal.github.io/code-strata/demo/ray/index.html"}, {"@type": "ListItem", "position": 14, "name": "PostHog", "url": "https://rivusglobal.github.io/code-strata/demo/posthog/index.html"}, {"@type": "ListItem", "position": 15, "name": "Diffusers", "url": "https://rivusglobal.github.io/code-strata/demo/diffusers/index.html"}, {"@type": "ListItem", "position": 16, "name": "Univer", "url": "https://rivusglobal.github.io/code-strata/demo/univer/index.html"}, {"@type": "ListItem", "position": 17, "name": "Saleor", "url": "https://rivusglobal.github.io/code-strata/demo/saleor/index.html"}, {"@type": "ListItem", "position": 18, "name": "OpenSRE", "url": "https://rivusglobal.github.io/code-strata/demo/opensre/index.html"}]}]}</script>
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
@@ -57,13 +70,13 @@
 <div class="wrap">
   <header>
     <h1>18 real codebases,<br><span class="lime">every import that crosses a layer.</span></h1>
-    <p class="lead">code-strata reads a repo's imports, puts every module in a layer you write down, and draws the
+    <p class="lead">code-strata is a layered-architecture violation checker for Python, JS/TS and Go. It reads a repo's imports, puts every module in a layer you write down, and draws the
       imports going the wrong way. Each page below is one project, built from its committed import graph — drag it,
       trace the breaks, flip a rule and watch the count move.</p>
     <nav>
-      <a class="primary" href="https://github.com/rivusglobal/code-strata">Get the code on GitHub</a>
-      <a href="https://github.com/rivusglobal/code-strata/blob/main/README.md">How it works</a>
-      <a href="https://github.com/rivusglobal/code-strata/tree/main/examples">The layers.json files</a>
+      <a class="primary" href="https://github.com/rivusglobal/code-strata">Get code-strata on GitHub</a>
+      <a href="https://github.com/rivusglobal/code-strata/blob/main/README.md">README: how code-strata works</a>
+      <a href="https://github.com/rivusglobal/code-strata/tree/main/examples">layers.json for each project</a>
     </nav>
     <div class="stats">
       <div><b>18</b>real projects</div>
@@ -74,7 +87,7 @@
   </header>
 
   <main class="grid">
-      <a class="card" href="demo/hermes-agent/index.html">
+      <a class="card" href="demo/hermes-agent/index.html" aria-label="Open the interactive layer map of hermes-agent">
         <div class="shot"><img loading="lazy" decoding="async" width="640" height="360"
           src="demo/hermes-agent/ring.webp"
           alt="Rings view of Hermes Agent: 260 imports that break the layers, in red"></div>
@@ -88,7 +101,7 @@
           <span class="open">Open the page →</span>
         </div>
       </a>
-      <a class="card" href="demo/langflow/index.html">
+      <a class="card" href="demo/langflow/index.html" aria-label="Open the interactive layer map of langflow">
         <div class="shot"><img loading="lazy" decoding="async" width="640" height="360"
           src="demo/langflow/ring.webp"
           alt="Rings view of Langflow: 49 imports that break the layers, in red"></div>
@@ -102,7 +115,7 @@
           <span class="open">Open the page →</span>
         </div>
       </a>
-      <a class="card" href="demo/excalidraw/index.html">
+      <a class="card" href="demo/excalidraw/index.html" aria-label="Open the interactive layer map of excalidraw">
         <div class="shot"><img loading="lazy" decoding="async" width="640" height="360"
           src="demo/excalidraw/ring.webp"
           alt="Rings view of Excalidraw: 52 imports that break the layers, in red"></div>
@@ -116,7 +129,7 @@
           <span class="open">Open the page →</span>
         </div>
       </a>
-      <a class="card" href="demo/pytorch/index.html">
+      <a class="card" href="demo/pytorch/index.html" aria-label="Open the interactive layer map of pytorch">
         <div class="shot"><img loading="lazy" decoding="async" width="640" height="360"
           src="demo/pytorch/ring.webp"
           alt="Rings view of PyTorch: 31 imports that break the layers, in red"></div>
@@ -130,7 +143,7 @@
           <span class="open">Open the page →</span>
         </div>
       </a>
-      <a class="card" href="demo/ragflow/index.html">
+      <a class="card" href="demo/ragflow/index.html" aria-label="Open the interactive layer map of ragflow">
         <div class="shot"><img loading="lazy" decoding="async" width="640" height="360"
           src="demo/ragflow/ring.webp"
           alt="Rings view of RAGFlow: 40 imports that break the layers, in red"></div>
@@ -144,7 +157,7 @@
           <span class="open">Open the page →</span>
         </div>
       </a>
-      <a class="card" href="demo/home-assistant/index.html">
+      <a class="card" href="demo/home-assistant/index.html" aria-label="Open the interactive layer map of home-assistant">
         <div class="shot"><img loading="lazy" decoding="async" width="640" height="360"
           src="demo/home-assistant/ring.webp"
           alt="Rings view of Home Assistant: 48 imports that break the layers, in red"></div>
@@ -158,7 +171,7 @@
           <span class="open">Open the page →</span>
         </div>
       </a>
-      <a class="card" href="demo/django/index.html">
+      <a class="card" href="demo/django/index.html" aria-label="Open the interactive layer map of django">
         <div class="shot"><img loading="lazy" decoding="async" width="640" height="360"
           src="demo/django/ring.webp"
           alt="Rings view of Django: 63 imports that break the layers, in red"></div>
@@ -172,7 +185,7 @@
           <span class="open">Open the page →</span>
         </div>
       </a>
-      <a class="card" href="demo/superset/index.html">
+      <a class="card" href="demo/superset/index.html" aria-label="Open the interactive layer map of superset">
         <div class="shot"><img loading="lazy" decoding="async" width="640" height="360"
           src="demo/superset/ring.webp"
           alt="Rings view of Apache Superset: 34 imports that break the layers, in red"></div>
@@ -186,7 +199,7 @@
           <span class="open">Open the page →</span>
         </div>
       </a>
-      <a class="card" href="demo/flask/index.html">
+      <a class="card" href="demo/flask/index.html" aria-label="Open the interactive layer map of flask">
         <div class="shot"><img loading="lazy" decoding="async" width="640" height="360"
           src="demo/flask/ring.webp"
           alt="Rings view of Flask: 6 imports that break the layers, in red"></div>
@@ -200,7 +213,7 @@
           <span class="open">Open the page →</span>
         </div>
       </a>
-      <a class="card" href="demo/scikit-learn/index.html">
+      <a class="card" href="demo/scikit-learn/index.html" aria-label="Open the interactive layer map of scikit-learn">
         <div class="shot"><img loading="lazy" decoding="async" width="640" height="360"
           src="demo/scikit-learn/ring.webp"
           alt="Rings view of scikit-learn: 14 imports that break the layers, in red"></div>
@@ -214,7 +227,7 @@
           <span class="open">Open the page →</span>
         </div>
       </a>
-      <a class="card" href="demo/gitea/index.html">
+      <a class="card" href="demo/gitea/index.html" aria-label="Open the interactive layer map of gitea">
         <div class="shot"><img loading="lazy" decoding="async" width="640" height="360"
           src="demo/gitea/ring.webp"
           alt="Rings view of Gitea: 50 imports that break the layers, in red"></div>
@@ -228,7 +241,7 @@
           <span class="open">Open the page →</span>
         </div>
       </a>
-      <a class="card" href="demo/airflow/index.html">
+      <a class="card" href="demo/airflow/index.html" aria-label="Open the interactive layer map of airflow">
         <div class="shot"><img loading="lazy" decoding="async" width="640" height="360"
           src="demo/airflow/ring.webp"
           alt="Rings view of Apache Airflow: 149 imports that break the layers, in red"></div>
@@ -242,7 +255,7 @@
           <span class="open">Open the page →</span>
         </div>
       </a>
-      <a class="card" href="demo/ray/index.html">
+      <a class="card" href="demo/ray/index.html" aria-label="Open the interactive layer map of ray">
         <div class="shot"><img loading="lazy" decoding="async" width="640" height="360"
           src="demo/ray/ring.webp"
           alt="Rings view of Ray: 67 imports that break the layers, in red"></div>
@@ -256,7 +269,7 @@
           <span class="open">Open the page →</span>
         </div>
       </a>
-      <a class="card" href="demo/posthog/index.html">
+      <a class="card" href="demo/posthog/index.html" aria-label="Open the interactive layer map of posthog">
         <div class="shot"><img loading="lazy" decoding="async" width="640" height="360"
           src="demo/posthog/ring.webp"
           alt="Rings view of PostHog: 580 imports that break the layers, in red"></div>
@@ -270,7 +283,7 @@
           <span class="open">Open the page →</span>
         </div>
       </a>
-      <a class="card" href="demo/diffusers/index.html">
+      <a class="card" href="demo/diffusers/index.html" aria-label="Open the interactive layer map of diffusers">
         <div class="shot"><img loading="lazy" decoding="async" width="640" height="360"
           src="demo/diffusers/ring.webp"
           alt="Rings view of Diffusers: the modular pipeline blocks on top, the standard pipelines below, the 25 imports between them in red"></div>
@@ -284,7 +297,7 @@
           <span class="open">Open the page →</span>
         </div>
       </a>
-      <a class="card" href="demo/univer/index.html">
+      <a class="card" href="demo/univer/index.html" aria-label="Open the interactive layer map of univer">
         <div class="shot"><img loading="lazy" decoding="async" width="640" height="360"
           src="demo/univer/ring.webp"
           alt="Rings view of Univer: 116 imports that break the layers, in red"></div>
@@ -298,7 +311,7 @@
           <span class="open">Open the page →</span>
         </div>
       </a>
-      <a class="card" href="demo/saleor/index.html">
+      <a class="card" href="demo/saleor/index.html" aria-label="Open the interactive layer map of saleor">
         <div class="shot"><img loading="lazy" decoding="async" width="640" height="360"
           src="demo/saleor/ring.webp"
           alt="Rings view of Saleor: 73 imports that break the layers, in red"></div>
@@ -312,7 +325,7 @@
           <span class="open">Open the page →</span>
         </div>
       </a>
-      <a class="card" href="demo/opensre/index.html">
+      <a class="card" href="demo/opensre/index.html" aria-label="Open the interactive layer map of opensre">
         <div class="shot"><img loading="lazy" decoding="async" width="640" height="360"
           src="demo/opensre/ring.webp"
           alt="Rings view of OpenSRE: 23 imports that break the layers, in red"></div>
