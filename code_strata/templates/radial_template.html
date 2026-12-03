@@ -74,7 +74,7 @@ const violComps = [...violNames].filter(x => !x.startsWith("~small")).length;
 const violGroups = violNames.size - violComps;
 const plural = (n, one, many) => `${n.toLocaleString()} ${n === 1 ? one : many}`;
 const violFrom = violGroups ? `${plural(violComps, "component", "components")} and ${plural(violGroups, "group", "groups")} of small modules` : plural(violComps, "component", "components");
-document.getElementById("sub").textContent = `import lines that break the layer rule, from ${violFrom}. Each break is one line: Trace breaks names them one by one. ${G.tot.toLocaleString()} imports between layers, ${G.modules.toLocaleString()} modules, ${G.unresolved.toLocaleString()} unresolved.`;
+document.getElementById("sub").textContent = `import lines that break the layer rule, from ${violFrom}. Each break is one import line; Trace breaks groups them by component pair. ${G.tot.toLocaleString()} imports between layers, ${G.modules.toLocaleString()} modules, ${G.unresolved.toLocaleString()} unresolved.`;
 document.getElementById("key").innerHTML = ORDER.map(b => `<div data-b="${b}" title="click to show or hide"><i style="color:${COL0[b]};border-color:${COL0[b]}"></i><span>${b}</span><em>${G.bandN[b].toLocaleString()}</em></div>`).join("");
 // layout: each ring is a disc in a stack (the first layer in layers.json on top, the last at the bottom); a ring grows until its dots fit
 const rad = n => Math.min(24, 3.5 + 1.5 * Math.sqrt(n.files));

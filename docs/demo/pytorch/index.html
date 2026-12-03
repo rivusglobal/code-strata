@@ -131,7 +131,7 @@ const violComps = [...violNames].filter(x =&gt; !x.startsWith(&quot;~small&quot;
 const violGroups = violNames.size - violComps;
 const plural = (n, one, many) =&gt; `${n.toLocaleString()} ${n === 1 ? one : many}`;
 const violFrom = violGroups ? `${plural(violComps, &quot;component&quot;, &quot;components&quot;)} and ${plural(violGroups, &quot;group&quot;, &quot;groups&quot;)} of small modules` : plural(violComps, &quot;component&quot;, &quot;components&quot;);
-document.getElementById(&quot;sub&quot;).textContent = `import lines that break the layer rule, from ${violFrom}. Each break is one line: Trace breaks names them one by one. ${G.tot.toLocaleString()} imports between layers, ${G.modules.toLocaleString()} modules, ${G.unresolved.toLocaleString()} unresolved.`;
+document.getElementById(&quot;sub&quot;).textContent = `import lines that break the layer rule, from ${violFrom}. Each break is one import line; Trace breaks groups them by component pair. ${G.tot.toLocaleString()} imports between layers, ${G.modules.toLocaleString()} modules, ${G.unresolved.toLocaleString()} unresolved.`;
 document.getElementById(&quot;key&quot;).innerHTML = ORDER.map(b =&gt; `&lt;div data-b=&quot;${b}&quot; title=&quot;click to show or hide&quot;&gt;&lt;i style=&quot;color:${COL0[b]};border-color:${COL0[b]}&quot;&gt;&lt;/i&gt;&lt;span&gt;${b}&lt;/span&gt;&lt;em&gt;${G.bandN[b].toLocaleString()}&lt;/em&gt;&lt;/div&gt;`).join(&quot;&quot;);
 // layout: each ring is a disc in a stack (the first layer in layers.json on top, the last at the bottom); a ring grows until its dots fit
 const rad = n =&gt; Math.min(24, 3.5 + 1.5 * Math.sqrt(n.files));
@@ -405,7 +405,7 @@ const violComps = [...violNames].filter(x =&gt; !x.startsWith(&quot;~small&quot;
 const violGroups = violNames.size - violComps;
 const plural = (n, one, many) =&gt; `${n.toLocaleString()} ${n === 1 ? one : many}`;
 const violFrom = violGroups ? `${plural(violComps, &quot;component&quot;, &quot;components&quot;)} and ${plural(violGroups, &quot;group&quot;, &quot;groups&quot;)} of small modules` : plural(violComps, &quot;component&quot;, &quot;components&quot;);
-document.getElementById(&quot;sub&quot;).textContent = `import lines that break the layer rule, from ${violFrom}. Each break is one line; the highlighted lines run upward, out of ${G.tot.toLocaleString()} imports between layers.`;
+document.getElementById(&quot;sub&quot;).textContent = `import lines that break the layer rule, from ${violFrom}. Each break is one import line; the highlighted arcs run upward, out of ${G.tot.toLocaleString()} imports between layers.`;
 const pct = G.tot ? (100 * G.viol / G.tot).toFixed(1) : &quot;0&quot;;
 document.getElementById(&quot;stats&quot;).innerHTML = [[&quot;modules&quot;, G.modules], [&quot;components&quot;, G.comps], [&quot;cross-layer imports&quot;, G.tot], [&quot;break share&quot;, pct + &quot;%&quot;], [&quot;split across layers&quot;, G.splits], [&quot;unresolved imports&quot;, G.unresolved]]
   .map(([k, v]) =&gt; `&lt;div class=&quot;stat&quot;&gt;&lt;b&gt;${typeof v === &quot;number&quot; ? v.toLocaleString() : v}&lt;/b&gt;&lt;span&gt;${k}&lt;/span&gt;&lt;/div&gt;`).join(&quot;&quot;);

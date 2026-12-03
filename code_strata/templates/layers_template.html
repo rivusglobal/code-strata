@@ -78,7 +78,7 @@ const violComps = [...violNames].filter(x => !x.startsWith("~small")).length;
 const violGroups = violNames.size - violComps;
 const plural = (n, one, many) => `${n.toLocaleString()} ${n === 1 ? one : many}`;
 const violFrom = violGroups ? `${plural(violComps, "component", "components")} and ${plural(violGroups, "group", "groups")} of small modules` : plural(violComps, "component", "components");
-document.getElementById("sub").textContent = `import lines that break the layer rule, from ${violFrom}. Each break is one line; the highlighted lines run upward, out of ${G.tot.toLocaleString()} imports between layers.`;
+document.getElementById("sub").textContent = `import lines that break the layer rule, from ${violFrom}. Each break is one import line; the highlighted arcs run upward, out of ${G.tot.toLocaleString()} imports between layers.`;
 const pct = G.tot ? (100 * G.viol / G.tot).toFixed(1) : "0";
 document.getElementById("stats").innerHTML = [["modules", G.modules], ["components", G.comps], ["cross-layer imports", G.tot], ["break share", pct + "%"], ["split across layers", G.splits], ["unresolved imports", G.unresolved]]
   .map(([k, v]) => `<div class="stat"><b>${typeof v === "number" ? v.toLocaleString() : v}</b><span>${k}</span></div>`).join("");
