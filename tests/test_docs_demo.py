@@ -37,6 +37,15 @@ class GalleryCoversEveryExample(unittest.TestCase):
                 self.assertTrue((DOCS / "demo" / slug / "index.html").is_file())
                 self.assertTrue((DOCS / "demo" / slug / "ring.webp").is_file())
 
+    def test_pages_mark_breaks_in_red(self):
+        page = (DOCS / "demo" / "ray" / "index.html").read_text()
+        self.assertIn("--red:#FF6B6B", page)
+        self.assertIn("imports breaking the layer rules (each one can be improved)", page)
+
+    def test_gallery_marks_breaks_in_red(self):
+        self.assertIn(".count b { color: #FF6B6B;", self.html)
+        self.assertEqual(self.html.count('class="improvable">can be improved'), len(self.cards))
+
     def test_header_count_matches_the_cards(self):
         shown = re.search(r"<b>(\d+)</b>real projects", self.html)
         self.assertIsNotNone(shown)

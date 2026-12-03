@@ -6,8 +6,8 @@
 <title>__NAME__ · Layers</title>
 <style>
 __FONTS__
-:root{--sans:"Instrument Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--ink:#E9E9E6;--mut:#8A8D91;--red:#D4FF3A;--line:rgba(255,255,255,.1);--bg:#0C0D0F;--vig:#0C0D0F;--panel:rgba(18,19,21,.94);--stage:#0C0D0F;--btnb:rgba(255,255,255,.24);--edge:150,153,158;--dust:#8A8D91}
-:root[data-theme=light]{--ink:#0C0D0F;--mut:#5D6064;--red:#587300;--line:rgba(0,0,0,.14);--bg:#F4F4F1;--vig:#F4F4F1;--panel:rgba(255,255,255,.96);--stage:#F4F4F1;--btnb:rgba(0,0,0,.3);--edge:90,93,98;--dust:#5D6064}
+:root{--sans:"Instrument Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--ink:#E9E9E6;--mut:#8A8D91;--red:#FF6B6B;--line:rgba(255,255,255,.1);--bg:#0C0D0F;--vig:#0C0D0F;--panel:rgba(18,19,21,.94);--stage:#0C0D0F;--btnb:rgba(255,255,255,.24);--edge:150,153,158;--dust:#8A8D91}
+:root[data-theme=light]{--ink:#0C0D0F;--mut:#5D6064;--red:#C02626;--line:rgba(0,0,0,.14);--bg:#F4F4F1;--vig:#F4F4F1;--panel:rgba(255,255,255,.96);--stage:#F4F4F1;--btnb:rgba(0,0,0,.3);--edge:90,93,98;--dust:#5D6064}
 *{box-sizing:border-box}
 button{font:500 12px var(--mono);color:var(--ink);background:transparent;border:1px solid var(--btnb);border-radius:2px;padding:6px 10px;cursor:pointer}
 button:hover{border-color:var(--ink)}button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -62,8 +62,8 @@ __RULES_HTML__
 <script>
 const G = __DATA__;
 const COL0 = __COL__, COL = {...COL0};
-const T = {ink: "#fff", edge: "130,150,170", glow: true, up: "212,255,58", sig: "#D4FF3A", pulse: "#F4FFC2"};
-function applyTheme(t) { const light = t === "light"; document.documentElement.dataset.theme = t; T.glow = !light; T.up = light ? "88,115,0" : "212,255,58"; T.sig = light ? "#587300" : "#D4FF3A"; T.pulse = light ? "#587300" : "#F4FFC2"; T.ink = light ? "#14181C" : "#fff"; T.edge = light ? "80,92,108" : "130,150,170";
+const T = {ink: "#fff", edge: "130,150,170", glow: true, up: "255,107,107", sig: "#FF6B6B", pulse: "#FFD6D6"};
+function applyTheme(t) { const light = t === "light"; document.documentElement.dataset.theme = t; T.glow = !light; T.up = light ? "192,38,38" : "255,107,107"; T.sig = light ? "#C02626" : "#FF6B6B"; T.pulse = light ? "#C02626" : "#FFD6D6"; T.ink = light ? "#14181C" : "#fff"; T.edge = light ? "80,92,108" : "130,150,170";
   Object.keys(COL0).forEach(b => { const h = COL0[b], m = n => Math.round(parseInt(h.slice(n, n + 2), 16) * (light ? .62 : 1)).toString(16).padStart(2, "0"); COL[b] = "#" + m(1) + m(3) + m(5); }); const k = document.getElementById("key"); if (k) k.querySelectorAll("i").forEach((i, j) => { i.style.borderColor = COL[ORDER[j]]; }); }
 addEventListener("message", ev => { if (ev.data && ev.data.theme) applyTheme(ev.data.theme); });
 let pairSel = null, query = "", traceE = null, traceT = null, traceI = 0, traceN = 0;
@@ -72,7 +72,7 @@ const byId = Object.fromEntries(G.nodes.map(n => [n.id, n]));
 const out = {}, inn = {};
 G.edges.forEach(e => { (out[e.s] = out[e.s] || []).push(e); (inn[e.t] = inn[e.t] || []).push(e); });
 document.getElementById("viol").textContent = G.viol.toLocaleString();
-document.getElementById("sub").textContent = `imports break the layer rules, out of ${G.tot.toLocaleString()} between layers. Imports should run downward; the highlighted lines run upward.`;
+document.getElementById("sub").textContent = `imports breaking the layer rules (each one can be improved), out of ${G.tot.toLocaleString()} between layers. Imports should run downward; the highlighted lines run upward.`;
 const pct = G.tot ? (100 * G.viol / G.tot).toFixed(1) : "0";
 document.getElementById("stats").innerHTML = [["modules", G.modules], ["components", G.comps], ["cross-layer imports", G.tot], ["break share", pct + "%"], ["split across layers", G.splits], ["unresolved imports", G.unresolved]]
   .map(([k, v]) => `<div class="stat"><b>${typeof v === "number" ? v.toLocaleString() : v}</b><span>${k}</span></div>`).join("");
