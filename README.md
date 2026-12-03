@@ -4,15 +4,15 @@ Write down your layers, then see every import that breaks them.
 
 Hermes Agent's own `AGENTS.md` says core never imports a specific bundled plugin, and plugins use only the published plugin API; code-strata reads the imports and finds **260** that cross that line. PyTorch's own README says the Inductor runtime *"should not import from other files in `torch._inductor.*`"*; **31** do. PostHog's architecture doc says core may import a product only through its facade; **580** imports go around it. Ray's docs say its libraries should not depend on `ray._private`; **67** imports do.
 
-<a href="https://rivusglobal.github.io/code-strata/"><img alt="The PyTorch graph: three layers as rings, the 31 imports from the runtime back into the compiler in lime" src="https://raw.githubusercontent.com/rivusglobal/code-strata/main/docs/img/poster-pytorch.webp" width="880" height="495"></a>
+<a href="https://rivusglobal.github.io/code-strata/"><img alt="The PyTorch graph: three layers as rings, the 31 imports from the runtime back into the compiler in lime" src="docs/img/poster-pytorch.webp" width="880" height="495"></a>
 
-<img alt="Terminal recording: code-strata init . drafts a layers.json for the sample repo, code-strata build . reports 54 imports that break the draft, and open strata.html shows the page" src="https://raw.githubusercontent.com/rivusglobal/code-strata/main/docs/img/try-it.gif" width="720" height="405">
+<img alt="Terminal recording: code-strata init . drafts a layers.json for the sample repo, code-strata build . reports 54 imports that break the draft, and open strata.html shows the page" src="docs/img/try-it.gif" width="720" height="405">
 
 You describe the layers in a small JSON file. code-strata reads your imports, puts every module in a layer, and writes one HTML file that shows the imports going the wrong way, so a vague "this code is tangled" becomes a list a maintainer can act on. Python 3.11+, standard library only; it reads Python, JS/TS and Go.
 
 [Live demo](https://rivusglobal.github.io/code-strata/) · [eighteen real projects, with every breaking import listed](#on-real-projects) · [why a break matters](#why-a-break-matters)
 
-<img alt="Screen recording of the page built from Django: eight layers as 3D rings, rotated, viewed from the top and side, the breaking imports traced, one package pinned, then two layer pairs allowed in the rules panel" src="https://raw.githubusercontent.com/rivusglobal/code-strata/main/examples/django/tour.gif" width="640" height="360">
+<img alt="Screen recording of the page built from Django: eight layers as 3D rings, rotated, viewed from the top and side, the breaking imports traced, one package pinned, then two layer pairs allowed in the rules panel" src="examples/django/tour.gif" width="640" height="360">
 
 The recording is the page built from [django/django](https://github.com/django/django) (739 modules) with a layers.json written by hand: 8 layers, 63 imports that cross the rules I wrote. The config, the numbers and what the scan misses are in [examples/django](https://github.com/rivusglobal/code-strata/blob/main/examples/django). [mp4](https://github.com/rivusglobal/code-strata/blob/main/examples/django/tour.mp4).
 
@@ -39,8 +39,8 @@ To use it as a CI check, add `--max-breaks N`: the page is still written, and th
 ## The page
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/rivusglobal/code-strata/main/docs/img/hero-light.webp">
-  <img alt="Rings view: six layers drawn as stacked rings, imports as thin grey arcs, the 14 breaking imports in lime" src="https://raw.githubusercontent.com/rivusglobal/code-strata/main/docs/img/hero-dark.webp" width="880" height="495">
+  <source media="(prefers-color-scheme: light)" srcset="docs/img/hero-light.webp">
+  <img alt="Rings view: six layers drawn as stacked rings, imports as thin grey arcs, the 14 breaking imports in lime" src="docs/img/hero-dark.webp" width="880" height="495">
 </picture>
 
 The Rings tab opens first. Each ring is a layer and each dot is a component. Drag to rotate, hover a dot to light its imports, click to pin it. "Trace breaks" steps through the breaking imports and names each one.
@@ -48,13 +48,13 @@ The Rings tab opens first. Each ring is a layer and each dot is a component. Dra
 The Layers tab draws the same graph as rows. The list on the right groups the breaks by layer pair; click a pair to isolate it.
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/rivusglobal/code-strata/main/docs/img/layers-light.webp">
-  <img alt="Layers view with the breaks grouped by layer pair" src="https://raw.githubusercontent.com/rivusglobal/code-strata/main/docs/img/layers-dark.webp" width="880" height="495">
+  <source media="(prefers-color-scheme: light)" srcset="docs/img/layers-light.webp">
+  <img alt="Layers view with the breaks grouped by layer pair" src="docs/img/layers-dark.webp" width="880" height="495">
 </picture>
 
 The Rules button opens the allow matrix. Clicking a cell allows or forbids that layer pair and every count updates, so you can see what a rule change would do before you change it. "Copy rules as JSON" gives you the edited matrix to paste back into `layers.json`.
 
-<img alt="The rules panel with the allow matrix" src="https://raw.githubusercontent.com/rivusglobal/code-strata/main/docs/img/rules-dark.webp" width="880" height="495">
+<img alt="The rules panel with the allow matrix" src="docs/img/rules-dark.webp" width="880" height="495">
 
 ## On real projects
 
