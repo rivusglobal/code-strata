@@ -7,7 +7,7 @@
   (`{module: {repo, imports[]}}`) plus external and unresolved counts, registered in `get()`.
 - Sample repo: edit `examples/generate_sample.py`, run it, and update the golden numbers in the test.
 - Page changes: rebuild the demo (`python -m code_strata build examples/sample --out docs/index.html`),
-  run `node tools/capture.mjs docs/index.html docs/img` (clicks through the page, fails if a check
+  run `node tools/capture.mjs docs/sample/index.html docs/img` (clicks through the page, fails if a check
   breaks), then `node tools/record.mjs docs/index.html /tmp/frames` and `tools/encode.sh /tmp/frames docs/img`
   for the tour (needs Chrome, ffmpeg, gifski). `tools/media.sh` turns the PNG captures into the 880 px WebP stills the README loads (needs cwebp). Keep README media light: every image and GIF under 150 KB. README images use the absolute `https://rivusglobal.github.io/code-strata/img/...` URL: relative paths and raw.githubusercontent.com go through a host that some networks block, and a new file only shows once Pages has deployed it. `tests/test_docs_demo.py` checks both.
 - The Pages demo and the README stills come from `examples/sample`; the README recording comes from `examples/django`. `examples/real` and `examples/django` are the

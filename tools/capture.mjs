@@ -1,5 +1,5 @@
 // Clicks through a built page, checks it behaves, and writes stills (dark + light) to the output dir.
-// usage: node tools/capture.mjs docs/index.html docs/img      (needs Chrome; CHROME=/path to override)
+// usage: node tools/capture.mjs docs/sample/index.html docs/img      (needs Chrome; CHROME=/path to override)
 import { writeFileSync, mkdirSync } from "node:fs";
 import { resolve, join } from "node:path";
 import { launch, sleep } from "./cdp.mjs";
