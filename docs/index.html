@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>code-strata: layered architecture violations in 18 real projects</title>
+<title>code-strata | Vibe code without the spaghetti: a skill that shows where your codebase breaks its own layers</title>
 <meta name="description" content="Layered architecture violations in 18 real open-source projects (Python, JS/TS, Go): each import that breaks a layer rule is listed, with the rule, the commit and an interactive page.">
 <link rel="canonical" href="https://rivusglobal.github.io/code-strata/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="code-strata">
-<meta property="og:title" content="code-strata: layered architecture violations in 18 real projects">
-<meta property="og:description" content="Layered architecture violations in 18 real open-source projects (Python, JS/TS, Go): each import that breaks a layer rule is listed, with the rule, the commit and an interactive page.">
+<meta property="og:title" content="code-strata | Vibe code without the spaghetti: a skill that shows where your codebase breaks its own layers">
+<meta property="og:description" content="Vibe code without the spaghetti: a skill that shows where your codebase breaks its own layers. Layered architecture violations in 18 real open-source projects (Python, JS/TS, Go): each import that breaks a layer rule is listed, with the rule, the commit and an interactive page.">
 <meta property="og:url" content="https://rivusglobal.github.io/code-strata/">
 <meta property="og:image" content="https://rivusglobal.github.io/code-strata/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="code-strata: layered architecture violations in 18 real projects">
-<meta name="twitter:description" content="Layered architecture violations in 18 real open-source projects (Python, JS/TS, Go): each import that breaks a layer rule is listed, with the rule, the commit and an interactive page.">
+<meta name="twitter:title" content="code-strata | Vibe code without the spaghetti: a skill that shows where your codebase breaks its own layers">
+<meta name="twitter:description" content="Vibe code without the spaghetti: a skill that shows where your codebase breaks its own layers. Layered architecture violations in 18 real open-source projects (Python, JS/TS, Go): each import that breaks a layer rule is listed, with the rule, the commit and an interactive page.">
 <meta name="twitter:image" content="https://rivusglobal.github.io/code-strata/social-preview.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "code-strata", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "Dependency and import rule checker: you write your architecture layers in a JSON file, code-strata lists every import that breaks them and writes one HTML page. Python, JavaScript/TypeScript and Go; also usable as a Claude Code skill.", "url": "https://rivusglobal.github.io/code-strata/", "codeRepository": "https://github.com/rivusglobal/code-strata", "license": "https://opensource.org/licenses/MIT", "programmingLanguage": ["Python", "JavaScript", "TypeScript", "Go"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "ItemList", "name": "Real projects scanned with code-strata", "numberOfItems": 18, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hermes Agent", "url": "https://rivusglobal.github.io/code-strata/demo/hermes-agent/index.html"}, {"@type": "ListItem", "position": 2, "name": "Langflow", "url": "https://rivusglobal.github.io/code-strata/demo/langflow/index.html"}, {"@type": "ListItem", "position": 3, "name": "Excalidraw", "url": "https://rivusglobal.github.io/code-strata/demo/excalidraw/index.html"}, {"@type": "ListItem", "position": 4, "name": "PyTorch", "url": "https://rivusglobal.github.io/code-strata/demo/pytorch/index.html"}, {"@type": "ListItem", "position": 5, "name": "RAGFlow", "url": "https://rivusglobal.github.io/code-strata/demo/ragflow/index.html"}, {"@type": "ListItem", "position": 6, "name": "Home Assistant", "url": "https://rivusglobal.github.io/code-strata/demo/home-assistant/index.html"}, {"@type": "ListItem", "position": 7, "name": "Django", "url": "https://rivusglobal.github.io/code-strata/demo/django/index.html"}, {"@type": "ListItem", "position": 8, "name": "Apache Superset", "url": "https://rivusglobal.github.io/code-strata/demo/superset/index.html"}, {"@type": "ListItem", "position": 9, "name": "Flask", "url": "https://rivusglobal.github.io/code-strata/demo/flask/index.html"}, {"@type": "ListItem", "position": 10, "name": "scikit-learn", "url": "https://rivusglobal.github.io/code-strata/demo/scikit-learn/index.html"}, {"@type": "ListItem", "position": 11, "name": "Gitea", "url": "https://rivusglobal.github.io/code-strata/demo/gitea/index.html"}, {"@type": "ListItem", "position": 12, "name": "Apache Airflow", "url": "https://rivusglobal.github.io/code-strata/demo/airflow/index.html"}, {"@type": "ListItem", "position": 13, "name": "Ray", "url": "https://rivusglobal.github.io/code-strata/demo/ray/index.html"}, {"@type": "ListItem", "position": 14, "name": "PostHog", "url": "https://rivusglobal.github.io/code-strata/demo/posthog/index.html"}, {"@type": "ListItem", "position": 15, "name": "Diffusers", "url": "https://rivusglobal.github.io/code-strata/demo/diffusers/index.html"}, {"@type": "ListItem", "position": 16, "name": "Univer", "url": "https://rivusglobal.github.io/code-strata/demo/univer/index.html"}, {"@type": "ListItem", "position": 17, "name": "Saleor", "url": "https://rivusglobal.github.io/code-strata/demo/saleor/index.html"}, {"@type": "ListItem", "position": 18, "name": "OpenSRE", "url": "https://rivusglobal.github.io/code-strata/demo/opensre/index.html"}]}]}</script>
 <style>
@@ -27,6 +27,7 @@
   .wrap { max-width: 1160px; margin: 0 auto; padding: 40px 24px 72px; }
   header h1 { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 12px; }
   header h1 .lime { color: #D4FF3A; }
+  header p.tagline { font-size: 21px; font-weight: 600; max-width: 36em; margin: 0 0 12px; }
   header p.lead { color: #A6A9AD; max-width: 46em; margin: 0 0 20px; font-size: 17px; }
   nav { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 30px; }
   nav a { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px;
@@ -70,6 +71,7 @@
 <div class="wrap">
   <header>
     <h1>18 real codebases,<br><span class="lime">every import that crosses a layer.</span></h1>
+    <p class="tagline">Vibe code without the spaghetti: a skill that shows where your codebase breaks its own layers.</p>
     <p class="lead">code-strata is a skill you give your AI coding agent: it checks the architecture the agent is changing and shows you where the layers break. It reads a repo's imports (Python, JS/TS, Go), puts every module in a layer you write down, and draws the
       imports going the wrong way. Each page below is one project, built from its committed import graph — drag it,
       trace the breaks, flip a rule and watch the count move.</p>

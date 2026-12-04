@@ -1,6 +1,6 @@
 # code-strata
 
-**A skill you give your AI coding agent so it checks the architecture it is changing, and shows you where the layers break.**
+**Vibe code without the spaghetti: a skill that shows where your codebase breaks its own layers.**
 
 Coding agents add code fast, and nothing checks the structure as the codebase grows: imports pile up across layers until nobody can say what depends on what. code-strata is the check. You give the agent a layer map, a small `layers.json`; it scans your imports, lists every one that crosses a layer rule you wrote, and opens one HTML page so you can see them. It makes the breaks visible; whether and how to fix each one stays your call.
 
