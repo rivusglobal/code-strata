@@ -2,21 +2,27 @@
 
 ## Unreleased
 
-- The README stills and the eleven tracked `examples/*/strata.html` snapshots are re-shot with the red break palette, so the poster, hero, rules panel and example pages match the live demo. The PyTorch poster source (`examples/pytorch/rings-dark.png`) is regenerated too.
-- Broken rules are marked in red and labelled: the break count and the imports that cross a rule draw in red rather than the lime accent, on the rings view, the layers view and the rules matrix, in both themes. The line under the count reads "import lines that break the layer rule, from N components...", and the gallery says the number counts import lines, not components: a component can contain several, so it is not a count of badly designed components.
-- Examples on three projects that are popular now, each against a rule it states itself: Langflow (49 imports from `lfx` into `langflow`, against `docs/agents/ARCHITECTURE.md`), RAGFlow (40 imports from shared web code into `src/pages`, against `web/AGENTS.md`) and OpenSRE (23 imports across its package tiers, matching its `.importlinter` debt list). Pages in the gallery. The candidates list gains the trending projects tried for these, most of which enforce their rule and scan at or near 0.
-- Example: Diffusers (25 imports from modular pipeline blocks into `diffusers.pipelines`, against its own `.ai/references/modular.md`). Kubernetes' `AGENTS.md` staging rule added to the candidates list (0).
+## 0.2.0 - 2026-12-04
 
-## 0.2.0 - 2026-12-01
+Agent skill:
 
-Real projects:
+- code-strata is positioned as a skill you give your AI coding agent. `skills/code-strata/SKILL.md` is a loop: draft `layers.json` and confirm it with you, build, read the breaks, explain then fix or flag each, rebuild and compare.
+- Install in Claude Code with `/plugin marketplace add rivusglobal/code-strata` and `/plugin install code-strata@rivusglobal`. The skill runs the code from the installed plugin, so no clone is needed.
+- `build` also prints the five worst layer pairs and example imports.
 
-- Examples on fourteen open-source projects, each with a hand-written layers.json, the commit it was run on, the import graph (`modules.json`) and what the scan misses. Each count is the number of imports that cross the rule as written, for the maintainers to judge.
-  - Against a rule the project wrote itself: PostHog (580), Apache Airflow (149), Saleor (73), Hermes Agent (260), Ray (67), Univer (116), PyTorch (31 imports from `torch._inductor.runtime` back into the compiler, against its own README), Gitea (50) and Excalidraw (52).
-  - Against layers read from the code: Home Assistant (48), scikit-learn (14), Apache Superset (34), Django (63, with a recording of the rings view) and Flask (6).
-- `docs/real-project-candidates.md` lists every project tried, ranked by GitHub stars, with the rule found (or not) and why each was kept or dropped.
-- README opens with real-project results, has a table of every example, and a section on why a break matters. VS Code is not an example.
-- README media is about 0.9 MB instead of 5.7 MB: a WebP poster first, WebP stills, and GIFs at 640 px. The terminal GIF at the top (`docs/img/try-it.gif`) shows `init` and `build` on the sample.
+Examples and gallery:
+
+- Examples on eighteen open-source projects (56,039 modules, 1,680 import lines that break a rule), each with a hand-written layers.json, the commit it was run on, the import graph (`modules.json`) and what the scan misses. Each count is the number of imports that cross the rule as written, for the maintainers to judge.
+  - Against a rule the project wrote itself (12): PostHog (580), Hermes Agent (260), Apache Airflow (149), Univer (116), Saleor (73), Ray (67), Gitea (50), Langflow (49), RAGFlow (40), PyTorch (31), Diffusers (25) and OpenSRE (23).
+  - Against layers read from the code or package manifests (6): Django (63, with a recording of the rings view), Excalidraw (52), Home Assistant (48), Apache Superset (34), scikit-learn (14) and Flask (6).
+- The Pages site is a gallery of the eighteen projects; the synthetic sample is labelled as one.
+- `docs/real-project-candidates.md` lists the projects tried, with the rule found (or not) and why each was kept or dropped.
+
+README and site:
+
+- README opens with the agent loop and real-project results, has a table of every example, an FAQ and a section on why a break matters.
+- README media is much smaller (WebP poster and stills, GIFs under 150 KB) and loads from GitHub Pages, so it renders on networks that block raw.githubusercontent.com. The terminal GIF (`docs/img/try-it.gif`) shows `init` and `build` on the sample.
+- Search and AI answer engines: page titles, descriptions, JSON-LD, `sitemap.xml`, `robots.txt`, `llms.txt` and `llms-full.txt`.
 
 Command line:
 
@@ -31,6 +37,8 @@ Scanners:
 
 Page:
 
+- Rule breaks are drawn in red, not the lime accent, on the rings view, layers view and rules matrix, in both themes, and the count says it counts import lines, not components. README stills and example snapshots are re-shot to match.
+- Graphs with more than 300 edge lines open on the breaks only, and demo pages are 12-30% smaller.
 - Dark theme draws ordinary import edges at about a third opacity instead of a tenth, so the graph is readable.
 - Layer names are shown in lowercase.
 - Layers tab: the interaction hint sits in the header instead of over the first layer row.

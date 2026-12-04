@@ -5,11 +5,16 @@ description: Check the architecture of a Python, JS/TS or Go repo while an AI ag
 
 # code-strata
 
-Run from a checkout of code-strata (Python 3.11+, no dependencies, not on PyPI). Follow these steps in order.
+The code ships with this plugin: nothing to clone or install (Python 3.11+, no dependencies, not on PyPI). `<repo>` is the
+user's repo; run the commands from there, as written. `-P` keeps Python from importing modules out of the repo being checked.
+If `python3` is older than 3.11, use a newer one such as `python3.12`. If you are reading this file from a checkout of
+code-strata and not from the installed plugin, set `PYTHONPATH` to the checkout's root.
 
-1. **Draft the layers.** `python -m code_strata init <repo>` writes `<repo>/layers.json` from the top-level folders.
+Follow these steps in order.
+
+1. **Draft the layers.** `PYTHONPATH="${CLAUDE_PLUGIN_ROOT}" python3 -P -m code_strata init <repo>` writes `<repo>/layers.json` from the top-level folders.
    Show it to the user and confirm band order (top = entry, bottom = foundation) and the allow matrix. Do not build until they agree.
-2. **Build.** `python -m code_strata build <repo> --out strata.html` scans, places and writes the page, and prints the
+2. **Build.** `PYTHONPATH="${CLAUDE_PLUGIN_ROOT}" python3 -P -m code_strata build <repo> --out strata.html` scans, places and writes the page, and prints the
    `scan:` line, the break count, the worst layer pairs and example imports. A large unresolved count or zero internal
    imports means a weak scan (check `roots`, `language`, `exclude`); fix that before reading breaks.
 3. **Read the breaks.** Start with the worst layer pairs. A break is an import line that crosses the rule as written; it is not a bug.
@@ -24,4 +29,4 @@ Static scanning misses dependency injection, reflection, string lookups, runtime
 say so in the report. Never claim the layering is "clean" from a count of zero without checking the unresolved count.
 This makes breaks visible; do not claim it improves the code or prevents a mess.
 
-Config reference: `docs/config.md`.
+Config reference: `${CLAUDE_PLUGIN_ROOT}/docs/config.md`.
