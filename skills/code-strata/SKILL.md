@@ -13,6 +13,8 @@ code-strata and not from the installed plugin, set `PYTHONPATH` to the checkout'
 Follow these steps in order.
 
 1. **Draft the layers.** `PYTHONPATH="${CLAUDE_PLUGIN_ROOT}" python3 -P -m code_strata init <repo>` writes `<repo>/layers.json` from the top-level folders.
+   If the draft puts a large share of modules in `other`, it is too coarse: read which folders import which and propose
+   better layers first.
    Show it to the user and confirm band order (top = entry, bottom = foundation) and the allow matrix. Do not build until they agree.
 2. **Build.** `PYTHONPATH="${CLAUDE_PLUGIN_ROOT}" python3 -P -m code_strata build <repo> --out strata.html` scans, places and writes the page, and prints the
    `scan:` line, the break count, the worst layer pairs and example imports. A large unresolved count or zero internal
