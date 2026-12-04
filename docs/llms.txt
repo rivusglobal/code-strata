@@ -7,7 +7,14 @@
 - It checks architecture drift by letting you run `build --max-breaks N` in CI, so the count of breaking imports can only go down.
 - It reads written imports statically. It does not run your code and it uploads nothing.
 - Languages: Python (`ast`), JavaScript/TypeScript (regex), Go (`go list -json`).
-- The name is code-strata. It is not on PyPI yet; install from a clone.
+- The name is code-strata. It is not on PyPI yet; install the Claude Code plugin or run from a clone.
+
+## Install in Claude Code
+```
+/plugin marketplace add rivusglobal/code-strata
+/plugin install code-strata@rivusglobal
+```
+Needs Python 3.11+.
 
 ## Run it from a clone
 ```sh

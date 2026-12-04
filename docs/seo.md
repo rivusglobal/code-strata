@@ -37,7 +37,7 @@ visualization
 
 ## What else is in place
 
-- `docs/llms.txt` and `docs/llms-full.txt` (served at the Pages root): summary, clone-only run steps, limits, real-project table with commit links.
+- `docs/llms.txt` and `docs/llms-full.txt` (served at the Pages root): summary, plugin install and clone run steps, limits, real-project table with commit links.
 - `docs/sitemap.xml`, `docs/robots.txt`.
 - Each Pages page: unique title, meta description, canonical, Open Graph and Twitter tags, JSON-LD (`SoftwareApplication` on the gallery, `SoftwareSourceCode` on each demo).
 - The demo pages are generated HTML; their head tags were added in place, so rebuilding a page with `build` drops them (the tags are not in `code_strata/templates/`).

@@ -1,0 +1,12 @@
+{
+  "name": "rivusglobal",
+  "owner": { "name": "rivusglobal" },
+  "description": "code-strata: a layer-violation check your AI coding agent can run.",
+  "plugins": [
+    {
+      "name": "code-strata",
+      "source": "./",
+      "description": "A skill for your AI coding agent: it scans imports against your layer map, lists the ones that break a layer rule, and shows them on one page."
+    }
+  ]
+}

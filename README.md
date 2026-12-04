@@ -4,6 +4,19 @@
 
 Coding agents add code fast, and nothing checks the structure as the codebase grows: imports pile up across layers until nobody can say what depends on what. code-strata is the check. You give the agent a layer map, a small `layers.json`; it scans your imports, lists every one that crosses a layer rule you wrote, and opens one HTML page so you can see them. It makes the breaks visible; whether and how to fix each one stays your call.
 
+**Install in Claude Code** (type both at the Claude Code prompt; needs Python 3.11+):
+
+```
+/plugin marketplace add rivusglobal/code-strata
+/plugin install code-strata@rivusglobal
+```
+
+Then ask your agent (copy and paste):
+
+```
+Use the code-strata skill to check the layers of this repo. Show me the layers.json before you build.
+```
+
 **The loop** (the agent follows [`skills/code-strata/SKILL.md`](skills/code-strata/SKILL.md)):
 
 1. The agent runs `init`, drafts a `layers.json` and asks you to confirm the layers.
@@ -11,7 +24,7 @@ Coding agents add code fast, and nothing checks the structure as the codebase gr
 3. For each one it explains the break, then fixes it or flags it for you. It does not call the repo clean from a count of zero without checking the unresolved count.
 4. You open the page and see the rings, the breaks and what changed.
 
-In technical terms, code-strata is a layered-architecture violation checker for Python, JavaScript/TypeScript and Go: you write your layers in a small `layers.json`, and it lists every import that breaks a layer rule and draws them on one HTML page. It is a dependency and import rule checker that shows architecture drift, and a Claude Code skill. It is a static scan: it cannot see dependency injection, reflection or plugins loaded at runtime, and a count of zero is not proof the layering is clean. Run it from a clone of this repo; it is not on PyPI.
+In technical terms, code-strata is a layered-architecture violation checker for Python, JavaScript/TypeScript and Go: you write your layers in a small `layers.json`, and it lists every import that breaks a layer rule and draws them on one HTML page. It is a dependency and import rule checker that shows architecture drift, and a Claude Code skill. It is a static scan: it cannot see dependency injection, reflection or plugins loaded at runtime, and a count of zero is not proof the layering is clean. Install it as a Claude Code plugin, or run it from a clone of this repo; it is not on PyPI.
 
 On real projects, the counts below are imports that cross the rule as written, for the maintainers to judge, not bugs.
 
@@ -131,7 +144,7 @@ It reads your source from disk and writes one file. Nothing is uploaded and the 
 
 ## Can an AI coding agent run it?
 
-Yes, that is the main way to use it. `skills/code-strata/` is a Claude Code skill: the agent runs `init`, asks you to confirm the layers, runs `build`, reads the breaks and the worst layer pairs, explains each one, then fixes it or flags it for you, and you open the page. It is the same scan you run by hand, so the same limits apply. It makes the breaks visible; this repo makes no claim that it improves what an agent writes or prevents a messy codebase.
+Yes, that is the main way to use it. `skills/code-strata/` is a Claude Code skill, installed with the two lines at the top: the agent runs `init`, asks you to confirm the layers, runs `build`, reads the breaks and the worst layer pairs, explains each one, then fixes it or flags it for you, and you open the page. It is the same scan you run by hand, so the same limits apply. It makes the breaks visible; this repo makes no claim that it improves what an agent writes or prevents a messy codebase.
 
 ## FAQ
 
@@ -141,7 +154,7 @@ Yes, that is the main way to use it. `skills/code-strata/` is a Claude Code skil
 
 **Which languages does it support?** Python, JavaScript/TypeScript and Go. Anything that can write `modules.json` can feed it.
 
-**Is it on PyPI?** No. Clone the repo and run `python3 -m code_strata`, or `pip install .` from the checkout.
+**Is it on PyPI?** No. In Claude Code, install the plugin (the two lines at the top); otherwise clone the repo and run `python3 -m code_strata`, or `pip install .` from the checkout.
 
 **Does a break mean a bug?** No. The code runs; a break is an import line that crosses a rule as written, for maintainers to judge.
 
