@@ -2,10 +2,10 @@
 
 GitHub settings can't be committed; apply these by hand. Name stays `code-strata`.
 
-## Repository description (262 characters, limit 350)
+## Repository description (314 characters, limit 350)
 
 ```
-A skill for your AI coding agent: it scans a Python, JS/TS or Go repo against layers you write in layers.json, lists every import that breaks a layer rule and shows them on one HTML page. Also a CLI with --max-breaks for CI. Static scan, MIT, clone-only for now.
+Vibe code without the spaghetti: a skill that shows where your codebase breaks its own layers. For your AI coding agent: lists layer violations (imports that break the rules in your layers.json) in a Python, JS/TS or Go repo on one HTML page. Also a CLI with --max-breaks for CI. Static scan, MIT, plugin or clone.
 ```
 
 ## Website

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "code-strata"
 version = "0.2.0"
-description = "A skill for your AI coding agent, and a CLI: lists every import in a Python, JS/TS or Go repo that breaks the layer rules you write, on one HTML page."
+description = "Vibe code without the spaghetti: a skill that shows where your codebase breaks its own layers. Also a CLI: lists every import in a Python, JS/TS or Go repo that breaks the layer rules you write."
 readme = { file = "README.md", content-type = "text/markdown" }
 license = "MIT AND OFL-1.1"
 license-files = ["LICENSE", "code_strata/fonts/*.txt"]

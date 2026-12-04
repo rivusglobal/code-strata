@@ -1,7 +1,7 @@
 {
   "name": "code-strata",
   "version": "0.2.0",
-  "description": "A skill for your AI coding agent: it scans imports against your layer map, lists the ones that break a layer rule, and shows them on one page.",
+  "description": "Vibe code without the spaghetti: a skill that shows where your codebase breaks its own layers. It scans imports against your layer map and lists the ones that break a layer rule on one page.",
   "author": { "name": "rivusglobal" },
   "license": "MIT",
   "skills": "./skills"

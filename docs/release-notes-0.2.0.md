@@ -3,7 +3,7 @@ It reads a Python, JS/TS or Go repo's imports, places modules in layers you writ
 
 ## Install
 
-In Claude Code:
+In Claude Code (needs Python 3.11+):
 
 ```
 /plugin marketplace add rivusglobal/code-strata
