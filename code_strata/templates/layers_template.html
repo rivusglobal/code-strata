@@ -78,7 +78,7 @@ const violComps = [...violNames].filter(x => !x.startsWith("~small")).length;
 const violGroups = violNames.size - violComps;
 const plural = (n, one, many) => `${n.toLocaleString()} ${n === 1 ? one : many}`;
 const violFrom = violGroups ? `${plural(violComps, "component", "components")} and ${plural(violGroups, "group", "groups")} of small modules` : plural(violComps, "component", "components");
-document.getElementById("sub").textContent = `import lines that break the layer rule, from ${violFrom}. Each break is one import line; the highlighted arcs run upward, out of ${G.tot.toLocaleString()} imports between layers.`;
+document.getElementById("sub").textContent = `import lines that break the layer rule, from ${violFrom}. Each break is one import line; the highlighted arcs are those breaks, out of ${G.tot.toLocaleString()} imports between layers.`;
 const pct = G.tot ? (100 * G.viol / G.tot).toFixed(1) : "0";
 document.getElementById("stats").innerHTML = [["modules", G.modules], ["components", G.comps], ["cross-layer imports", G.tot], ["break share", pct + "%"], ["split across layers", G.splits], ["unresolved imports", G.unresolved]]
   .map(([k, v]) => `<div class="stat"><b>${typeof v === "number" ? v.toLocaleString() : v}</b><span>${k}</span></div>`).join("");
@@ -171,7 +171,7 @@ function side() {
   const el = document.getElementById("side"), f = pin || hover;
   const ls = (a, key, cls) => `<ul>${[...(a || [])].sort((x, y) => y.up - x.up || y.n - x.n).slice(0, 30).map(e => `<li class="${e.up ? "bad" : cls}">${esc(e[key])} <b>${e.n}</b>${e.up ? " (breaks rule)" : ""}${(e.ex || []).slice(0, 2).map(x => `<span class="ex">${esc(x)}</span>`).join("")}</li>`).join("") || "<li>none</li>"}</ul>`;
   if (traceE) { const a = byId[traceE.s], b = byId[traceE.t];
-    el.innerHTML = `<h3>rule break ${traceI} of ${traceN}</h3><h2>${esc(a.c)}</h2><div style="color:${COL[a.band]}">${a.band}</div><p class="bad" style="margin:10px 0">imports upward into</p><h2>${esc(b.c)}</h2><div style="color:${COL[b.band]}">${b.band}</div><p><b>${traceE.n}</b> imports</p>${traceE.ex.map(x => `<span class="ex">${esc(x)}</span>`).join("")}<h3 style="color:var(--cy)">click the number or press Esc to stop</h3>`; return; }
+    el.innerHTML = `<h3>rule break ${traceI} of ${traceN}</h3><h2>${esc(a.c)}</h2><div style="color:${COL[a.band]}">${a.band}</div><p class="bad" style="margin:10px 0">imports, which the layer rules do not allow:</p><h2>${esc(b.c)}</h2><div style="color:${COL[b.band]}">${b.band}</div><p><b>${traceE.n}</b> imports</p>${traceE.ex.map(x => `<span class="ex">${esc(x)}</span>`).join("")}<h3 style="color:var(--cy)">click the number or press Esc to stop</h3>`; return; }
   if (!f) {
     el.innerHTML = `<h2>Where rules break</h2><p style="color:var(--mut);margin:2px 0 8px">${G.viol.toLocaleString()} imports, by layer pair. Click a pair to isolate it, or hover a box.</p><ul>${G.W.map(w => `<li class="pair${pairSel && pairSel[0] === w[0] && pairSel[1] === w[1] ? " on" : ""}" data-p="${w[0]}>${w[1]}"><span class="bad">${w[0]} &rarr; ${w[1]}</span><b>${w[2]}</b></li>`).join("")}</ul>`; return; }
   const n = byId[f];
