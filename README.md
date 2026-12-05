@@ -1,6 +1,10 @@
+<a href="https://rivus.global"><img alt="Rivus Global logo" src="https://rivusglobal.github.io/code-strata/img/rivus-logo.svg" width="40"></a> **[Rivus Global](https://rivus.global)** · [rivus.global](https://rivus.global)
+
 # code-strata
 
 **Vibe code without the spaghetti: a skill that shows where your codebase breaks its own layers.**
+
+<a href="https://rivusglobal.github.io/code-strata/"><img alt="code-strata on PostHog: layers drawn as rings, with the 580 imports from core into product internals as red arcs" src="https://rivusglobal.github.io/code-strata/img/posthog-580.webp" width="480"></a>
 
 Coding agents add code fast, and nothing checks the structure as the codebase grows: imports pile up across layers until nobody can say what depends on what. code-strata is the check. You give the agent a layer map, a small `layers.json`; it scans your imports, lists every one that crosses a layer rule you wrote, and opens one HTML page so you can see them. It makes the breaks visible; whether and how to fix each one stays your call.
 
@@ -30,9 +34,11 @@ On real projects, the counts below are imports that cross the rule as written, f
 
 Hermes Agent's own `AGENTS.md` says core never imports a specific bundled plugin, and plugins use only the published plugin API; code-strata reads the imports and finds **260** that cross that line. PyTorch's own README says the Inductor runtime *"should not import from other files in `torch._inductor.*`"*; **31** do. PostHog's architecture doc says core may import a product only through its facade; **580** imports go around it. Ray's docs say its libraries should not depend on `ray._private`; **67** imports do.
 
-<a href="https://rivusglobal.github.io/code-strata/"><img alt="Diagram of the PyTorch Inductor code base as three concentric rings, one per layer, with the 31 imports that go from the runtime layer back into the compiler layer drawn as red arcs" src="https://rivusglobal.github.io/code-strata/img/poster-pytorch.webp" width="880" height="495"></a>
+<img alt="code-strata on PyTorch Inductor: three rings, with the 31 imports from the runtime layer back into the compiler layer as red arcs" src="https://rivusglobal.github.io/code-strata/img/pytorch-31.webp" width="480">
 
-<img alt="Terminal recording: code-strata init drafts a layers.json for the sample repo, code-strata build reports 54 imports that break the draft layers, and the generated strata.html page opens in a browser" src="https://rivusglobal.github.io/code-strata/img/try-it.gif" width="640" height="360">
+<img alt="Terminal recording: code-strata build run on the checked-in PyTorch import graph reports 31 imports that break the rules, then the rings view of that result appears" src="https://rivusglobal.github.io/code-strata/img/try-pytorch.gif" width="480">
+
+That run uses the PyTorch graph checked into this repo, so you can repeat it from a clone without PyTorch.
 
 ## What does code-strata do?
 
@@ -40,9 +46,7 @@ You describe the layers in a small JSON file. code-strata reads your imports, pu
 
 [Live demo](https://rivusglobal.github.io/code-strata/) · [eighteen real projects, with every breaking import listed](#which-real-projects-have-layer-violations) · [why a break matters](#why-does-a-layer-violation-matter) · [FAQ](#faq)
 
-<img alt="Screen recording of the Django layer map: eight layers drawn as 3D rings that rotate, the breaking imports stepped through one by one, then two layer pairs switched to allowed in the rules panel" src="https://rivusglobal.github.io/code-strata/img/tour-django.gif" width="400" height="225">
-
-The recording is the page built from [django/django](https://github.com/django/django) (739 modules) with a layers.json written by hand: 8 layers, 63 imports that cross the rules I wrote. The config, the numbers and what the scan misses are in [examples/django](https://github.com/rivusglobal/code-strata/blob/main/examples/django). [mp4](https://github.com/rivusglobal/code-strata/blob/main/examples/django/tour.mp4).
+A [recording on django/django](https://github.com/rivusglobal/code-strata/blob/main/examples/django/tour.mp4) (739 modules, 8 layers written by hand, 63 imports that cross them) shows the page in motion; the config, the numbers and what the scan misses are in [examples/django](https://github.com/rivusglobal/code-strata/blob/main/examples/django).
 
 ## How do I find imports that break my layers?
 
@@ -66,23 +70,15 @@ To use it as a CI check, add `--max-breaks N`: the page is still written, and th
 
 ## What does the layer-violation page show?
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://rivusglobal.github.io/code-strata/img/hero-light.webp">
-  <img alt="Rings view of the sample repo: six layers as stacked rings, imports as thin grey arcs, the 14 imports that break the layer rules in red" src="https://rivusglobal.github.io/code-strata/img/hero-dark.webp" width="880" height="495">
-</picture>
+The Rings tab opens first. Each ring is a layer and each dot is a component. Drag to rotate, hover a dot to light its imports, click to pin it. "Trace breaks" steps through the breaking imports and names each one; this is its first step on PostHog:
 
-The Rings tab opens first. Each ring is a layer and each dot is a component. Drag to rotate, hover a dot to light its imports, click to pin it. "Trace breaks" steps through the breaking imports and names each one.
+<img alt="Trace breaks panel on PostHog: posthog.temporal in core imports products.ai_observability in internals, 64 imports, with two of the import lines" src="https://rivusglobal.github.io/code-strata/img/posthog-trace.webp" width="480">
 
 The Layers tab draws the same graph as rows. The list on the right groups the breaks by layer pair; click a pair to isolate it.
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://rivusglobal.github.io/code-strata/img/layers-light.webp">
-  <img alt="Layers view of the sample repo: modules in horizontal rows by layer, with the layer-rule breaks grouped by layer pair in a list on the right" src="https://rivusglobal.github.io/code-strata/img/layers-dark.webp" width="880" height="495">
-</picture>
-
 The Rules button opens the allow matrix. Clicking a cell allows or forbids that layer pair and every count updates, so you can see what a rule change would do before you change it. "Copy rules as JSON" gives you the edited matrix to paste back into `layers.json`.
 
-<img alt="Rules panel: a grid of layer pairs where each cell allows or forbids imports between two layers, and the break counts update on click" src="https://rivusglobal.github.io/code-strata/img/rules-dark.webp" width="880" height="495">
+<img alt="Rules panel on PostHog: a grid of core, facade, internals and other, with core importing internals forbidden and 580 import lines breaking the rule" src="https://rivusglobal.github.io/code-strata/img/posthog-rules.webp" width="480">
 
 ## Which real projects have layer violations?
 
