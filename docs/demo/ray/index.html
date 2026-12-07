@@ -56,19 +56,29 @@ td.same,td.zero{color:#8a9097}
 .scroll{overflow-x:auto}.scroll th,.scroll td{white-space:nowrap}
 .facts td.n{font-size:14px}.facts .b{color:var(--break);font-weight:500}
 .cell{all:unset;display:block;width:100%;text-align:right;cursor:pointer;font:inherit;padding:0}
-.cell:focus-visible,.lnk:focus-visible,.arc:focus-visible,.chord:focus-visible,input:focus-visible,.rowbtn:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.cell:focus-visible,.lnk:focus-visible,.zoom button:focus-visible,input:focus-visible,.rowbtn:focus-visible{outline:2px solid var(--link);outline-offset:2px}
 .edit td.n{outline:1px solid var(--rule);outline-offset:-1px}
 .edit .cell{padding:2px 0}
 .lnk{all:unset;color:var(--link);text-decoration:underline;text-underline-offset:2px;cursor:pointer;font-size:14px}
 .acts{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0 0}
-.fig{display:block;width:100%;height:auto;font-family:"Instrument Sans",sans-serif}
-.fig .lab{font-size:15.5px;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px;pointer-events:none}
-.fig .lab .num{fill:var(--mute);font-size:13px}
-.fig .lay{font-size:13.5px;fill:var(--mute);paint-order:stroke;stroke:#fff;stroke-width:4px;pointer-events:none}
-.arc{cursor:pointer;stroke:var(--ink)}
-.chord{stroke:var(--break);fill:none;stroke-opacity:.42;cursor:pointer}
+.fig{display:block;width:100%;height:auto;font-family:"Instrument Sans",sans-serif;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;--t:1;--k:1}
+.fig:focus{outline:none}
+.fig.z{touch-action:none;cursor:grab;outline:1px solid var(--rule);outline-offset:-1px}
+.fig .lab{font-size:calc(15.5px*var(--t));fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:calc(4px*var(--t));pointer-events:none}
+.fig .lab .num{fill:var(--mute);font-size:calc(13px*var(--t))}
+.fig .lay{font-size:calc(13.5px*var(--t));fill:var(--mute);paint-order:stroke;stroke:#fff;stroke-width:calc(4px*var(--t));pointer-events:none}
+.lead{fill:none;stroke:#8a9097;stroke-width:1px;vector-effect:non-scaling-stroke;pointer-events:none}
+.ring{fill:none;stroke:var(--ring);stroke-width:calc(1px*var(--k))}
+.arc{cursor:pointer;stroke:var(--ink);stroke-width:calc(6px*var(--k));outline:none}
+.chord{stroke:var(--break);fill:none;stroke-opacity:.42;cursor:pointer;stroke-width:calc(var(--w)*var(--k));outline:none}
+.hit{fill:none;stroke:transparent;cursor:pointer;vector-effect:non-scaling-stroke;stroke-width:12px}.hit[data-n]{stroke-width:20px}
 .fig.hl .chord{stroke-opacity:.07}.fig.hl .chord.on{stroke-opacity:.8}
 .fig.hl .arc{stroke:#b9bdc2}.fig.hl .arc.on{stroke:var(--ink)}
+.fig .arc:focus-visible,.fig.hl .arc:focus-visible{stroke:var(--link);stroke-width:calc(13px*var(--k))}
+.fig .chord:focus-visible{stroke:var(--link);stroke-opacity:1;stroke-width:calc((var(--w) + 4px)*var(--k))}
+.zoom{display:flex;justify-content:flex-end}
+.zoom button{background:none;border:1px solid var(--rule);margin-left:-1px;min-width:34px;height:32px;padding:0 9px;cursor:pointer;font-size:14px}
+.read{font-size:13px;color:var(--mute);margin:8px 0 0;min-height:3.2em;overflow-wrap:anywhere}.read b{color:var(--ink);font-weight:600}
 .bar{display:inline-block;height:6px;background:var(--break);vertical-align:middle;margin-right:8px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:0 2rem}
 .two td:first-child{white-space:nowrap}
@@ -87,12 +97,12 @@ footer{margin-top:48px;padding-top:12px;border-top:1px solid var(--rule);font-si
 noscript p{max-width:40rem}
 @media(max-width:900px){.row{grid-template-columns:minmax(0,1fr);gap:0}.side{margin-top:12px}.two{grid-template-columns:1fr}}
 @media(max-width:640px){
- .fig .x{display:none}.fig .lab{font-size:22px}.fig .lab .num{font-size:18px}.fig .lay{font-size:19px}
+ .fig .lab{font-size:calc(22px*var(--t))}.fig .lab .num{font-size:calc(18px*var(--t))}.fig .lay{font-size:calc(19px*var(--t))}
  .imp div{grid-template-columns:1fr}
  .two td:first-child{white-space:normal;overflow-wrap:anywhere}
  .top{gap:14px;flex-wrap:wrap}
 }
-@media print{.acts,.bar-tools{display:none}}
+@media print{.acts,.bar-tools,.zoom,.read{display:none}}
 </style>
 </head>
 <body>
@@ -152,15 +162,110 @@ function ruleBlock() {
   return q + `<p class="sub" style="margin-top:14px">Layers, outer ring first: ${B.map(b => `<b>${esc(b)}</b>`).join(", ")}. A layer may import another only where the matrix in section 4 allows it. Imports inside one layer are always allowed.</p>`;
 }
 
+/* ---------- zoom ---------- */
+/* zoom math: a view is {x, y, w, h} inside the base viewBox; tools/check_zoom.mjs runs this block */
+const MAXZ = 12;
+function clampView(v, base) {
+  const w = Math.min(base.w, Math.max(base.w / MAXZ, v.w)), h = w * base.h / base.w;
+  return { x: Math.min(base.x + base.w - w, Math.max(base.x, v.x)), y: Math.min(base.y + base.h - h, Math.max(base.y, v.y)), w, h };
+}
+function zoomAt(v, base, fx, fy, factor) { // the point at fraction (fx, fy) of the box stays put
+  const w = clampView({ ...v, w: v.w / factor }, base).w, h = w * base.h / base.w;
+  return clampView({ x: v.x + fx * (v.w - w), y: v.y + fy * (v.h - h), w, h }, base);
+}
+/* end zoom math */
+const NARROW = matchMedia("(max-width:640px)");
+let BASE = { x: -100, y: 0, w: 760, h: 610 }; // refitted to the rings and names of each figure
+let view = BASE, labels = () => {}, queued = false;
+const zoomed = () => view.w < BASE.w - .01;
+function setView(v) {
+  view = clampView(v, BASE);
+  if (queued) return;
+  queued = true;
+  requestAnimationFrame(() => { queued = false; paint(); });
+}
+function paint() {
+  const svg = $("fig"), t = view.w / BASE.w;
+  svg.setAttribute("viewBox", `${view.x} ${view.y} ${view.w} ${view.h}`);
+  svg.style.setProperty("--t", t); // text keeps its size on screen
+  svg.style.setProperty("--k", t ** .75); // strokes thicken a little while the gaps between them open
+  svg.classList.toggle("z", zoomed());
+  labels();
+}
+const zoomBy = (factor, fx = .5, fy = .5) => setView(zoomAt(view, BASE, fx, fy, factor));
+const panBy = (dx, dy) => setView({ ...view, x: view.x + dx, y: view.y + dy });
+
+function zoomInput() {
+  const svg = $("fig"), ptrs = new Map();
+  let dragged = false, gesture = 1;
+  const frac = (x, y) => { const r = svg.getBoundingClientRect(); return [(x - r.left) / r.width, (y - r.top) / r.height]; };
+  const units = () => view.w / svg.getBoundingClientRect().width;
+  svg.addEventListener("wheel", e => {
+    if (!e.ctrlKey && !e.metaKey) return; // a plain wheel scrolls the page
+    e.preventDefault();
+    const d = Math.max(-25, Math.min(25, e.deltaY * (e.deltaMode ? 16 : 1)));
+    zoomBy(Math.exp(-d * .01), ...frac(e.clientX, e.clientY));
+  }, { passive: false });
+  svg.addEventListener("pointerdown", e => {
+    if (e.button) return;
+    if (e.isPrimary) { ptrs.clear(); dragged = false; }
+    ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+  });
+  svg.addEventListener("pointermove", e => {
+    const from = ptrs.get(e.pointerId), to = [e.clientX, e.clientY];
+    if (!from) return;
+    if (!e.buttons) { ptrs.delete(e.pointerId); return; }
+    if (ptrs.size === 1) {
+      if (!zoomed() || (!dragged && Math.hypot(to[0] - from[0], to[1] - from[1]) < 5)) return;
+      if (!dragged) svg.setPointerCapture(e.pointerId);
+      panBy((from[0] - to[0]) * units(), (from[1] - to[1]) * units());
+    } else {
+      const other = [...ptrs].find(p => p[0] !== e.pointerId)[1];
+      const span = p => Math.hypot(p[0] - other[0], p[1] - other[1]);
+      panBy((from[0] - to[0]) / 2 * units(), (from[1] - to[1]) / 2 * units());
+      if (span(from) && span(to)) zoomBy(span(to) / span(from), ...frac((to[0] + other[0]) / 2, (to[1] + other[1]) / 2));
+    }
+    dragged = true;
+    ptrs.set(e.pointerId, to);
+  });
+  ["pointerup", "pointercancel"].forEach(n => svg.addEventListener(n, e => ptrs.delete(e.pointerId)));
+  svg.addEventListener("click", e => { if (dragged) { dragged = false; e.stopImmediatePropagation(); } }, true);
+  svg.addEventListener("touchmove", e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+  // Safari on a Mac reports a trackpad pinch as gesture events, not as ctrl + wheel
+  svg.addEventListener("gesturestart", e => { e.preventDefault(); gesture = 1; });
+  svg.addEventListener("gesturechange", e => { e.preventDefault(); if (!ptrs.size) zoomBy(e.scale / gesture, ...frac(e.clientX, e.clientY)); gesture = e.scale; });
+  $("zin").onclick = () => zoomBy(1.6);
+  $("zout").onclick = () => zoomBy(1 / 1.6);
+  $("zreset").onclick = () => setView(BASE);
+  $("figbox").addEventListener("keydown", e => {
+    dragged = false;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const step = view.w / 8, move = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
+    if (e.key === "+" || e.key === "=") zoomBy(1.6);
+    else if (e.key === "-") zoomBy(1 / 1.6);
+    else if (e.key === "0") setView(BASE);
+    else if (move && zoomed()) panBy(...move);
+    else return;
+    e.preventDefault();
+  });
+  svg.addEventListener("focusin", e => { // tabbing to a part outside the zoomed view brings it into view
+    const el = e.target;
+    if (!zoomed() || !el.getPointAtLength || !el.matches(":focus-visible")) return;
+    const p = el.getPointAtLength(el.getTotalLength() / 2);
+    if (p.x < view.x || p.x > view.x + view.w || p.y < view.y || p.y > view.y + view.h) setView({ ...view, x: p.x - view.w / 2, y: p.y - view.h / 2 });
+  });
+}
+
 /* ---------- figure ---------- */
 function figure() {
-  const W = 640, H = 610, cx = 340, cy = 305, rmax = 240, rmin = 70;
+  const cx = 340, cy = 305, rmax = 240, rmin = 70;
   const R = B.map((_, i) => NB === 1 ? rmax : rmax - (rmax - rmin) * i / (NB - 1));
   const w = st.src.map((v, i) => v + st.dst[i]);
   const inv = w.map((v, i) => v ? i : -1).filter(i => i >= 0);
   const svg = $("fig");
-  if (!inv.length) { svg.innerHTML = ""; svg.style.display = "none"; $("figcap").innerHTML = "<p>No import line breaks the rule, so there is nothing to draw.</p>"; return; }
-  svg.style.display = "block";
+  labels = () => {};
+  $("figbox").hidden = !inv.length;
+  if (!inv.length) { svg.innerHTML = ""; $("figcap").innerHTML = "<p>No import line breaks the rule, so there is nothing to draw.</p>"; return; }
   const nei = new Map(inv.map(i => [i, []]));
   st.pairs.forEach((n, key) => { const a = (key / NN) | 0, b = key % NN; nei.get(a).push([b, n]); nei.get(b).push([a, n]); });
   const ang = new Map(), len = new Map(), GAP = 0.8;
@@ -200,28 +305,75 @@ function figure() {
     const k = len.get(i) / w[i]; let a = ang.get(i) - len.get(i) / 2;
     list.forEach(([j, n]) => { slots.set(i + ">" + j, [a + n * k / 2, n * k]); a += n * k; });
   });
-  const out = [], labs = [];
-  B.forEach((b, i) => out.push(`<circle cx="${cx}" cy="${cy}" r="${R[i]}" fill="none" stroke="var(--ring)"/>`));
+  const out = [], hits = [], arcHits = [];
+  B.forEach((b, i) => out.push(`<circle class="ring" cx="${cx}" cy="${cy}" r="${R[i]}"/>`));
   [...st.pairs.entries()].map(([key, n]) => [(key / NN) | 0, key % NN, n]).sort((p, q) => q[2] - p[2]).forEach(([a, b, n]) => {
     const ra = R[nodeB[a]], rb = R[nodeB[b]], mid = (ra + rb) / 2, sa = slots.get(a + ">" + b), sb = slots.get(b + ">" + a);
     const p = pt(ra, sa[0]), q = pt(rb, sb[0]), c1 = half ? pt(ra * .5, sa[0]) : pt(mid, sa[0]), c2 = half ? pt(rb * .5, sb[0]) : pt(mid, sb[0]);
     const sw = Math.max(.5, Math.min(14, Math.min(sa[1] * ra, sb[1] * rb) * Math.PI / 180 * .9));
-    out.push(`<path class="chord" tabindex="0" role="button" data-a="${a}" data-b="${b}" aria-label="${esc(nodeName(a))} to ${esc(nodeName(b))}: ${brkTxt(n)}. Press to list them." d="M${p[0].toFixed(1)},${p[1].toFixed(1)}C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${q[0].toFixed(1)},${q[1].toFixed(1)}" stroke-width="${sw.toFixed(2)}"/>`);
+    const d = `M${p[0].toFixed(1)},${p[1].toFixed(1)}C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${q[0].toFixed(1)},${q[1].toFixed(1)}`;
+    hits.push(`<path class="hit" data-a="${a}" data-b="${b}" d="${d}"/>`);
+    out.push(`<path class="chord" tabindex="0" role="button" data-a="${a}" data-b="${b}" aria-label="${esc(nodeName(a))} to ${esc(nodeName(b))}: ${brkTxt(n)}. Press to list them." d="${d}" style="--w:${sw.toFixed(2)}px"/>`);
   });
-  inv.forEach(i => out.push(`<path class="arc" tabindex="0" role="button" data-n="${i}" aria-label="${esc(nodeName(i))} in ${esc(B[nodeB[i]])}: ${brkTxt(w[i])}. Press to list them." d="${arcPath(R[nodeB[i]], ang.get(i) - len.get(i) / 2, ang.get(i) + len.get(i) / 2)}" fill="none" stroke-width="6"/>`));
-  const total = sum(inv), picked = [];
-  inv.slice().sort((x, y) => w[y] - w[x]).forEach(i => {
+  // wider invisible targets under the visible parts; the smallest segments go last so they win where targets overlap
+  inv.slice().sort((x, y) => len.get(y) - len.get(x)).forEach(i => {
+    const half1 = Math.max(len.get(i) + GAP, 3) / 2;
+    arcHits.push(`<path class="hit" data-n="${i}" d="${arcPath(R[nodeB[i]], ang.get(i) - half1, ang.get(i) + half1)}"/>`);
+  });
+  const arcs = inv.map(i => `<path class="arc" tabindex="0" role="button" data-n="${i}" aria-label="${esc(nodeName(i))} in ${esc(B[nodeB[i]])}: ${brkTxt(w[i])}. Press to list them." d="${arcPath(R[nodeB[i]], ang.get(i) - len.get(i) / 2, ang.get(i) + len.get(i) / 2)}" fill="none"/>`);
+  const total = sum(inv), picked = [], bySize = inv.slice().sort((x, y) => w[y] - w[x]);
+  bySize.forEach(i => {
     if (picked.length >= 10 || w[i] < total * 0.025) return;
     if (picked.some(j => Math.abs(diff(ang.get(i), ang.get(j))) < 11)) return;
     picked.push(i);
   });
-  picked.forEach((i, rank) => {
-    const [x, y] = pt(R[nodeB[i]] + 12, ang.get(i)), right = x >= cx;
-    labs.push(`<text class="lab${rank > 3 ? " x" : ""}" x="${x.toFixed(0)}" y="${(y + 5).toFixed(0)}" text-anchor="${right ? "start" : "end"}">${esc(nodeShort(i))} <tspan class="num">${w[i]}</tspan></text>`);
+  svg.innerHTML = `<title>Chord figure of the import lines that break the layer rule</title>` + out.slice(0, NB).join("") + hits.join("") + out.slice(NB).join("") + arcHits.join("") + arcs.join("") + `<g id="labs"></g>`;
+  const g = svg.querySelector("#labs");
+  const hit = (a, o) => a.x < o.x + o.width && o.x < a.x + a.width && a.y < o.y + o.height && o.y < a.y + a.height;
+  const onRing = a => R.some(r => {
+    const near = Math.hypot(Math.max(a.x - cx, 0, cx - a.x - a.width), Math.max(a.y - cy, 0, cy - a.y - a.height));
+    const far = Math.hypot(Math.max(cx - a.x, a.x + a.width - cx), Math.max(cy - a.y, a.y + a.height - cy));
+    return near < r + 3 && far > r - 3;
   });
-  B.forEach((b, i) => labs.push(`<text class="lay" x="${cx}" y="${cy + R[i] + 20}" text-anchor="middle">${esc(b)}</text>`));
-  svg.setAttribute("viewBox", `-100 0 ${W + 120} ${H}`);
-  svg.innerHTML = `<title>Chord figure of the import lines that break the layer rule</title>` + out.join("") + labs.join("");
+  // names a segment at radius r, nudged up or down until it clears the rings, the other names and the frame
+  const name = (i, r, t, boxes, frame) => {
+    const [x, y] = pt(r, ang.get(i)), right = x >= cx;
+    g.insertAdjacentHTML("beforeend", `<text class="lab" x="${x.toFixed(1)}" text-anchor="${right ? "start" : "end"}">${esc(nodeShort(i))} <tspan class="num">${w[i]}</tspan></text>`);
+    const el = g.lastChild;
+    for (const dy of [0, -18, 18, -36, 36, -54, 54, -72, 72]) {
+      el.setAttribute("y", (y + (5 + dy) * t).toFixed(1));
+      const a = el.getBBox();
+      if (onRing(a) || boxes.some(o => hit(a, o))) continue;
+      if (frame && (a.x < frame.x || a.y < frame.y || a.x + a.width > frame.x + frame.w || a.y + a.height > frame.y + frame.h)) continue;
+      boxes.push(a);
+      return [x, y + dy * t, right];
+    }
+    el.remove();
+  };
+  labels = () => {
+    const t = view.w / BASE.w;
+    g.innerHTML = B.map((b, i) => `<text class="lay" x="${cx}" y="${(cy + R[i] + 20 * t).toFixed(1)}" text-anchor="middle">${esc(b)}</text>`).join("");
+    const boxes = [...g.children].map(e => e.getBBox());
+    if (zoomed()) { // name every segment in view that has room, largest first, next to its own ring
+      bySize.forEach(i => {
+        const [x, y] = pt(R[nodeB[i]], ang.get(i));
+        if (x >= view.x && x <= view.x + view.w && y >= view.y && y <= view.y + view.h) name(i, R[nodeB[i]] + 12 * t, t, boxes, view);
+      });
+      return;
+    }
+    picked.slice(0, NARROW.matches ? 4 : 10).forEach(i => { // whole figure: names outside the outer ring, with a leader to inner segments
+      const at = name(i, R[0] + 14, 1, boxes);
+      if (!at) return;
+      const [x, y, right] = at, [px, py] = pt(R[nodeB[i]] + 4, ang.get(i));
+      if (Math.hypot(x - px, y - py) > 18) g.insertAdjacentHTML("afterbegin", `<path class="lead" d="M${px.toFixed(1)},${py.toFixed(1)}L${(x + (right ? -3 : 3)).toFixed(1)},${y.toFixed(1)}"/>`);
+    });
+  };
+  BASE = view = { x: -100, y: 0, w: 760, h: 610 };
+  paint();
+  const all = [...g.querySelectorAll("text")].map(e => e.getBBox()).concat({ x: cx - R[0], y: cy - R[0], width: 2 * R[0], height: 2 * R[0] });
+  const x = Math.min(...all.map(a => a.x)) - 8, y = Math.min(...all.map(a => a.y)) - 8;
+  BASE = view = { x, y, w: Math.max(...all.map(a => a.x + a.width)) + 8 - x, h: Math.max(...all.map(a => a.y + a.height)) + 8 - y };
+  paint();
   $("figcap").innerHTML = `<p><b>Figure 1.</b> The ${fmt(st.brk.length)} import lines that break the layer rule. Each ring is a layer, outer ring first: ${B.map(esc).join(", ")}. Each arc is a box of modules, sized by the break lines it sends or receives; each curve is the break lines between two boxes, as wide as their count.</p><p>Hover or focus an arc or curve to light its lines; press it to list them below. Numbers after names are import lines.</p>`;
 }
 
@@ -298,6 +450,16 @@ function lit(peekSel) { // light the figure parts that belong to the filter (or 
   const lit1 = new Set();
   fig.querySelectorAll(".chord").forEach(c => { const a = +c.dataset.a, b = +c.dataset.b, on = onChord(a, b); c.classList.toggle("on", on); if (on) { lit1.add(a); lit1.add(b); } });
   fig.querySelectorAll(".arc").forEach(c => c.classList.toggle("on", lit1.has(+c.dataset.n)));
+  readout(f);
+}
+function readout(f) {
+  const b = n => `<b>${esc(n)}</b>`;
+  let t = "Pinch, or hold ctrl or ⌘ and scroll, to zoom. Drag to move when zoomed.";
+  if (f && f.kind === "node") t = `${b(nodeName(f.i))} in ${esc(B[nodeB[f.i]])}. Breaking import lines: ${fmt(st.src[f.i])} out, ${fmt(st.dst[f.i])} in.`;
+  else if (f && f.kind === "pair") t = `${b(nodeName(f.a))} → ${b(nodeName(f.b))}: ${brkTxt(st.pairs.get(f.a * NN + f.b) || 0)}`;
+  else if (f) t = `${b(B[f.i])} → ${b(B[f.j])}: ${brkTxt(st.cnt[f.i * NB + f.j])}`;
+  $("read").innerHTML = t + (filter ? ` <button class="lnk" id="unpin">Clear selection</button>` : "");
+  if (filter) $("unpin").onclick = () => setFilter(null);
 }
 function setFilter(f) { filter = f; shown = 10; tops(); list(); }
 function all() { compute(); head(); figure(); matrix(); tops(); list(); }
@@ -333,7 +495,8 @@ ${M.synthetic ? `<p class="synth"><b>Synthetic.</b> A made-up repo with hand-wri
 </tbody></table>
 <div class="side"><p>The count is import lines, not components. A box can hold several.</p></div></section>
 <section class="row" id="figsec"><h2><span>3</span>Figure</h2>
-<figure style="margin:0"><svg id="fig" class="fig" role="group" aria-label="Chord figure of the break lines"></svg></figure>
+<figure style="margin:0"><div id="figbox"><div class="zoom" role="group" aria-label="Figure zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button><button type="button" id="zreset" aria-label="Reset zoom">Reset</button></div>
+<svg id="fig" class="fig" tabindex="-1" role="group" aria-label="Chord figure of the break lines"></svg><p class="read" id="read"></p></div></figure>
 <div class="side" id="figcap"></div></section>
 <section class="row"><h2><span>4</span>Imports between layers</h2>
 <div><div class="scroll" tabindex="0" role="region" aria-label="Layer matrix"><table id="mx"></table></div>
@@ -370,17 +533,21 @@ ${M.synthetic ? `<p class="synth"><b>Synthetic.</b> A made-up repo with hand-wri
   });
   const pickNode = e => { const t = e.target.closest("[data-n]"); if (!t) return; const i = +t.dataset.n; setFilter(filter && filter.kind === "node" && filter.i === i ? null : { kind: "node", i }); };
   const fig = $("fig");
-  fig.addEventListener("click", e => { const c = e.target.closest(".chord"); if (c) { const a = +c.dataset.a, b = +c.dataset.b; setFilter(filter && filter.kind === "pair" && filter.a === a && filter.b === b ? null : { kind: "pair", a, b }); } else pickNode(e); });
+  fig.addEventListener("click", e => { const c = e.target.closest("[data-a]"); if (c) { const a = +c.dataset.a, b = +c.dataset.b; setFilter(filter && filter.kind === "pair" && filter.a === a && filter.b === b ? null : { kind: "pair", a, b }); } else pickNode(e); });
   fig.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.target.dispatchEvent(new MouseEvent("click", { bubbles: true })); } });
-  const over = e => { if (filter) return; const c = e.target.closest(".chord"), a = e.target.closest(".arc"); if (c) lit({ kind: "pair", a: +c.dataset.a, b: +c.dataset.b }); else if (a) lit({ kind: "node", i: +a.dataset.n }); };
-  const out = () => { if (!filter) lit(); else lit(); };
+  const over = e => { const c = e.target.closest("[data-a]"), a = e.target.closest("[data-n]"); if (c) lit({ kind: "pair", a: +c.dataset.a, b: +c.dataset.b }); else if (a) lit({ kind: "node", i: +a.dataset.n }); };
+  const out = () => lit();
   fig.addEventListener("mouseover", over); fig.addEventListener("focusin", over);
   fig.addEventListener("mouseout", out); fig.addEventListener("focusout", out);
+  zoomInput();
   ["tsrc", "tdst"].forEach(id => $(id).addEventListener("click", pickNode));
   $("imps").addEventListener("mouseover", e => { const r = e.target.closest("div[data-a]"); if (r && !filter) lit({ kind: "pair", a: +r.dataset.a, b: +r.dataset.b }); });
   $("imps").addEventListener("mouseout", () => lit());
   document.addEventListener("keydown", e => { if (e.key === "Escape" && filter) setFilter(null); });
   all();
+  const redraw = () => { figure(); lit(); };
+  document.fonts.ready.then(redraw);
+  NARROW.addEventListener("change", redraw);
 }
 build();
 </script>
