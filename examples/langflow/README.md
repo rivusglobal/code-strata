@@ -5,7 +5,7 @@
 packages under `src/bundles`; tests and examples excluded). Langflow is MIT licensed; nothing of its source is copied here, only module
 names and the import graph between them.
 
-![Rings view for Langflow: the bundles on top, langflow-base below them, lfx under that and the SDK at the bottom, the 49 imports from lfx up into langflow in lime](rings-dark.png)
+![Figure for Langflow: the 49 import lines that break the layer rule, drawn as red curves between the layers](figure.png)
 
 ## The rule
 

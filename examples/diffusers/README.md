@@ -4,7 +4,7 @@
 `facc812ea3c686f9a3d5d0503a4650d3ed0ff432` (1,170 Python modules under `src/`, tests and examples excluded). Diffusers is Apache-2.0
 licensed; nothing of its source is copied here, only module names and the import graph between them.
 
-![Rings view for Diffusers: the modular pipeline blocks on top, the standard pipelines in the middle, the rest of the library at the bottom, the 25 imports from blocks into the standard pipelines in lime](rings-dark.png)
+![Figure for Diffusers: the 25 import lines that break the layer rule, drawn as red curves between the layers](figure.png)
 
 ## The rule
 

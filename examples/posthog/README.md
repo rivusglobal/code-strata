@@ -5,7 +5,7 @@
 PostHog is MIT licensed outside its `ee/` directory, which has its own license and is not scanned; nothing of the source is copied here, only module
 names and the import graph between them.
 
-![Rings view for PostHog: core on top, product facades in the middle, product internals below, the 580 imports from core into internals in lime](rings-dark.png)
+![Figure for PostHog: the 580 import lines that break the layer rule, drawn as red curves between the layers](figure.png)
 
 ## The rule
 

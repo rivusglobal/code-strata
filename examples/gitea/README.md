@@ -4,7 +4,7 @@
 `3ad403dc09b768812420832b0def5c340211d6e8` (364 Go packages after excluding tests and tools). Gitea is MIT licensed; nothing of its
 source is copied here, only package names and the import graph between them.
 
-![Rings view for Gitea: the imports that break the layers, in lime](rings-dark.png)
+![Figure for Gitea: the 50 import lines that break the layer rule, drawn as red curves between the layers](figure.png)
 
 ## The rule
 

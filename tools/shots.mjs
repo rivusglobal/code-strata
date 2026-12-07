@@ -33,7 +33,7 @@ async function open(file, width, height, dsf, css = "") {
   await sleep(200);
 }
 async function shot(name, clip) {
-  const r = await c.send("Page.captureScreenshot", { format: "png", ...(clip ? { clip: { ...clip, scale: 1 } } : {}) });
+  const r = await c.send("Page.captureScreenshot", { format: "png", captureBeyondViewport: !!clip, ...(clip ? { clip: { ...clip, scale: 1 } } : {}) });
   const f = join(tmp, `${name}.png`);
   writeFileSync(f, Buffer.from(r.result.data, "base64"));
   return f;

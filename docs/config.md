@@ -32,6 +32,7 @@ One file per repo, at the repo root (or pass `--config`).
 | `component_depth` | A box in the diagram is the first N dotted parts of a module. |
 | `fold_below` | A component with fewer modules than this in a band folds into `~small <root>`. |
 | `exclude` | Folder/file names or globs skipped by the scanner (default: tests, vendored and build dirs). Replaces the default list. |
+| `rule`, `source` | Optional. The project's own words about the layering, and the URL of the file that says it; the page quotes them first, with the commit. |
 | `roots` | Source roots, relative to the repo; module names are relative to each root (`["src"]` for a src layout). |
 | `language` | `python`, `js` or `go`; auto-detected from `go.mod` / `package.json` when omitted. |
 | `aliases` | JS/TS import prefixes mapped to folders (added to the `paths` read from the root tsconfig.json; these win on a clash). |

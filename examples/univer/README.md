@@ -4,7 +4,7 @@
 `c15a0c54389b89035316ddf036716ddae41db640` (5,046 TypeScript modules across its packages, tests, mocks and type declarations excluded).
 Univer is Apache-2.0 licensed; nothing of its source is copied here, only module names and the import graph between them.
 
-![Rings view for Univer: the commands, services, models and common folders of every plugin as four rings over the rest, the 116 imports that go up in lime](rings-dark.png)
+![Figure for Univer: the 116 import lines that break the layer rule, drawn as red curves between the layers](figure.png)
 
 ## The rule
 

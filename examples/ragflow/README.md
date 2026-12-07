@@ -4,7 +4,7 @@
 `dd7018cd85dcb8b04ef21fb64c6e4783f8624fd8` (1,542 TypeScript modules under `web/`, tests and stories excluded). RAGFlow is Apache-2.0
 licensed; nothing of its source is copied here, only module names and the import graph between them.
 
-![Rings view for RAGFlow web: pages on top, the shared layers in the middle, the rest of the app at the bottom, the 40 imports from shared code into pages in lime](rings-dark.png)
+![Figure for RAGFlow: the 40 import lines that break the layer rule, drawn as red curves between the layers](figure.png)
 
 ## The rule
 

@@ -1,15 +1,11 @@
 # A large real project: Django
 
-![Screen recording of the page built from Django: eight rings in 3D, rotated, viewed from the top and side, the breaking imports traced, one package pinned, then two layer pairs allowed in the rules panel](tour.gif)
-
-The recording is the page in [strata.html](strata.html), driven by [tools/story-django.mjs](../../tools/story-django.mjs). [mp4](tour.mp4).
-
 `layers.json` is written by hand for [django/django](https://github.com/django/django) at commit
 `7028aa69a2319c1898a025815c5b7871d462fc3d`, the `django` package: 739 modules. Django is BSD-3-licensed; nothing
 of its source is copied here, only module names and the import graph between them
 ([modules.json](modules.json)).
 
-![Rings view for Django: eight layers, the 63 breaking imports in lime](rings-dark.png)
+![Figure for Django: the 63 import lines that break the layer rule, drawn as red curves between the layers](figure.png)
 
 ## What the layers claim
 

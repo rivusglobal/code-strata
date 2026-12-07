@@ -4,7 +4,7 @@
 `384b4052d0ac0aa334574a4f022d125471ed248e` (11,220 Python modules after excluding tests and benchmarks). Home Assistant is Apache-2.0 licensed;
 nothing of its source is copied here, only module names and the import graph between them.
 
-![Rings view for Home Assistant: about eleven thousand integration modules on one ring, the 48 imports from the framework into them in lime](rings-dark.png)
+![Figure for Home Assistant: the 48 import lines that break the layer rule, drawn as red curves between the layers](figure.png)
 
 ## The rule
 

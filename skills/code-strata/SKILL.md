@@ -23,7 +23,7 @@ Follow these steps in order.
    for example a deliberate exception or a rule that should change. Never fix by editing `layers.json` to allow the pair
    unless the user asks. No blame: describe imports, not people.
 5. **Rebuild and compare.** Run `build` again and report the count before and after, and what is still flagged.
-6. **Hand over the page.** Tell the user to open `strata.html` (rings, breaks, rules panel).
+6. **Hand over the page.** Tell the user to open `strata.html` (the rule, the count, a figure of the breaks, the layer matrix and every breaking import).
 
 Static scanning misses dependency injection, reflection, string lookups, runtime plugin loading and cross-service calls;
 say so in the report. Never claim the layering is "clean" from a count of zero without checking the unresolved count.

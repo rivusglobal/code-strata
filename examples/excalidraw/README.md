@@ -4,7 +4,7 @@
 `4a12effe9a774816dcdaf2cd9d40adf3c246c9b5` (513 TypeScript modules after excluding tests and examples). Excalidraw is MIT licensed; nothing of its
 source is copied here, only module names and the import graph between them.
 
-![Rings view for Excalidraw: the imports that break the layers, in lime](rings-dark.png)
+![Figure for Excalidraw: the 52 import lines that break the layer rule, drawn as red curves between the layers](figure.png)
 
 ## The rule
 

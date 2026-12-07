@@ -4,7 +4,7 @@
 `2954eeb9fe4c6e64950569222b40a2cfda217939`, the `superset` Python package (1,286 modules after excluding tests and migrations). Superset is
 Apache-2.0 licensed; nothing of its source is copied here, only module names and the import graph between them.
 
-![Rings view for Superset: the imports that break the layers, in lime](rings-dark.png)
+![Figure for Apache Superset: the 34 import lines that break the layer rule, drawn as red curves between the layers](figure.png)
 
 ## The rule
 

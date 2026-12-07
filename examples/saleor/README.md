@@ -4,7 +4,7 @@
 `d2f08adcb5a3ab90d29ca2b7a4ea35bcadcc2947` (2,628 Python modules of the `saleor` package, tests and fixtures excluded). Saleor is BSD-3-Clause
 licensed; nothing of its source is copied here, only module names and the import graph between them.
 
-![Rings view for Saleor: saleor.graphql on top, the domain packages below, the 73 imports up into graphql in lime](rings-dark.png)
+![Figure for Saleor: the 73 import lines that break the layer rule, drawn as red curves between the layers](figure.png)
 
 ## The rule
 
