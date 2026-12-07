@@ -52,17 +52,15 @@ Packaging
 
 - PyPI metadata and a Trusted Publishing workflow.
 
-## Eighteen real projects
+## Twelve real projects
 
-56,039 modules scanned, 1,680 import lines that break a rule. Each count is the imports that cross the rule as written, for the maintainers to judge. They are not bugs, and no blame is meant.
+41,913 modules scanned, 1,463 import lines that break a rule. Each count is the imports that cross the rule as written, for the maintainers to judge. They are not bugs, and no blame is meant.
 
-Against a rule the project wrote itself (12):
+Each against a rule the project wrote itself:
 
 PostHog 580, Hermes Agent 260, Apache Airflow 149, Univer 116, Saleor 73, Ray 67, Gitea 50, Langflow 49, RAGFlow 40, PyTorch 31, Diffusers 25, OpenSRE 23.
 
-Against layers read from the code or package manifests, our reading and not a rule the project states (6):
-
-Django 63, Excalidraw 52, Home Assistant 48, Apache Superset 34, scikit-learn 14, Flask 6.
+Django, Home Assistant, Excalidraw, Apache Superset, scikit-learn and Flask state no such layer rule, so their pages are import maps that count no breaks.
 
 Interactive pages: https://rivusglobal.github.io/code-strata/
 

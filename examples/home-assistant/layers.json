@@ -1,26 +1,78 @@
 {
-  "name": "Home Assistant core",
-  "language": "python",
-  "roots": ["."],
-  "bands": [
-    {"name": "startup", "color": "#FFAD66"},
-    {"name": "integrations", "color": "#55A6FF"},
-    {"name": "framework", "color": "#7BD88F"}
-  ],
-  "allow": {
-    "startup": ["integrations", "framework"],
-    "integrations": ["framework"],
-    "framework": []
+ "name": "Home Assistant",
+ "map": true,
+ "language": "python",
+ "roots": [
+  "."
+ ],
+ "bands": [
+  {
+   "name": "components",
+   "color": "#EDEDEA"
   },
-  "place": [
-    {"prefix": "homeassistant.bootstrap", "band": "startup"},
-    {"prefix": "homeassistant.__main__", "band": "startup"},
-    {"prefix": "homeassistant.runner", "band": "startup"},
-    {"prefix": "homeassistant.components", "band": "integrations"},
-    {"prefix": "homeassistant", "band": "framework"},
-    {"prefix": "*", "band": "framework"}
-  ],
-  "component_depth": 3,
-  "fold_below": 12,
-  "exclude": ["tests", "script", "scripts", "docs", ".*", "node_modules", "pylint", "generated", "brands", "benchmarks", "packages"]
+  {
+   "name": "helpers",
+   "color": "#D6D8D9"
+  },
+  {
+   "name": "util",
+   "color": "#C0C2C5"
+  },
+  {
+   "name": "auth",
+   "color": "#A9ACB0"
+  },
+  {
+   "name": "generated",
+   "color": "#93979C"
+  },
+  {
+   "name": "scripts",
+   "color": "#7E8288"
+  },
+  {
+   "name": "top-level files",
+   "color": "#6A6E74"
+  }
+ ],
+ "place": [
+  {
+   "prefix": "homeassistant.components",
+   "band": "components"
+  },
+  {
+   "prefix": "homeassistant.helpers",
+   "band": "helpers"
+  },
+  {
+   "prefix": "homeassistant.util",
+   "band": "util"
+  },
+  {
+   "prefix": "homeassistant.auth",
+   "band": "auth"
+  },
+  {
+   "prefix": "homeassistant.generated",
+   "band": "generated"
+  },
+  {
+   "prefix": "homeassistant.scripts",
+   "band": "scripts"
+  },
+  {
+   "prefix": "*",
+   "band": "top-level files"
+  }
+ ],
+ "component_depth": 3,
+ "fold_below": 12,
+ "exclude": [
+  "tests",
+  "script/*",
+  "benchmarks/*",
+  "packages/*",
+  "node_modules",
+  ".*"
+ ]
 }

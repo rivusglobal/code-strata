@@ -1,202 +1,134 @@
 {
-  "name": "Django (django/django @ 7028aa6)",
-  "language": "python",
-  "roots": [
-    "."
-  ],
-  "bands": [
-    {
-      "name": "tooling",
-      "color": "#FFAD66"
-    },
-    {
-      "name": "contrib apps",
-      "color": "#E5C07B"
-    },
-    {
-      "name": "web",
-      "color": "#55A6FF"
-    },
-    {
-      "name": "rendering",
-      "color": "#7BD88F"
-    },
-    {
-      "name": "http",
-      "color": "#4DD0E1"
-    },
-    {
-      "name": "data",
-      "color": "#C792EA"
-    },
-    {
-      "name": "core services",
-      "color": "#F78FB3"
-    },
-    {
-      "name": "foundation",
-      "color": "#9AA0A6"
-    }
-  ],
-  "allow": {
-    "tooling": [
-      "contrib apps",
-      "web",
-      "rendering",
-      "http",
-      "data",
-      "core services",
-      "foundation"
-    ],
-    "contrib apps": [
-      "web",
-      "rendering",
-      "http",
-      "data",
-      "core services",
-      "foundation"
-    ],
-    "web": [
-      "rendering",
-      "http",
-      "data",
-      "core services",
-      "foundation"
-    ],
-    "rendering": [
-      "http",
-      "data",
-      "core services",
-      "foundation"
-    ],
-    "http": [
-      "data",
-      "core services",
-      "foundation"
-    ],
-    "data": [
-      "core services",
-      "foundation"
-    ],
-    "core services": [
-      "foundation"
-    ],
-    "foundation": []
+ "name": "Django",
+ "map": true,
+ "language": "python",
+ "roots": [
+  "."
+ ],
+ "bands": [
+  {
+   "name": "contrib",
+   "color": "#EDEDEA"
   },
-  "place": [
-    {
-      "prefix": "django.__main__",
-      "band": "tooling"
-    },
-    {
-      "prefix": "django.core.management",
-      "band": "tooling"
-    },
-    {
-      "prefix": "django.core.servers",
-      "band": "tooling"
-    },
-    {
-      "prefix": "django.test",
-      "band": "tooling"
-    },
-    {
-      "prefix": "django.contrib",
-      "band": "contrib apps"
-    },
-    {
-      "prefix": "django.core.handlers",
-      "band": "web"
-    },
-    {
-      "prefix": "django.views",
-      "band": "web"
-    },
-    {
-      "prefix": "django.urls",
-      "band": "web"
-    },
-    {
-      "prefix": "django.middleware",
-      "band": "web"
-    },
-    {
-      "prefix": "django.shortcuts",
-      "band": "web"
-    },
-    {
-      "prefix": "django.template",
-      "band": "rendering"
-    },
-    {
-      "prefix": "django.templatetags",
-      "band": "rendering"
-    },
-    {
-      "prefix": "django.forms",
-      "band": "rendering"
-    },
-    {
-      "prefix": "django.http",
-      "band": "http"
-    },
-    {
-      "prefix": "django.db",
-      "band": "data"
-    },
-    {
-      "prefix": "django.core.exceptions",
-      "band": "foundation"
-    },
-    {
-      "prefix": "django.core.signals",
-      "band": "foundation"
-    },
-    {
-      "prefix": "django.core.validators",
-      "band": "foundation"
-    },
-    {
-      "prefix": "django.utils",
-      "band": "foundation"
-    },
-    {
-      "prefix": "django.conf",
-      "band": "foundation"
-    },
-    {
-      "prefix": "django.apps",
-      "band": "foundation"
-    },
-    {
-      "prefix": "django.dispatch",
-      "band": "foundation"
-    },
-    {
-      "prefix": "django.core",
-      "band": "core services"
-    },
-    {
-      "prefix": "django.tasks",
-      "band": "core services"
-    },
-    {
-      "prefix": "django",
-      "band": "foundation"
-    }
-  ],
-  "component_depth": 3,
-  "fold_below": 3,
-  "exclude": [
-    "tests",
-    "docs",
-    "scripts",
-    "extras",
-    "js_tests",
-    "project_template",
-    "app_template",
-    "django/conf/locale/*/*",
-    ".git",
-    "__pycache__"
-  ]
+  {
+   "name": "db",
+   "color": "#D6D8D9"
+  },
+  {
+   "name": "core",
+   "color": "#C0C2C5"
+  },
+  {
+   "name": "utils",
+   "color": "#A9ACB0"
+  },
+  {
+   "name": "template",
+   "color": "#93979C"
+  },
+  {
+   "name": "views",
+   "color": "#7E8288"
+  },
+  {
+   "name": "middleware",
+   "color": "#6A6E74"
+  },
+  {
+   "name": "forms",
+   "color": "#575B61"
+  },
+  {
+   "name": "other folders",
+   "color": "#EDEDEA"
+  },
+  {
+   "name": "top-level files",
+   "color": "#D6D8D9"
+  }
+ ],
+ "place": [
+  {
+   "prefix": "django.contrib",
+   "band": "contrib"
+  },
+  {
+   "prefix": "django.db",
+   "band": "db"
+  },
+  {
+   "prefix": "django.core",
+   "band": "core"
+  },
+  {
+   "prefix": "django.utils",
+   "band": "utils"
+  },
+  {
+   "prefix": "django.template",
+   "band": "template"
+  },
+  {
+   "prefix": "django.views",
+   "band": "views"
+  },
+  {
+   "prefix": "django.middleware",
+   "band": "middleware"
+  },
+  {
+   "prefix": "django.forms",
+   "band": "forms"
+  },
+  {
+   "prefix": "django.apps",
+   "band": "other folders"
+  },
+  {
+   "prefix": "django.conf",
+   "band": "other folders"
+  },
+  {
+   "prefix": "django.dispatch",
+   "band": "other folders"
+  },
+  {
+   "prefix": "django.http",
+   "band": "other folders"
+  },
+  {
+   "prefix": "django.tasks",
+   "band": "other folders"
+  },
+  {
+   "prefix": "django.templatetags",
+   "band": "other folders"
+  },
+  {
+   "prefix": "django.test",
+   "band": "other folders"
+  },
+  {
+   "prefix": "django.urls",
+   "band": "other folders"
+  },
+  {
+   "prefix": "*",
+   "band": "top-level files"
+  }
+ ],
+ "component_depth": 3,
+ "fold_below": 3,
+ "exclude": [
+  "tests",
+  "docs",
+  "scripts",
+  "extras",
+  "js_tests",
+  "project_template",
+  "app_template",
+  "django/conf/locale/*/*",
+  ".git",
+  "__pycache__"
+ ]
 }

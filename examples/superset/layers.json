@@ -1,97 +1,264 @@
 {
  "name": "Apache Superset",
+ "map": true,
  "language": "python",
  "roots": [
   "."
  ],
  "bands": [
   {
-   "name": "api",
-   "color": "#FFAD66"
+   "name": "mcp_service",
+   "color": "#EDEDEA"
   },
   {
    "name": "commands",
-   "color": "#55A6FF"
-  },
-  {
-   "name": "daos",
-   "color": "#7BD88F"
-  },
-  {
-   "name": "models",
-   "color": "#B48EAD"
+   "color": "#D6D8D9"
   },
   {
    "name": "utils",
-   "color": "#9AA0A6"
+   "color": "#C0C2C5"
   },
   {
-   "name": "shared",
-   "color": "#6B7280"
+   "name": "db_engine_specs",
+   "color": "#A9ACB0"
+  },
+  {
+   "name": "views",
+   "color": "#93979C"
+  },
+  {
+   "name": "versioning",
+   "color": "#7E8288"
+  },
+  {
+   "name": "tasks",
+   "color": "#6A6E74"
+  },
+  {
+   "name": "semantic_layers",
+   "color": "#575B61"
+  },
+  {
+   "name": "other folders",
+   "color": "#EDEDEA"
+  },
+  {
+   "name": "top-level files",
+   "color": "#D6D8D9"
   }
  ],
- "allow": {
-  "api": [
-   "commands",
-   "daos",
-   "models",
-   "utils",
-   "shared"
-  ],
-  "commands": [
-   "daos",
-   "models",
-   "utils",
-   "shared"
-  ],
-  "daos": [
-   "models",
-   "utils",
-   "shared"
-  ],
-  "models": [
-   "utils",
-   "shared"
-  ],
-  "utils": [
-   "shared"
-  ],
-  "shared": [
-   "api",
-   "commands",
-   "daos",
-   "models",
-   "utils"
-  ]
- },
  "place": [
+  {
+   "prefix": "superset.mcp_service",
+   "band": "mcp_service"
+  },
   {
    "prefix": "superset.commands",
    "band": "commands"
-  },
-  {
-   "prefix": "superset.daos",
-   "band": "daos"
-  },
-  {
-   "prefix": "superset.models",
-   "band": "models"
   },
   {
    "prefix": "superset.utils",
    "band": "utils"
   },
   {
-   "prefix": "superset.views",
-   "band": "api"
+   "prefix": "superset.db_engine_specs",
+   "band": "db_engine_specs"
   },
   {
    "prefix": "superset.views",
-   "band": "api"
+   "band": "views"
+  },
+  {
+   "prefix": "superset.versioning",
+   "band": "versioning"
+  },
+  {
+   "prefix": "superset.tasks",
+   "band": "tasks"
+  },
+  {
+   "prefix": "superset.semantic_layers",
+   "band": "semantic_layers"
+  },
+  {
+   "prefix": "superset.advanced_data_type",
+   "band": "other folders"
+  },
+  {
+   "prefix": "superset.annotation_layers",
+   "band": "other folders"
+  },
+  {
+   "prefix": "superset.available_domains",
+   "band": "other folders"
+  },
+  {
+   "prefix": "superset.cachekeys",
+   "band": "other folders"
+  },
+  {
+   "prefix": "superset.canvas",
+   "band": "other folders"
+  },
+  {
+   "prefix": "superset.charts",
+   "band": "other folders"
+  },
+  {
+   "prefix": "superset.cli",
+   "band": "other folders"
+  },
+  {
+   "prefix": "superset.common",
+   "band": "other folders"
+  },
+  {
+   "prefix": "superset.connectors",
+   "band": "other folders"
+  },
+  {
+   "prefix": "superset.coordination",
+   "band": "other folders"
+  },
+  {
+   "prefix": "superset.core",
+   "band": "other folders"
+  },
+  {
+   "prefix": "superset.css_templates",
+   "band": "other folders"
+  },
+  {
+   "prefix": "superset.daos",
+   "band": "other folders"
+  },
+  {
+   "prefix": "superset.dashboards",
+   "band": "other folders"
+  },
+  {
+   "prefix": "superset.databases",
+   "band": "other folders"
+  },
+  {
+   "prefix": "superset.datasets",
+   "band": "other folders"
+  },
+  {
+   "prefix": "superset.datasource",
+   "band": "other folders"
+  },
+  {
+   "prefix": "superset.distributed_lock",
+   "band": "other folders"
+  },
+  {
+   "prefix": "superset.embedded",
+   "band": "other folders"
+  },
+  {
+   "prefix": "superset.examples",
+   "band": "other folders"
+  },
+  {
+   "prefix": "superset.explorables",
+   "band": "other folders"
+  },
+  {
+   "prefix": "superset.explore",
+   "band": "other folders"
+  },
+  {
+   "prefix": "superset.extensions",
+   "band": "other folders"
+  },
+  {
+   "prefix": "superset.importexport",
+   "band": "other folders"
+  },
+  {
+   "prefix": "superset.integrations",
+   "band": "other folders"
+  },
+  {
+   "prefix": "superset.key_value",
+   "band": "other folders"
+  },
+  {
+   "prefix": "superset.middleware",
+   "band": "other folders"
+  },
+  {
+   "prefix": "superset.models",
+   "band": "other folders"
+  },
+  {
+   "prefix": "superset.openapi",
+   "band": "other folders"
+  },
+  {
+   "prefix": "superset.queries",
+   "band": "other folders"
+  },
+  {
+   "prefix": "superset.realtime",
+   "band": "other folders"
+  },
+  {
+   "prefix": "superset.reports",
+   "band": "other folders"
+  },
+  {
+   "prefix": "superset.row_level_security",
+   "band": "other folders"
+  },
+  {
+   "prefix": "superset.security",
+   "band": "other folders"
+  },
+  {
+   "prefix": "superset.sql",
+   "band": "other folders"
+  },
+  {
+   "prefix": "superset.sql_validators",
+   "band": "other folders"
+  },
+  {
+   "prefix": "superset.sqllab",
+   "band": "other folders"
+  },
+  {
+   "prefix": "superset.subjects",
+   "band": "other folders"
+  },
+  {
+   "prefix": "superset.tags",
+   "band": "other folders"
+  },
+  {
+   "prefix": "superset.temporary_cache",
+   "band": "other folders"
+  },
+  {
+   "prefix": "superset.themes",
+   "band": "other folders"
+  },
+  {
+   "prefix": "superset.thumbnails",
+   "band": "other folders"
+  },
+  {
+   "prefix": "superset.websocket",
+   "band": "other folders"
+  },
+  {
+   "prefix": "superset.widgets",
+   "band": "other folders"
   },
   {
    "prefix": "*",
-   "band": "shared"
+   "band": "top-level files"
   }
  ],
  "component_depth": 2,

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Six pages whose layers were our own reading, not a rule the project states (Django, Home Assistant, Excalidraw, Apache Superset, scikit-learn, Flask), are now import maps. The gallery has 12 rule checks (1,463 breaking import lines, was 1,680) and 30 maps. The Gitea page now quotes the rule it checks.
+- The Home Assistant graph now includes the `script` and `brands` integrations and `generated/`, which its excludes had dropped.
 - 24 import maps of well-known repositories (which top-level folders or packages import which, with no rule checked). `layers.json` takes `"map": true` to draw one.
 - The gallery is one list ordered by GitHub stars, each entry labelled as a rule check or an import map; every card and project page says what the project is, with its star count and the date it was read. The README leads with PyTorch. The PyTorch page now quotes the rule it checks.
 - JS/TS: a package-name alias (`"react": "packages/react"`) now resolves `react` and `react/x` and no longer matches `react-dom`; a CSS `@import` inside a string is no longer read as an import.
@@ -23,10 +25,10 @@ Agent skill:
 
 Examples and gallery:
 
-- Examples on eighteen open-source projects (56,039 modules, 1,680 import lines that break a rule), each with a hand-written layers.json, the commit it was run on, the import graph (`modules.json`) and what the scan misses. Each count is the number of imports that cross the rule as written, for the maintainers to judge.
-  - Against a rule the project wrote itself (12): PostHog (580), Hermes Agent (260), Apache Airflow (149), Univer (116), Saleor (73), Ray (67), Gitea (50), Langflow (49), RAGFlow (40), PyTorch (31), Diffusers (25) and OpenSRE (23).
-  - Against layers read from the code or package manifests (6): Django (63, with a recording of the rings view), Excalidraw (52), Home Assistant (48), Apache Superset (34), scikit-learn (14) and Flask (6).
-- The Pages site is a gallery of the eighteen projects; the synthetic sample is labelled as one.
+- Examples on twelve open-source projects (41,913 modules, 1,463 import lines that break a rule), each with a hand-written layers.json, the commit it was run on, the import graph (`modules.json`) and what the scan misses. Each count is the number of imports that cross the rule as written, for the maintainers to judge.
+  - Each against a rule the project wrote itself: PostHog (580), Hermes Agent (260), Apache Airflow (149), Univer (116), Saleor (73), Ray (67), Gitea (50), Langflow (49), RAGFlow (40), PyTorch (31), Diffusers (25) and OpenSRE (23).
+  - Django, Home Assistant, Excalidraw, Apache Superset, scikit-learn and Flask state no such layer rule; their pages are import maps.
+- The Pages site is a gallery of the projects; the synthetic sample is labelled as one.
 - `docs/real-project-candidates.md` lists the projects tried, with the rule found (or not) and why each was kept or dropped.
 
 README and site:

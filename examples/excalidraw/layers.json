@@ -1,57 +1,49 @@
 {
  "name": "Excalidraw",
+ "map": true,
  "language": "js",
  "roots": [
   "."
  ],
  "bands": [
   {
-   "name": "app",
-   "color": "#FFAD66"
-  },
-  {
    "name": "excalidraw",
-   "color": "#55A6FF"
+   "color": "#EDEDEA"
   },
   {
    "name": "element",
-   "color": "#7BD88F"
+   "color": "#D6D8D9"
   },
   {
-   "name": "math",
-   "color": "#B48EAD"
+   "name": "excalidraw-app",
+   "color": "#C0C2C5"
   },
   {
    "name": "common",
-   "color": "#9AA0A6"
+   "color": "#A9ACB0"
+  },
+  {
+   "name": "math",
+   "color": "#93979C"
+  },
+  {
+   "name": "laser-pointer",
+   "color": "#7E8288"
+  },
+  {
+   "name": "utils",
+   "color": "#6A6E74"
+  },
+  {
+   "name": "fractional-indexing",
+   "color": "#575B61"
+  },
+  {
+   "name": "top-level files",
+   "color": "#EDEDEA"
   }
  ],
- "allow": {
-  "app": [
-   "excalidraw",
-   "element",
-   "math",
-   "common"
-  ],
-  "excalidraw": [
-   "element",
-   "math",
-   "common"
-  ],
-  "element": [
-   "math",
-   "common"
-  ],
-  "math": [
-   "common"
-  ],
-  "common": []
- },
  "place": [
-  {
-   "prefix": "packages.utils",
-   "band": "excalidraw"
-  },
   {
    "prefix": "packages.excalidraw",
    "band": "excalidraw"
@@ -61,20 +53,32 @@
    "band": "element"
   },
   {
-   "prefix": "packages.math",
-   "band": "math"
+   "prefix": "excalidraw-app",
+   "band": "excalidraw-app"
   },
   {
    "prefix": "packages.common",
    "band": "common"
   },
   {
-   "prefix": "packages",
-   "band": "common"
+   "prefix": "packages.math",
+   "band": "math"
+  },
+  {
+   "prefix": "packages.laser-pointer",
+   "band": "laser-pointer"
+  },
+  {
+   "prefix": "packages.utils",
+   "band": "utils"
+  },
+  {
+   "prefix": "packages.fractional-indexing",
+   "band": "fractional-indexing"
   },
   {
    "prefix": "*",
-   "band": "app"
+   "band": "top-level files"
   }
  ],
  "component_depth": 3,

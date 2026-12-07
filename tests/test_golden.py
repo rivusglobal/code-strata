@@ -14,7 +14,6 @@ from code_strata.init import band_stats, draft
 from code_strata.scanners import golang, javascript
 
 SAMPLE = Path(__file__).resolve().parent.parent / "examples" / "sample"
-REAL = SAMPLE.parent / "real"
 
 
 def sample_scan():
@@ -105,24 +104,19 @@ class GoldenSample(unittest.TestCase):
 
 
 class RealExample(unittest.TestCase):
-    def test_flask_example_numbers(self):
-        cfg = load(REAL / "layers.json", "flask")
-        scan = json.loads((REAL / "modules.json").read_text())
+    def numbers(self, name):
+        cfg = load(SAMPLE.parent / name / "layers.json", name)
+        scan = json.loads((SAMPLE.parent / name / "modules.json").read_text())
         data = core.build_data(scan, cfg)
-        self.assertEqual((len(scan["modules"]), data["tot"], data["viol"]), (24, 57, 6))
-        self.assertEqual({(s, t): n for s, t, n in data["W"]}, {
-            ("sansio core", "request handling"): 4,
-            ("application", "facade"): 1,
-            ("request handling", "application"): 1,
-        })
+        return len(scan["modules"]), data["tot"], data["viol"], {(s, t): n for s, t, n in data["W"]}
 
+    def test_gitea_example_numbers(self):
+        modules, tot, viol, pairs = self.numbers("gitea")
+        self.assertEqual((modules, tot, viol), (364, 2562, 50))
+        self.assertEqual(pairs[("modules", "models")], 47)
 
-    def test_django_example_numbers(self):
-        cfg = load(REAL.parent / "django" / "layers.json", "django")
-        scan = json.loads((REAL.parent / "django" / "modules.json").read_text())
-        data = core.build_data(scan, cfg)
-        self.assertEqual((len(scan["modules"]), data["tot"], data["viol"], scan["unresolved"]), (739, 1657, 63, 0))
-        self.assertEqual({(s, t): n for s, t, n in data["W"]}[("contrib apps", "tooling")], 14)
+    def test_pytorch_example_numbers(self):
+        self.assertEqual(self.numbers("pytorch")[:3], (2606, 1521, 31))
 
 
 class Generator(unittest.TestCase):
