@@ -54,11 +54,26 @@ for (const width of [1280, 390]) {
         out.none = document.querySelectorAll('#imps div').length; q.value = ''; q.dispatchEvent(new Event('input')); await s(50);
         const more = document.getElementById('more'); if (!more.hidden) { more.click(); await s(50); }
         out.after = document.querySelectorAll('#imps div').length; out.total = total;
+        const fig = document.getElementById('fig'), vb = () => fig.getAttribute('viewBox'), whole = vb();
+        document.getElementById('zin').click(); await s(80); out.zoomed = vb() !== whole;
+        arc.dispatchEvent(new MouseEvent('click', {bubbles: true})); await s(50); out.pinned = !!document.getElementById('unpin');
+        document.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape'})); await s(50); out.cleared = !document.getElementById('unpin');
+        document.getElementById('zreset').click(); await s(80); out.reset = vb() === whole;
         return out; })()`);
       if (probe.rows10 !== Math.min(10, shown)) problems.push(`list starts with ${probe.rows10} rows`);
       if (!probe.chip) problems.push("arc click did not filter");
       if (probe.none !== 0) problems.push("filter box ignored");
       if (probe.after !== Math.min(shown, 200)) problems.push(`show all gave ${probe.after}`);
+      if (!probe.zoomed || !probe.reset) problems.push("zoom or reset did nothing");
+      if (!probe.pinned || !probe.cleared) problems.push("selection did not pin or clear with Esc");
+    }
+    if (name !== "gallery") {
+      const bad = await c.ev(`(() => {
+        const fig = document.getElementById('fig'), f = fig.getBoundingClientRect();
+        const t = [...fig.querySelectorAll('text')].map(e => [e.textContent, e.getBBox(), e.getBoundingClientRect()]);
+        const hit = (a, b) => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+        return t.filter(([, a, r], i) => r.left < f.left - 1 || r.right > f.right + 1 || r.top < f.top - 1 || r.bottom > f.bottom + 1 || t.some(([, b], j) => j > i && hit(a, b))).map(x => x[0]); })()`);
+      if (bad.length) problems.push(`figure names clipped or overlapping: ${bad.join(", ")}`);
     }
     if (problems.length) failed++;
     rows.push(`${width}  ${name.padEnd(15)} ${String(shown).padStart(4)}  ${problems.length ? "FAIL " + problems.join("; ") : "ok"}`);

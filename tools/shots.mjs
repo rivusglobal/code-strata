@@ -15,14 +15,13 @@ const what = process.argv[2] || "all";
 const page = dir => join(root, "docs/demo", dir, "index.html");
 
 // the 1280x720 still: title and rule on the left, the figure on the right
-const WIDE = `.top,footer,#app>section:not(:first-of-type):not(#figsec),#figcap,#figsec>h2,#edited{display:none!important}
+const WIDE = `.top,footer,#app>section:not(:first-of-type):not(#figsec),#figcap,#figsec>h2,#edited,.zoom,.read{display:none!important}
 .page{max-width:none;padding:28px 40px}#app{display:grid;grid-template-columns:480px 1fr;gap:0 40px;align-items:start}
 #app>h1{grid-column:1;margin:0 0 12px;font-size:34px}#app>.sub{grid-column:1}
 #app>section:first-of-type{display:block;grid-column:1;margin-top:8px;border:0;padding:0}#app>section:first-of-type .side{display:none}
 #app>#figsec{display:block;grid-column:2;grid-row:1/span 6;border:0;margin:0;padding:0}.row{display:block}`;
 // the square still for the README: title above the figure
-const SQUARE = `.top,#app>*:not(h1):not(#figsec),#figcap,#figsec>h2{display:none!important}
-.fig .x{display:none}.fig .lab{font-size:22px}.fig .lab .num{font-size:18px}.fig .lay{font-size:19px}
+const SQUARE = `.top,#app>*:not(h1):not(#figsec),#figcap,#figsec>h2,.zoom,.read{display:none!important}
 .page{padding:16px 20px}#app>h1{margin:0 0 8px;font-size:26px}#app>#figsec{display:block;border:0;margin:0;padding:0}.row{display:block}`;
 
 const c = await launch({ width: 1280, height: 720 });
@@ -83,7 +82,7 @@ if (what === "launch" || what === "all") {
   }
 }
 if (what === "social" || what === "all") {
-  await open(page("posthog"), 700, 640, 1, `.top,#app>*:not(#figsec),#figcap,#figsec>h2{display:none!important}.page{padding:0}#app>#figsec{display:block;border:0;margin:0;padding:0}.row{display:block}`);
+  await open(page("posthog"), 700, 640, 1, `.top,#app>*:not(#figsec),#figcap,#figsec>h2,.zoom,.read{display:none!important}.page{padding:0}#app>#figsec{display:block;border:0;margin:0;padding:0}.row{display:block}`);
   const b = await box("#figsec");
   renameSync(await shot("social-figure", { x: 0, y: 0, width: 700, height: Math.ceil(b.height) }), join(root, "tools/social-posthog.png"));
   console.log("tools/social-posthog.png");

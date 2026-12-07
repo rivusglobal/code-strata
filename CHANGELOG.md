@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The figure zooms and pans (pinch, ctrl or ⌘ and scroll, drag, or the + − Reset buttons) and names more boxes as you zoom in. Pointing at or tapping an arc or curve shows what it is, and the pinned selection has its own clear button. Names no longer overlap or run off the figure, and a focused arc is highlighted instead of boxed.
 - New page design. The page is a plain document on a white background: the rule quoted with its source file and commit, the count, a figure, the layer matrix, the boxes where breaks start and land, and every breaking import, with a filter box and lists that open at 10 lines. The 3D Rings view, the Layers tab, Trace breaks and the dark theme are gone; the figure replaces the rings, and pressing a curve, an arc or a red matrix cell lists its lines. "Edit rules" in the matrix replaces the Rules panel. Pages are about a quarter of their old size (PostHog 0.8 MB, was 3.4 MB).
 - `tools/build_site.py` rebuilds the gallery, the sample and the 18 demo pages (with their SEO tags) from the committed graphs; `tools/check_pages.mjs` opens them all at 1280 and 390 px. The terminal GIF, the Django recording and the screen-recording tools are removed.
 - `layers.json` may carry `rule` and `source`: the project's own words and the URL of the file, quoted on the page.
