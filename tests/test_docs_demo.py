@@ -67,6 +67,14 @@ class GalleryCoversEveryExample(unittest.TestCase):
                 self.assertEqual(row.group(1), title.group(1))
 
 
+    def test_every_rule_page_quotes_the_projects_rule(self):
+        site = {p["dir"]: p for p in json.loads((DOCS / "site.json").read_text())}
+        for slug in self.rules:
+            with self.subTest(slug=slug):
+                cfg = json.loads((ROOT / "examples" / site[slug]["example"] / "layers.json").read_text())
+                self.assertTrue(cfg.get("rule"), "no quoted rule: draw it as a map")
+                self.assertRegex(cfg.get("source", ""), r"/(blob|tree)/[0-9a-f]{7,40}/")
+
     def test_maps_judge_nothing(self):
         self.assertTrue(self.maps)
         for slug in self.maps:

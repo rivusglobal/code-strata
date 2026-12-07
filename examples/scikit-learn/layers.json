@@ -1,69 +1,176 @@
 {
  "name": "scikit-learn",
+ "map": true,
  "language": "python",
  "roots": [
   "."
  ],
  "bands": [
   {
-   "name": "estimators",
-   "color": "#FFAD66"
-  },
-  {
-   "name": "base",
-   "color": "#55A6FF"
+   "name": "externals",
+   "color": "#EDEDEA"
   },
   {
    "name": "utils",
-   "color": "#7BD88F"
+   "color": "#D6D8D9"
+  },
+  {
+   "name": "linear_model",
+   "color": "#C0C2C5"
+  },
+  {
+   "name": "metrics",
+   "color": "#A9ACB0"
+  },
+  {
+   "name": "datasets",
+   "color": "#93979C"
+  },
+  {
+   "name": "ensemble",
+   "color": "#7E8288"
+  },
+  {
+   "name": "cluster",
+   "color": "#6A6E74"
+  },
+  {
+   "name": "decomposition",
+   "color": "#575B61"
+  },
+  {
+   "name": "other folders",
+   "color": "#EDEDEA"
+  },
+  {
+   "name": "top-level files",
+   "color": "#D6D8D9"
   }
  ],
- "allow": {
-  "estimators": [
-   "base",
-   "utils"
-  ],
-  "base": [
-   "utils"
-  ],
-  "utils": []
- },
  "place": [
   {
-   "prefix": "sklearn.__init__",
-   "band": "utils"
+   "prefix": "sklearn.externals",
+   "band": "externals"
   },
   {
    "prefix": "sklearn.utils",
    "band": "utils"
   },
   {
-   "prefix": "sklearn.exceptions",
-   "band": "utils"
+   "prefix": "sklearn.linear_model",
+   "band": "linear_model"
   },
   {
-   "prefix": "sklearn.externals",
-   "band": "utils"
+   "prefix": "sklearn.metrics",
+   "band": "metrics"
   },
   {
-   "prefix": "sklearn._config",
-   "band": "utils"
+   "prefix": "sklearn.datasets",
+   "band": "datasets"
+  },
+  {
+   "prefix": "sklearn.ensemble",
+   "band": "ensemble"
+  },
+  {
+   "prefix": "sklearn.cluster",
+   "band": "cluster"
+  },
+  {
+   "prefix": "sklearn.decomposition",
+   "band": "decomposition"
   },
   {
    "prefix": "sklearn._build_utils",
-   "band": "utils"
+   "band": "other folders"
   },
   {
-   "prefix": "sklearn.base",
-   "band": "base"
+   "prefix": "sklearn._loss",
+   "band": "other folders"
   },
   {
-   "prefix": "sklearn",
-   "band": "estimators"
+   "prefix": "sklearn.callback",
+   "band": "other folders"
+  },
+  {
+   "prefix": "sklearn.compose",
+   "band": "other folders"
+  },
+  {
+   "prefix": "sklearn.covariance",
+   "band": "other folders"
+  },
+  {
+   "prefix": "sklearn.cross_decomposition",
+   "band": "other folders"
+  },
+  {
+   "prefix": "sklearn.experimental",
+   "band": "other folders"
+  },
+  {
+   "prefix": "sklearn.feature_extraction",
+   "band": "other folders"
+  },
+  {
+   "prefix": "sklearn.feature_selection",
+   "band": "other folders"
+  },
+  {
+   "prefix": "sklearn.frozen",
+   "band": "other folders"
+  },
+  {
+   "prefix": "sklearn.gaussian_process",
+   "band": "other folders"
+  },
+  {
+   "prefix": "sklearn.impute",
+   "band": "other folders"
+  },
+  {
+   "prefix": "sklearn.inspection",
+   "band": "other folders"
+  },
+  {
+   "prefix": "sklearn.manifold",
+   "band": "other folders"
+  },
+  {
+   "prefix": "sklearn.mixture",
+   "band": "other folders"
+  },
+  {
+   "prefix": "sklearn.model_selection",
+   "band": "other folders"
+  },
+  {
+   "prefix": "sklearn.neighbors",
+   "band": "other folders"
+  },
+  {
+   "prefix": "sklearn.neural_network",
+   "band": "other folders"
+  },
+  {
+   "prefix": "sklearn.preprocessing",
+   "band": "other folders"
+  },
+  {
+   "prefix": "sklearn.semi_supervised",
+   "band": "other folders"
+  },
+  {
+   "prefix": "sklearn.svm",
+   "band": "other folders"
+  },
+  {
+   "prefix": "sklearn.tree",
+   "band": "other folders"
   },
   {
    "prefix": "*",
-   "band": "estimators"
+   "band": "top-level files"
   }
  ],
  "component_depth": 2,

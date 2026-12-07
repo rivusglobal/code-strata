@@ -150,7 +150,7 @@ def gallery(rows: list[tuple[dict, dict]], sample_n: int) -> str:
         else:
             kind, what = "Rule check", f"<em>{d['viol']:,}</em> import lines break the layer rule"
             cell = f'<td class="n b">{d["viol"]}</td>'
-            note = (f'{"Rule stated by the project" if p["tag"] == "stated" else "Our reading of its folders"}: {E(p["rule"])} '
+            note = (f'Rule stated by the project: {E(p["rule"])} '
                     f'(<span class="mono">{E(p["srcLabel"] or p["src"])}</span>)')
         shots += (f'<a href="demo/{p["dir"]}/index.html" class="shot"><img src="img/fig/{p["dir"]}.webp" width="1260" height="945" alt=""{lazy}>'
                   f'<span><b>{E(p["name"])}</b> <small>{stars(p)} · {kind}</small><br>{E(p["about"])}<br>{what}</span></a>')
@@ -185,13 +185,13 @@ def gallery(rows: list[tuple[dict, dict]], sample_n: int) -> str:
 <div class="page">
 <div class="top"><b><span class="mk"></span>code-strata</b><a href="{GH}">Source</a><a href="{GH}/tree/main/examples">layers.json for each project</a></div>
 <h1>{len(rows)} well-known codebases: how their parts import each other</h1>
-<p class="sub">Ordered by GitHub stars (read {STARS_READ}). A <b>rule check</b> counts the import lines that break a layer rule. An <b>import map</b> only shows which parts import which: nothing on it is checked or marked right or wrong.</p>
+<p class="sub">Ordered by GitHub stars (read {STARS_READ}). A <b>rule check</b> counts the import lines that break a layer rule the project wrote down. An <b>import map</b> only shows which parts import which: nothing on it is checked or marked right or wrong.</p>
 <div class="shots">{shots}</div>
 <div class="doc">
 <p class="sub">code-strata is a skill for your AI coding agent. It checks a codebase against the layers you write down in <code>layers.json</code>, scans the imports (Python, JavaScript/TypeScript, Go) and lists each import line that crosses a rule, with the rule, the commit and a page you can filter. The pages below are projects scanned at a fixed commit.</p>
 <div class="cmd">/plugin marketplace add rivusglobal/code-strata
 /plugin install code-strata@rivusglobal</div>
-<p class="sub"><b>{len(rows)}</b> real projects, <b>{mods:,}</b> modules scanned: {len(checks)} rule checks with <b>{breaks:,}</b> import lines that cross a rule, and {maps} import maps. Rules a project states itself are marked; the other checks are our reading of its folders or manifests.</p>
+<p class="sub"><b>{len(rows)}</b> real projects, <b>{mods:,}</b> modules scanned: {len(checks)} rule checks with <b>{breaks:,}</b> import lines that cross a rule, and {maps} import maps.</p>
 <table><thead><tr><th class="l">Project</th><th>Stars</th><th class="l">What it is</th><th>Import lines</th><th>Modules</th><th>Commit</th></tr></thead><tbody>{body}</tbody></table>
 <footer>
 <p>On a rule check the count is import lines, not components: each break is one import line that breaks the layer rule as written. A component can contain several, so the count is not a count of badly designed components. Fixing one means moving that import behind an allowed layer, or allowing the pair in <code>layers.json</code>. It is not a verdict that the code or its authors are bad: many breaks are deliberate, such as type-only imports or legacy exceptions, and nobody is tagged. Counts are for the maintainers to judge.</p>

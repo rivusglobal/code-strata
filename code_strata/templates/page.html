@@ -535,7 +535,7 @@ ${M.about ? `<p class="about">${esc(M.about)}</p>` : ""}
 <svg id="fig" class="fig" tabindex="-1" role="group" aria-label="Chord figure of the ${MAP ? "imports between parts" : "break lines"}"></svg><p class="read" id="read"></p></div></figure></section></div>
 <div class="doc">
 <section class="row" id="below"><h2><span>2</span>${MAP ? "The parts" : G.rule ? "The rule" : "The layers"}</h2><div>${ruleBlock()}</div>
-<div class="side"><p>${MAP ? "A map. No rule is checked." : M.tag === "stated" ? "A rule the project states itself." : M.tag === "reading" ? "Our reading of the project's folders, not a rule it states." : ""}</p></div></section>
+<div class="side"><p>${MAP ? "A map. No rule is checked." : M.tag === "stated" ? "A rule the project states itself." : ""}</p></div></section>
 ${M.synthetic ? `<p class="synth"><b>Synthetic.</b> A made-up repo with hand-written layers, not a real project.</p>` : ""}
 <p class="sub">${M.repo ? `Scan of <a href="https://github.com/${esc(M.repo)}${M.sha ? "/commit/" + esc(M.sha) : ""}">${esc(M.repo)}${M.sha ? " at <span class='mono'>" + esc(M.sha) + "</span>" : ""}</a>: ` : "Scan: "}${fmt(G.modules)} ${esc(lang)} modules in ${NB} ${MAP ? "parts. Each line counted here is one import of a module in another part." : "layers. Each break is one import line that crosses the layer rule as written. They are for the maintainers to judge: many are deliberate, and none is a verdict on the code or its authors."}</p>
 <p class="sub" id="edited" hidden><b>Rules edited.</b> The counts below follow your edits, not <code>layers.json</code>.</p>

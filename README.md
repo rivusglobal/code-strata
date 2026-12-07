@@ -47,9 +47,7 @@ That run uses the PyTorch graph checked into this repo, so you can repeat it fro
 
 You describe the layers in a small JSON file. code-strata reads your imports, puts every module in a layer, and writes one HTML file that shows the imports going the wrong way, so a vague "this code is tangled" becomes a list a maintainer can act on. Python 3.11+, standard library only; it reads Python, JS/TS and Go.
 
-[Live demo](https://rivusglobal.github.io/code-strata/) · [eighteen real projects, with every breaking import listed](#which-real-projects-have-layer-violations) · [maps of 24 well-known repositories](#maps-of-well-known-repositories) · [why a break matters](#why-does-a-layer-violation-matter) · [FAQ](#faq)
-
-On django/django (739 modules, 8 layers written by hand, 63 imports that cross them) the config, the numbers and what the scan misses are in [examples/django](https://github.com/rivusglobal/code-strata/blob/main/examples/django).
+[Live demo](https://rivusglobal.github.io/code-strata/) · [twelve real projects checked against their own rules](#which-real-projects-have-layer-violations) · [maps of 30 well-known repositories](#maps-of-well-known-repositories) · [why a break matters](#why-does-a-layer-violation-matter) · [FAQ](#faq)
 
 ## How do I find imports that break my layers?
 
@@ -83,7 +81,7 @@ The matrix is the allow matrix. "Edit rules" lets you press a cell to allow or f
 
 ## Which real projects have layer violations?
 
-Each example is a real open-source project, its layers written down, and the list of imports that break them. Nothing is changed in the projects; the page turns "this code feels tangled" into a list a maintainer can act on. Each folder has the layers.json, the commit it was run on, the graph (`modules.json`, so you can rebuild the page without the project), and what the scan misses. Every project tried for these examples, kept or not, is in [docs/real-project-candidates.md](https://github.com/rivusglobal/code-strata/blob/main/docs/real-project-candidates.md).
+Each example is a real open-source project, a layer rule it wrote down itself, and the list of imports that break it. Nothing is changed in the projects; the page turns "this code feels tangled" into a list a maintainer can act on. Each folder has the layers.json, the commit it was run on, the graph (`modules.json`, so you can rebuild the page without the project), and what the scan misses. Every project tried for these examples, kept or not, is in [docs/real-project-candidates.md](https://github.com/rivusglobal/code-strata/blob/main/docs/real-project-candidates.md).
 
 | project | language | the rule | imports across layers | break it |
 |---|---|---|---|---|
@@ -98,17 +96,11 @@ Each example is a real open-source project, its layers written down, and the lis
 | [Langflow](https://github.com/rivusglobal/code-strata/blob/main/examples/langflow) | Python | `lfx` must not import `langflow.*`, as Langflow's architecture guide states (it calls the existing ones known violations) | 2,214 | **49** from 20 `lfx` modules; `lfx.components` 16, `lfx.mcp` 11 |
 | [RAGFlow](https://github.com/rivusglobal/code-strata/blob/main/examples/ragflow) | TypeScript | the shared web layers (`components`, `hooks`, `services`, `utils`) do not import `src/pages`, as RAGFlow's `web/AGENTS.md` states | 3,736 | **40**: 28 into `pages/agent`; 12 from the legacy exception the guide names |
 | [OpenSRE](https://github.com/rivusglobal/code-strata/blob/main/examples/opensre) | Python | a lower package tier never imports a higher one, as OpenSRE's `docs/ARCHITECTURE.md` states and import-linter checks against a debt list | 3,248 | **23**, the debt list one for one: 16 `tools` into `integrations` |
-| [Home Assistant](https://github.com/rivusglobal/code-strata/blob/main/examples/home-assistant) | Python | integrations depend on the framework, not the other way (my reading) | 36,921 | **48**: framework helpers import specific integrations; `helpers/service` names 19 |
 | [Gitea](https://github.com/rivusglobal/code-strata/blob/main/examples/gitea) | Go | `cmd > routers > services > models > modules`, as Gitea's own guide states it | 2,562 | **50**: the bottom layer (`modules`) imports `models` 47 times |
-| [scikit-learn](https://github.com/rivusglobal/code-strata/blob/main/examples/scikit-learn) | Python | helpers < `base` < estimators (my reading) | 985 | **14** |
-| [Excalidraw](https://github.com/rivusglobal/code-strata/blob/main/examples/excalidraw) | TypeScript | `app > excalidraw > element > math > common`, from the packages' own dependencies | 812 | **52**: `common` imports `math`, which depends on `common` |
-| [Apache Superset](https://github.com/rivusglobal/code-strata/blob/main/examples/superset) | Python | `api > commands > daos > models > utils` | 3,086 | **34**: DAOs import their exceptions from `commands`, models import DAOs |
-| [Django](https://github.com/rivusglobal/code-strata/blob/main/examples/django) | Python | eight layers I wrote | 1,657 | **63** |
-| [Flask](https://github.com/rivusglobal/code-strata/blob/main/examples/real) | Python | five layers I wrote | 57 | **6** |
 
 ## Maps of well-known repositories
 
-For 24 well-known and trending repositories the gallery has an [import map](https://rivusglobal.github.io/code-strata/): the same figure, showing which top-level folders or packages import which. A map is not a check; nothing on it counts against the project. Stars were read on 2026-12-07.
+For 30 well-known and trending repositories the gallery has an [import map](https://rivusglobal.github.io/code-strata/): the same figure, showing which top-level folders or packages import which. A map is not a check; nothing on it counts against the project. Stars were read on 2026-12-07.
 
 | map | what it is | stars | import lines between parts | modules |
 |---|---|---|---|---|
@@ -126,6 +118,7 @@ For 24 well-known and trending repositories the gallery has an [import map](http
 | [LangChain](https://github.com/rivusglobal/code-strata/blob/main/examples/langchain) | A framework for building apps and agents on language models. | 150k | 1,322 | 1,717 |
 | [ComfyUI](https://github.com/rivusglobal/code-strata/blob/main/examples/comfyui) | A node-based app for generating images and video with AI models. | 150k | 814 | 763 |
 | [Next.js](https://github.com/rivusglobal/code-strata/blob/main/examples/next-js) | A framework for building web apps with React. | 144k | 2,694 | 1,566 |
+| [Excalidraw](https://github.com/rivusglobal/code-strata/blob/main/examples/excalidraw) | An online whiteboard for hand-drawn style diagrams. | 137k | 815 | 513 |
 | [Kubernetes](https://github.com/rivusglobal/code-strata/blob/main/examples/kubernetes) | The system that runs and scales containers across many machines. | 129k | 8,294 | 2,574 |
 | [Node.js](https://github.com/rivusglobal/code-strata/blob/main/examples/node) | The runtime that runs JavaScript outside the browser. | 124k | 1,707 | 435 |
 | [Browser Use](https://github.com/rivusglobal/code-strata/blob/main/examples/browser-use) | A library that lets AI agents use a web browser. | 123k | 104 | 47 |
@@ -135,7 +128,12 @@ For 24 well-known and trending repositories the gallery has an [import map](http
 | [FastAPI](https://github.com/rivusglobal/code-strata/blob/main/examples/fastapi) | A Python framework for building web APIs. | 105k | 63 | 54 |
 | [Playwright](https://github.com/rivusglobal/code-strata/blob/main/examples/playwright) | A library that drives web browsers for testing and automation. | 102k | 1,047 | 741 |
 | [Tailwind CSS](https://github.com/rivusglobal/code-strata/blob/main/examples/tailwindcss) | A CSS framework built from small utility classes. | 99k | 148 | 179 |
+| [Home Assistant](https://github.com/rivusglobal/code-strata/blob/main/examples/home-assistant) | Home automation software you run yourself. | 93k | 37,544 | 11,258 |
+| [Django](https://github.com/rivusglobal/code-strata/blob/main/examples/django) | A Python web framework. | 91k | 1,681 | 739 |
 | [Grafana](https://github.com/rivusglobal/code-strata/blob/main/examples/grafana) | Dashboards for metrics, logs and traces. | 79k | 3,881 | 992 |
+| [Apache Superset](https://github.com/rivusglobal/code-strata/blob/main/examples/superset) | A web app for data dashboards and charts. | 76k | 3,850 | 1,286 |
+| [Flask](https://github.com/rivusglobal/code-strata/blob/main/examples/real) | A small Python web framework. | 75k | 19 | 24 |
+| [scikit-learn](https://github.com/rivusglobal/code-strata/blob/main/examples/scikit-learn) | A Python machine learning library. | 69k | 1,129 | 344 |
 
 To draw one of your own repo, add `"map": true` to `layers.json` ([config](https://github.com/rivusglobal/code-strata/blob/main/docs/config.md)).
 
@@ -143,12 +141,12 @@ To draw one of your own repo, add `"map": true` to `layers.json` ([config](https
 
 A break is not a bug: the code runs. It is a cost on later changes.
 
-- **Circular imports.** Superset's `daos/tag.py` carries a comment that a module must be imported lazily because it imports `TagDAO` back; in Excalidraw, `common` and `math` import each other while `package.json` shows a clean stack. Cycles cause import-order bugs and stop you splitting a package out.
+- **Circular imports.** Apache Airflow's core and Task SDK are meant not to import each other, yet 103 import lines go one way and 46 the other. Cycles cause import-order bugs and stop you splitting a package out.
 - **A lower layer you cannot use alone.** Gitea's `modules` is meant to be the foundation, but 12 of its packages import `models`, so they cannot be used or tested without the database layer.
 - **Changes ripple the wrong way.** When the base depends on a higher layer, editing the higher one can break the base.
 - **Rules erode.** Gitea writes its rule down and still has 50 breaks. A rule nobody checks drifts one import at a time until the docs no longer describe the code. Run `build --max-breaks N` in CI with N set to today's count and the number can only go down.
 
-Not every break should be fixed. Some are deliberate (many of Excalidraw's are type-only imports), and for projects where the layers are my reading rather than the project's own, a break only means "differs from my reading".
+Not every break should be fixed. Some are deliberate: 12 of RAGFlow's 40 come from a legacy exception its own guide names, and OpenSRE's 23 are the debt list its checker already allows.
 
 ## How does the import rule check work?
 
