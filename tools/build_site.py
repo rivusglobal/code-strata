@@ -4,7 +4,7 @@ docs/index.html and examples/<project>/strata.html.
 usage: python3 tools/build_site.py          (from the repo root; Python 3.11+, standard library only)
 
 Per-project facts that are not in layers.json (stars, commit, repo, short rule) live in docs/site.json.
-Counts and module numbers are never stored there: they are computed from examples/<project>/modules.json.
+Counts and module numbers on the pages are computed from examples/<project>/modules.json; "expected" is the recorded count tools/check_pages.mjs compares against.
 """
 
 from __future__ import annotations
@@ -97,7 +97,7 @@ body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 "Instrument Sans",
 a{color:var(--link);text-underline-offset:2px}
 .page{max-width:66rem;margin:0 auto;padding:0 16px 64px}
 .top{display:flex;gap:20px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule);font-size:14px}
-.top b{font-weight:600;margin-right:auto}.top b i{display:inline-block;width:10px;height:10px;background:var(--accent);margin-right:8px}
+.top b{font-weight:600;margin-right:auto}.top b .mk{display:inline-block;width:10px;height:10px;background:var(--accent);margin-right:8px}
 .top a{color:var(--mute)}
 h1{font-size:clamp(24px,3.4vw,32px);line-height:1.2;font-weight:600;margin:40px 0 8px;max-width:30em;letter-spacing:-.01em}
 .sub{color:var(--mute);margin:0 0 8px;max-width:40rem;font-size:15px}
@@ -159,7 +159,7 @@ def gallery(rows: list[tuple[dict, dict]], sample_n: int) -> str:
 </head>
 <body>
 <div class="page">
-<div class="top"><b><i></i>code-strata</b><a href="{GH}">Source</a><a href="{GH}/tree/main/examples">layers.json for each project</a></div>
+<div class="top"><b><span class="mk"></span>code-strata</b><a href="{GH}">Source</a><a href="{GH}/tree/main/examples">layers.json for each project</a></div>
 <h1>{len(rows)} real codebases: the import lines that break their layer rules</h1>
 <p class="sub">code-strata is a skill for your AI coding agent. It checks a codebase against the layers you write down in <code>layers.json</code>, scans the imports (Python, JavaScript/TypeScript, Go) and lists each import line that crosses a rule, with the rule, the commit and a page you can filter. The pages below are projects scanned at a fixed commit.</p>
 <div class="cmd">/plugin marketplace add rivusglobal/code-strata

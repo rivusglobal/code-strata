@@ -10,7 +10,8 @@
   "srcLabel": "AGENTS.md",
   "repo": "NousResearch/hermes-agent",
   "sha": "3edbb07",
-  "lang": "Python"
+  "lang": "Python",
+  "expected": 260
  },
  {
   "dir": "langflow",
@@ -23,7 +24,8 @@
   "srcLabel": "docs/agents/ARCHITECTURE.md",
   "repo": "langflow-ai/langflow",
   "sha": "3863c7f",
-  "lang": "Python"
+  "lang": "Python",
+  "expected": 49
  },
  {
   "dir": "excalidraw",
@@ -36,7 +38,8 @@
   "srcLabel": "",
   "repo": "excalidraw/excalidraw",
   "sha": "4a12eff",
-  "lang": "TypeScript"
+  "lang": "TypeScript",
+  "expected": 52
  },
  {
   "dir": "pytorch",
@@ -49,7 +52,8 @@
   "srcLabel": "",
   "repo": "pytorch/pytorch",
   "sha": "dda1c90",
-  "lang": "Python"
+  "lang": "Python",
+  "expected": 31
  },
  {
   "dir": "ragflow",
@@ -62,7 +66,8 @@
   "srcLabel": "web/AGENTS.md",
   "repo": "infiniflow/ragflow",
   "sha": "dd7018c",
-  "lang": "TypeScript"
+  "lang": "TypeScript",
+  "expected": 40
  },
  {
   "dir": "home-assistant",
@@ -75,7 +80,8 @@
   "srcLabel": "",
   "repo": "home-assistant/core",
   "sha": "384b405",
-  "lang": "Python"
+  "lang": "Python",
+  "expected": 48
  },
  {
   "dir": "django",
@@ -88,7 +94,8 @@
   "srcLabel": "",
   "repo": "django/django",
   "sha": "7028aa6",
-  "lang": "Python"
+  "lang": "Python",
+  "expected": 63
  },
  {
   "dir": "superset",
@@ -101,7 +108,8 @@
   "srcLabel": "",
   "repo": "apache/superset",
   "sha": "2954eeb",
-  "lang": "Python"
+  "lang": "Python",
+  "expected": 34
  },
  {
   "dir": "flask",
@@ -114,7 +122,8 @@
   "srcLabel": "",
   "repo": "pallets/flask",
   "sha": "49943b5",
-  "lang": "Python"
+  "lang": "Python",
+  "expected": 6
  },
  {
   "dir": "scikit-learn",
@@ -127,7 +136,8 @@
   "srcLabel": "",
   "repo": "scikit-learn/scikit-learn",
   "sha": "0ec245c",
-  "lang": "Python"
+  "lang": "Python",
+  "expected": 14
  },
  {
   "dir": "gitea",
@@ -140,7 +150,8 @@
   "srcLabel": "",
   "repo": "go-gitea/gitea",
   "sha": "3ad403d",
-  "lang": "Go"
+  "lang": "Go",
+  "expected": 50
  },
  {
   "dir": "airflow",
@@ -153,7 +164,8 @@
   "srcLabel": "scripts/ci/prek/check_sdk_imports_in_core.py",
   "repo": "apache/airflow",
   "sha": "732204b",
-  "lang": "Python"
+  "lang": "Python",
+  "expected": 149
  },
  {
   "dir": "ray",
@@ -166,7 +178,8 @@
   "srcLabel": "python/ray/_common/README.md",
   "repo": "ray-project/ray",
   "sha": "8ac9c86",
-  "lang": "Python"
+  "lang": "Python",
+  "expected": 67
  },
  {
   "dir": "posthog",
@@ -179,7 +192,8 @@
   "srcLabel": "products/architecture.md",
   "repo": "PostHog/posthog",
   "sha": "f03d255",
-  "lang": "Python"
+  "lang": "Python",
+  "expected": 580
  },
  {
   "dir": "diffusers",
@@ -192,7 +206,8 @@
   "srcLabel": ".ai/references/modular.md",
   "repo": "huggingface/diffusers",
   "sha": "facc812",
-  "lang": "Python"
+  "lang": "Python",
+  "expected": 25
  },
  {
   "dir": "univer",
@@ -205,7 +220,8 @@
   "srcLabel": "CONTRIBUTING.md",
   "repo": "dream-num/univer",
   "sha": "c15a0c5",
-  "lang": "TypeScript"
+  "lang": "TypeScript",
+  "expected": 116
  },
  {
   "dir": "saleor",
@@ -218,7 +234,8 @@
   "srcLabel": "AGENTS.md",
   "repo": "saleor/saleor",
   "sha": "d2f08ad",
-  "lang": "Python"
+  "lang": "Python",
+  "expected": 73
  },
  {
   "dir": "opensre",
@@ -231,6 +248,7 @@
   "srcLabel": "docs/ARCHITECTURE.md",
   "repo": "Tracer-Cloud/opensre",
   "sha": "804081b",
-  "lang": "Python"
+  "lang": "Python",
+  "expected": 23
  }
 ]

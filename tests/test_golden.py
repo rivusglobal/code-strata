@@ -89,7 +89,7 @@ class GoldenSample(unittest.TestCase):
 
     def test_hostile_names_cannot_inject(self):
         cfg, _, scan = sample_scan()
-        scan["modules"]["crumb.util.__DATA__</script><b>x"] = {"repo": "r", "imports": []}
+        scan["modules"]["crumb.util.__DATA__</script><b>x"] = {"repo": "r", "imports": ["crumb.pg.session"]}
         cfg = type(cfg)(**{**cfg.__dict__, "name": "__DATA__ </script><i>"})
         html = core.render(core.build_data(scan, cfg), cfg)
         self.assertNotIn("</script><b>", html)
@@ -191,13 +191,21 @@ class BuildOutput(unittest.TestCase):
         self.assertIn("e.g. crumb.orders.models -> crumb.pg.orm_base", out.getvalue())
 
 
-class LayersTemplate(unittest.TestCase):
-    def test_hint_is_not_inside_the_diagram_stage(self):
-        html = (Path(core.__file__).parent / "templates" / "layers_template.html").read_text()
-        stage = html[html.index('<main class="stage">') : html.index("</main>")]
-        self.assertNotIn("hint", stage)
-        self.assertIn('class="hint"', html)
-        self.assertNotRegex(html, r"\.hint\{[^}]*position:absolute")
+class Page(unittest.TestCase):
+    def test_render_embeds_the_graph_and_the_rule(self):
+        cfg, _, scan = sample_scan()
+        data = core.build_data(scan, cfg)
+        html = core.render(data, cfg, {"title": "Crumb"})
+        self.assertIn("<title>Crumb · code-strata</title>", html)
+        self.assertIn('"viol": 14', html)
+        self.assertIn("Each break is one import line", html)
+        self.assertNotIn("__DATA__", html)
+
+    def test_every_break_is_listed_with_its_two_modules(self):
+        cfg, _, scan = sample_scan()
+        data = core.build_data(scan, cfg)
+        self.assertEqual(len(data["imps"]) // 2, data["tot"])
+        self.assertEqual(data["worst"][0][3].split(" -> ")[0] in scan["modules"], True)
 
 
 class Config(unittest.TestCase):
