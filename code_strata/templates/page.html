@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+__HEAD__
+<style>
+__FONTS__
+:root{--ink:#17191c;--mute:#5b626a;--rule:#d9dbde;--ring:#c9ccd0;--paper:#fff;--link:#00677b;--accent:#00b8d9;--break:#b42318;color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif}
+a{color:var(--link);text-underline-offset:2px}
+button{font:inherit;color:inherit}
+.page{max-width:66rem;margin:0 auto;padding:0 16px 64px}
+.top{display:flex;gap:20px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.top b{font-weight:600;margin-right:auto}
+.top b i{display:inline-block;width:10px;height:10px;background:var(--accent);margin-right:8px}
+.top a{color:var(--mute)}
+h1{font-size:clamp(24px,3.4vw,32px);line-height:1.2;font-weight:600;margin:40px 0 8px;max-width:30em;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 8px;max-width:40rem;font-size:15px}
+.synth{border:1px solid var(--ink);padding:8px 12px;margin:20px 0 0;max-width:40rem;font-size:14px}
+.num,td.n,.mono,code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+code{font-size:.85em}
+.row{display:grid;grid-template-columns:minmax(0,44rem) 15rem;gap:0 3rem;margin-top:36px;padding-top:12px;border-top:1px solid var(--rule)}
+.row>h2{grid-column:1/-1;font-size:15px;font-weight:600;margin:0 0 10px}
+.row>h2 span{color:var(--mute);font-weight:400;margin-right:.6em}
+.side{font-size:13px;color:var(--mute);line-height:1.45}
+.side p{margin:0 0 .8em}
+blockquote{margin:0;padding:0 0 0 16px;border-left:3px solid var(--accent);font-size:18px;line-height:1.5;max-width:36em}
+.cite{font-size:13px;color:var(--mute);margin:10px 0 0 19px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font-weight:400;color:var(--mute);text-align:right;padding:4px 8px;border-bottom:1px solid var(--ink);font-size:13px}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+td{padding:5px 8px;border-bottom:1px solid var(--rule);text-align:right;vertical-align:baseline}
+td.n{font-size:13px}
+td.brk{color:var(--break);font-weight:500}
+td.same,td.zero{color:#8a9097}
+.facts td.n{font-size:14px}.facts .b{color:var(--break);font-weight:500}
+.cell{all:unset;display:block;width:100%;text-align:right;cursor:pointer;font:inherit;padding:0}
+.cell:focus-visible,.lnk:focus-visible,.arc:focus-visible,.chord:focus-visible,input:focus-visible,.rowbtn:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.edit td.n{outline:1px solid var(--rule);outline-offset:-1px}
+.edit .cell{padding:2px 0}
+.lnk{all:unset;color:var(--link);text-decoration:underline;text-underline-offset:2px;cursor:pointer;font-size:14px}
+.acts{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0 0}
+.fig{display:block;width:100%;height:auto;font-family:"Instrument Sans",sans-serif}
+.fig .lab{font-size:15.5px;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px;pointer-events:none}
+.fig .lab .num{fill:var(--mute);font-size:13px}
+.fig .lay{font-size:13.5px;fill:var(--mute);paint-order:stroke;stroke:#fff;stroke-width:4px;pointer-events:none}
+.arc{cursor:pointer;stroke:var(--ink)}
+.chord{stroke:var(--break);fill:none;stroke-opacity:.42;cursor:pointer}
+.fig.hl .chord{stroke-opacity:.07}.fig.hl .chord.on{stroke-opacity:.8}
+.fig.hl .arc{stroke:#b9bdc2}.fig.hl .arc.on{stroke:var(--ink)}
+.bar{display:inline-block;height:6px;background:var(--break);vertical-align:middle;margin-right:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 2rem}
+.two td:first-child{white-space:nowrap}
+.rowbtn{all:unset;cursor:pointer;display:block}
+tr.act td{background:#f4f5f6}
+.imp{font:12.5px/1.45 "IBM Plex Mono",monospace;margin-top:12px}
+.imp div{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;padding:3px 0;border-top:1px solid var(--rule)}
+.imp span{overflow-wrap:anywhere}
+.imp span+span::before{content:"→ ";color:var(--mute)}
+.bar-tools{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;font-size:14px}
+input{font:14px "IBM Plex Mono",monospace;border:1px solid var(--ink);border-radius:0;padding:5px 8px;width:min(24rem,100%);background:#fff;color:var(--ink)}
+.chip{font-size:14px;margin:8px 0 0}
+ul.plain{margin:0;padding-left:1.1em;font-size:15px;max-width:40rem}ul.plain li{margin:.25em 0}
+.cmd{font:13px/1.5 "IBM Plex Mono",monospace;background:#f4f5f6;padding:10px 12px;overflow-x:auto;margin:8px 0;white-space:pre}
+footer{margin-top:48px;padding-top:12px;border-top:1px solid var(--rule);font-size:13px;color:var(--mute);max-width:44rem}
+noscript p{max-width:40rem}
+@media(max-width:900px){.row{grid-template-columns:minmax(0,1fr);gap:0}.side{margin-top:12px}.two{grid-template-columns:1fr}}
+@media(max-width:640px){
+ .fig .x{display:none}.fig .lab{font-size:22px}.fig .lab .num{font-size:18px}.fig .lay{font-size:19px}
+ .imp div{grid-template-columns:1fr}
+ .top{gap:14px;flex-wrap:wrap}
+}
+@media print{.acts,.bar-tools{display:none}}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="top"><b><i></i>code-strata</b><a id="home" href="https://github.com/rivusglobal/code-strata">Source</a></div>
+<div id="app">__NOSCRIPT__</div>
+</div>
+<script>
+"use strict";
+const G = __DATA__, M = __META__;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = n => n.toLocaleString("en-US");
+const B = G.order, NB = B.length, NN = G.nodes.length, NI = G.imps.length / 2;
+const nodeB = G.nodes.map(n => n.b), modB = G.modNode.map(i => nodeB[i]);
+const ok0 = Array.from({ length: NB * NB }, (_, k) => { const a = (k / NB) | 0, b = k % NB; return a === b || G.allow[B[a]].includes(B[b]); });
+let ok = ok0.slice(), editing = false, filter = null, query = "", shown = 10, topAll = false;
+const st = { brk: [], cnt: [], src: [], dst: [], pairs: new Map(), fromMods: 0, intoMods: 0 };
+
+function compute() {
+  st.cnt = new Array(NB * NB).fill(0); st.src = new Array(NN).fill(0); st.dst = new Array(NN).fill(0);
+  st.pairs = new Map(); st.brk = [];
+  const f = new Set(), t = new Set();
+  for (let k = 0; k < NI; k++) {
+    const s = G.imps[2 * k], d = G.imps[2 * k + 1], bs = modB[s], bd = modB[d];
+    st.cnt[bs * NB + bd]++;
+    if (ok[bs * NB + bd]) continue;
+    st.brk.push(k); f.add(s); t.add(d);
+    const ns = G.modNode[s], nd = G.modNode[d];
+    st.src[ns]++; st.dst[nd]++;
+    const key = ns * NN + nd; st.pairs.set(key, (st.pairs.get(key) || 0) + 1);
+  }
+  st.fromMods = f.size; st.intoMods = t.size;
+}
+
+const nodeName = i => G.nodes[i].c.startsWith("~small ") ? G.nodes[i].c.slice(7) + ".* (small folders)" : G.nodes[i].c;
+const nodeShort = i => G.nodes[i].c.startsWith("~small ") ? "small folders" : G.nodes[i].c.split(".").pop();
+const brkTxt = n => `${fmt(n)} import line${n === 1 ? "" : "s"}`;
+const lang = { python: "Python", js: "JavaScript/TypeScript", go: "Go" }[G.language] || G.language;
+
+function head() {
+  const n = st.brk.length;
+  $("h1").textContent = n ? `${M.title}: ${fmt(n)} import lines break the layer rule` : `${M.title}: no import line breaks the layer rule`;
+  $("rtot").textContent = fmt(n);
+  $("edited").hidden = !ok.some((v, i) => v !== ok0[i]);
+  $("f-tot").textContent = fmt(G.tot);
+  $("f-brk").textContent = fmt(n);
+  $("f-from").textContent = fmt(st.fromMods);
+  $("f-into").textContent = fmt(st.intoMods);
+}
+
+function ruleBlock() {
+  const label = M.srcLabel || (G.source ? G.source.replace(/^https:\/\/github.com\/[^/]+\/[^/]+\/blob\/[0-9a-f]+\//, "").replace(/#.*/, "") : "");
+  const q = G.rule
+    ? `<blockquote>${esc(G.rule).replace(/`([^`]+)`/g, "<code>$1</code>")}</blockquote><p class="cite">${G.source ? `<a href="${esc(G.source)}">${esc(label)}</a>` : ""}${M.sha ? ` at <code>${esc(M.sha)}</code>` : ""}</p>`
+    : `<p style="margin:0;max-width:40rem">${esc(M.title)} states no layer rule of its own that this scan could quote. The layers are our reading of ${esc(M.src || "its folder structure")}, entry points first: ${B.map(esc).join(" → ")}.</p>`;
+  return q + `<p class="sub" style="margin-top:14px">Layers, outer ring first: ${B.map(b => `<b>${esc(b)}</b>`).join(", ")}. A layer may import another only where the matrix in section 4 allows it. Imports inside one layer are always allowed.</p>`;
+}
+
+/* ---------- figure ---------- */
+function figure() {
+  const W = 640, H = 610, cx = 340, cy = 305, rmax = 240, rmin = 70;
+  const R = B.map((_, i) => NB === 1 ? rmax : rmax - (rmax - rmin) * i / (NB - 1));
+  const w = st.src.map((v, i) => v + st.dst[i]);
+  const inv = w.map((v, i) => v ? i : -1).filter(i => i >= 0);
+  const svg = $("fig");
+  if (!inv.length) { svg.innerHTML = ""; svg.style.display = "none"; $("figcap").innerHTML = "<p>No import line breaks the rule, so there is nothing to draw.</p>"; return; }
+  svg.style.display = "block";
+  const nei = new Map(inv.map(i => [i, []]));
+  st.pairs.forEach((n, key) => { const a = (key / NN) | 0, b = key % NN; nei.get(a).push([b, n]); nei.get(b).push([a, n]); });
+  const ang = new Map(), len = new Map(), GAP = 0.8;
+  const byBand = B.map((_, b) => inv.filter(i => nodeB[i] === b));
+  const involved = byBand.map((ids, b) => b).filter(b => byBand[b].length), half = involved.length === 2;
+  const sum = ids => ids.reduce((s, i) => s + w[i], 0);
+  const place = (ids, order) => {
+    const k = (360 - GAP * ids.length) / sum(ids); let a = 0;
+    order.forEach(i => { const L = w[i] * k; ang.set(i, a + L / 2); len.set(i, L); a += L + GAP; });
+  };
+  if (half) { // one layer sends, one receives: left half and right half, top to bottom, so curves run side to side
+    const [l, r] = involved;
+    const lk = (172 - GAP * (byBand[l].length - 1)) / sum(byBand[l]), rk = (172 - GAP * (byBand[r].length - 1)) / sum(byBand[r]);
+    let a = 356; byBand[l].slice().sort((x, y) => w[y] - w[x]).forEach(i => { const L = w[i] * lk; ang.set(i, a - L / 2); len.set(i, L); a -= L + GAP; });
+    const top = i => { let m = 0, n = 0; nei.get(i).forEach(([j, c]) => { m += (360 - ang.get(j)) * c; n += c; }); return m / n; };
+    a = 4; byBand[r].slice().sort((x, y) => top(x) - top(y)).forEach(i => { const L = w[i] * rk; ang.set(i, a + L / 2); len.set(i, L); a += L + GAP; });
+  } else {
+    const mean = i => {
+      let x = 0, y = 0, n = 0;
+      nei.get(i).forEach(([j, c]) => { if (!ang.has(j)) return; const t = ang.get(j) * Math.PI / 180; x += Math.cos(t) * c; y += Math.sin(t) * c; n += c; });
+      return n ? Math.atan2(y, x) * 180 / Math.PI : 0;
+    };
+    const lead = involved.slice().sort((x, y) => sum(byBand[y]) - sum(byBand[x]))[0];
+    for (let pass = 0; pass < 3; pass++) {
+      place(byBand[lead], byBand[lead].slice().sort((x, y) => (pass ? mean(x) - mean(y) : w[y] - w[x])));
+      involved.filter(b => b !== lead).forEach(b => place(byBand[b], byBand[b].slice().sort((x, y) => mean(x) - mean(y))));
+    }
+  }
+  const rad = d => (d - 90) * Math.PI / 180;
+  const pt = (r, d) => [cx + r * Math.cos(rad(d)), cy + r * Math.sin(rad(d))];
+  const arcPath = (r, a0, a1) => { const [x0, y0] = pt(r, a0), [x1, y1] = pt(r, a1); return `M${x0.toFixed(1)},${y0.toFixed(1)}A${r},${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1.toFixed(1)},${y1.toFixed(1)}`; };
+  const diff = (a, b) => ((a - b + 540) % 360) - 180;
+  // chord ends sit inside their arcs, ordered by where the other end is, so lines do not cross inside a bundle
+  const slots = new Map();
+  inv.forEach(i => {
+    const list = nei.get(i).slice().sort((p, q) => diff(ang.get(p[0]), ang.get(i)) - diff(ang.get(q[0]), ang.get(i)));
+    const k = len.get(i) / w[i]; let a = ang.get(i) - len.get(i) / 2;
+    list.forEach(([j, n]) => { slots.set(i + ">" + j, [a + n * k / 2, n * k]); a += n * k; });
+  });
+  const out = [], labs = [];
+  B.forEach((b, i) => out.push(`<circle cx="${cx}" cy="${cy}" r="${R[i]}" fill="none" stroke="var(--ring)"/>`));
+  [...st.pairs.entries()].map(([key, n]) => [(key / NN) | 0, key % NN, n]).sort((p, q) => q[2] - p[2]).forEach(([a, b, n]) => {
+    const ra = R[nodeB[a]], rb = R[nodeB[b]], mid = (ra + rb) / 2, sa = slots.get(a + ">" + b), sb = slots.get(b + ">" + a);
+    const p = pt(ra, sa[0]), q = pt(rb, sb[0]), c1 = half ? pt(ra * .5, sa[0]) : pt(mid, sa[0]), c2 = half ? pt(rb * .5, sb[0]) : pt(mid, sb[0]);
+    const sw = Math.max(.5, Math.min(14, Math.min(sa[1] * ra, sb[1] * rb) * Math.PI / 180 * .9));
+    out.push(`<path class="chord" tabindex="0" role="button" data-a="${a}" data-b="${b}" aria-label="${esc(nodeName(a))} to ${esc(nodeName(b))}: ${brkTxt(n)}. Press to list them." d="M${p[0].toFixed(1)},${p[1].toFixed(1)}C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${q[0].toFixed(1)},${q[1].toFixed(1)}" stroke-width="${sw.toFixed(2)}"/>`);
+  });
+  inv.forEach(i => out.push(`<path class="arc" tabindex="0" role="button" data-n="${i}" aria-label="${esc(nodeName(i))} in ${esc(B[nodeB[i]])}: ${brkTxt(w[i])}. Press to list them." d="${arcPath(R[nodeB[i]], ang.get(i) - len.get(i) / 2, ang.get(i) + len.get(i) / 2)}" fill="none" stroke-width="6"/>`));
+  const total = sum(inv), picked = [];
+  inv.slice().sort((x, y) => w[y] - w[x]).forEach(i => {
+    if (picked.length >= 10 || w[i] < total * 0.025) return;
+    if (picked.some(j => Math.abs(diff(ang.get(i), ang.get(j))) < 11)) return;
+    picked.push(i);
+  });
+  picked.forEach((i, rank) => {
+    const [x, y] = pt(R[nodeB[i]] + 12, ang.get(i)), right = x >= cx;
+    labs.push(`<text class="lab${rank > 3 ? " x" : ""}" x="${x.toFixed(0)}" y="${(y + 5).toFixed(0)}" text-anchor="${right ? "start" : "end"}">${esc(nodeShort(i))} <tspan class="num">${w[i]}</tspan></text>`);
+  });
+  B.forEach((b, i) => labs.push(`<text class="lay" x="${cx}" y="${cy + R[i] + 20}" text-anchor="middle">${esc(b)}</text>`));
+  svg.setAttribute("viewBox", `-40 0 ${W + 60} ${H}`);
+  svg.innerHTML = `<title>Chord figure of the import lines that break the layer rule</title>` + out.join("") + labs.join("");
+  $("figcap").innerHTML = `<p><b>Figure 1.</b> The ${fmt(st.brk.length)} import lines that break the layer rule. Each ring is a layer, outer ring first: ${B.map(esc).join(", ")}. Each arc is a box of modules, sized by the break lines it sends or receives; each curve is the break lines between two boxes, as wide as their count.</p><p>Hover or focus an arc or curve to light its lines; press it to list them below. Numbers after names are import lines.</p>`;
+}
+
+/* ---------- matrix ---------- */
+function matrix() {
+  const head = B.map(b => `<th scope="col">${esc(b)}</th>`).join("");
+  const rows = B.map((a, i) => `<tr><th scope="row" style="text-align:left;color:var(--ink);border-bottom:1px solid var(--rule);font-size:14px">${esc(a)}</th>` + B.map((b, j) => {
+    if (i === j) return `<td class="n same">·</td>`;
+    const n = st.cnt[i * NB + j], allowed = ok[i * NB + j];
+    const cls = allowed ? (n ? "" : "zero") : "brk", txt = n ? fmt(n) : (allowed ? "–" : "0");
+    const lab = `${a} importing ${b}: ${allowed ? "allowed" : "forbidden"}, ${brkTxt(n)}`, mark = allowed ? "" : "✕ ";
+    const inner = editing ? `<button class="cell" data-i="${i}" data-j="${j}" aria-pressed="${!allowed}" aria-label="${esc(lab)}. Press to ${allowed ? "forbid" : "allow"}.">${mark}${txt}</button>`
+      : (!allowed && n ? `<button class="cell" data-pi="${i}" data-pj="${j}" aria-label="${esc(lab)}. Press to list them.">${mark}${txt}</button>` : `<span aria-label="${esc(lab)}">${mark}${txt}</span>`);
+    return `<td class="n ${cls}">${inner}</td>`;
+  }).join("") + "</tr>").join("");
+  $("mx").className = editing ? "edit" : "";
+  $("mx").innerHTML = `<thead><tr><th>importer \\ imported</th>${head}</tr></thead><tbody>${rows}</tbody>`;
+  $("edit").textContent = editing ? "Done editing" : "Edit rules";
+  $("editnote").hidden = !editing;
+  $("rjson").hidden = !editing;
+  if (editing) $("rjson").value = JSON.stringify(Object.fromEntries(B.map((a, i) => [a, B.filter((b, j) => i !== j && ok[i * NB + j])])), null, 1);
+}
+
+/* ---------- top lists ---------- */
+function tops() {
+  const f = filter && filter.kind === "node" ? filter.i : -1;
+  const mk = (arr, id, title) => {
+    const idx = arr.map((v, i) => [i, v]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]), mx = idx.length ? idx[0][1] : 1;
+    $(id).innerHTML = `<thead><tr><th>${title}</th><th>Import lines</th></tr></thead><tbody>` + (topAll ? idx : idx.slice(0, 10)).map(([i, v]) =>
+      `<tr class="${i === f ? "act" : ""}"><td><button class="rowbtn" data-n="${i}" aria-label="${esc(nodeName(i))}: ${brkTxt(v)}. Press to list them.">${esc(nodeName(i))}</button></td><td class="n"><span class="bar" style="width:${Math.max(2, v / mx * 90).toFixed(0)}px"></span>${fmt(v)}</td></tr>`).join("") + `</tbody>`;
+    return idx.length;
+  };
+  const a = mk(st.src, "tsrc", "Starts in"), b = mk(st.dst, "tdst", "Lands in");
+  $("topmore").hidden = Math.max(a, b) <= 10;
+  $("topmore").textContent = topAll ? "Show the top 10 only" : `Show all ${Math.max(a, b)}`;
+  $("topnote").textContent = a + b ? `Boxes are folders of modules at depth 2 (small ones grouped). ${a} boxes send break lines; ${b} receive them.` : "";
+}
+
+/* ---------- import list ---------- */
+function matches(k) {
+  const s = G.imps[2 * k], d = G.imps[2 * k + 1];
+  if (filter) {
+    if (filter.kind === "node" && G.modNode[s] !== filter.i && G.modNode[d] !== filter.i) return false;
+    if (filter.kind === "pair" && !(G.modNode[s] === filter.a && G.modNode[d] === filter.b)) return false;
+    if (filter.kind === "band" && !(modB[s] === filter.i && modB[d] === filter.j)) return false;
+  }
+  return !query || (G.mods[s] + " " + G.mods[d]).toLowerCase().includes(query);
+}
+function list() {
+  const hits = st.brk.filter(matches).sort((x, y) => { const a = G.mods[G.imps[2 * x]], b = G.mods[G.imps[2 * y]]; return a < b ? -1 : a > b ? 1 : 0; });
+  const n = hits.length, show = Math.min(n, shown);
+  $("imps").innerHTML = hits.slice(0, show).map(k => { const s = G.imps[2 * k], d = G.imps[2 * k + 1];
+    return `<div data-a="${G.modNode[s]}" data-b="${G.modNode[d]}"><span>${esc(G.mods[s])}</span><span>${esc(G.mods[d])}</span></div>`; }).join("");
+  $("count").textContent = n === st.brk.length ? brkTxt(n) : `${fmt(n)} of ${fmt(st.brk.length)} import lines match`;
+  const more = $("more");
+  more.hidden = n <= show;
+  more.textContent = shown === 10 ? `Show all ${fmt(n)}` : `Show ${fmt(Math.min(200, n - show))} more (${fmt(n - show)} left)`;
+  $("collapse").hidden = shown <= 10 || n <= 10;
+  const chip = $("chip");
+  chip.hidden = !filter;
+  if (filter) {
+    const what = filter.kind === "node" ? nodeName(filter.i) : filter.kind === "pair" ? `${nodeName(filter.a)} → ${nodeName(filter.b)}` : `${B[filter.i]} → ${B[filter.j]}`;
+    chip.innerHTML = `Only lines for <b>${esc(what)}</b>. <button class="lnk" id="clear">Show all lines</button>`;
+    $("clear").onclick = () => setFilter(null);
+  }
+  lit();
+}
+
+const touches = (n, a, b) => a === n || b === n;
+function lit(peekSel) { // light the figure parts that belong to the filter (or to the hovered part)
+  const fig = $("fig"), f = peekSel || filter;
+  fig.classList.toggle("hl", !!f);
+  const onChord = (a, b) => !f ? false : f.kind === "node" ? touches(f.i, a, b) : f.kind === "pair" ? f.a === a && f.b === b : nodeB[a] === f.i && nodeB[b] === f.j;
+  const lit1 = new Set();
+  fig.querySelectorAll(".chord").forEach(c => { const a = +c.dataset.a, b = +c.dataset.b, on = onChord(a, b); c.classList.toggle("on", on); if (on) { lit1.add(a); lit1.add(b); } });
+  fig.querySelectorAll(".arc").forEach(c => c.classList.toggle("on", lit1.has(+c.dataset.n)));
+}
+function setFilter(f) { filter = f; shown = 10; tops(); list(); }
+function all() { compute(); head(); figure(); matrix(); tops(); list(); }
+
+function miss() {
+  const items = [`Static scanning reads written imports. It does not see dependency injection, reflection, string lookups, plugins loaded at runtime, or calls between services.`];
+  if (G.language === "python") items.push(`Imports under <code>if TYPE_CHECKING:</code> are skipped; imports inside functions count.`);
+  if (G.language === "js") items.push(`JavaScript and TypeScript imports are found with a regular expression, not a parser; test, spec and build folders are excluded.`);
+  if (G.language === "go") items.push(`Go imports come from <code>go list -json</code>.`);
+  items.push(`${fmt(G.unresolved)} import${G.unresolved === 1 ? "" : "s"} looked like project code but matched no module (the unresolved count)${G.unresolved ? `, for example ${G.unresolvedExamples.slice(0, 2).map(e => `<code>${esc(e)}</code>`).join(" and ")}` : ""}. ${fmt(G.external)} third-party or standard-library imports are left out of the figure.`);
+  items.push(`A count of zero would not prove the layering is clean.`);
+  return items.map(i => `<li>${i}</li>`).join("");
+}
+
+function build() {
+  if (M.home) { const h = $("home"); h.insertAdjacentHTML("beforebegin", `<a href="${esc(M.home)}">All projects</a>`); }
+  const cmd = M.example ? `python3 -m code_strata build . --config examples/${M.example}/layers.json --modules examples/${M.example}/modules.json --out strata.html` : `python3 -m code_strata build . --config layers.json --out strata.html`;
+  $("app").innerHTML = `
+${M.synthetic ? `<p class="synth"><b>Synthetic.</b> A made-up repo with hand-written layers, not a real project.</p>` : ""}
+<h1 id="h1"></h1>
+<p class="sub">${M.repo ? `Scan of <a href="https://github.com/${esc(M.repo)}${M.sha ? "/commit/" + esc(M.sha) : ""}">${esc(M.repo)}${M.sha ? " at <span class='mono'>" + esc(M.sha) + "</span>" : ""}</a>: ` : "Scan: "}${fmt(G.modules)} ${esc(lang)} modules in ${NB} layers. Each break is one import line that crosses the layer rule as written. They are for the maintainers to judge: many are deliberate, and none is a verdict on the code or its authors.</p>
+<p class="sub" id="edited" hidden><b>Rules edited.</b> The counts below follow your edits, not <code>layers.json</code>.</p>
+<section class="row"><h2><span>1</span>${G.rule ? "The rule" : "The layers"}</h2><div>${ruleBlock()}</div>
+<div class="side"><p>${M.tag === "stated" ? "A rule the project states itself." : M.tag === "reading" ? "Our reading of the project's folders, not a rule it states." : ""}</p></div></section>
+<section class="row"><h2><span>2</span>Result</h2>
+<table class="facts"><tbody>
+<tr><td>Imports that cross between layers</td><td class="n" id="f-tot"></td></tr>
+<tr><td>Import lines that break the layer rule</td><td class="n b" id="f-brk"></td></tr>
+<tr><td>… from this many modules</td><td class="n" id="f-from"></td></tr>
+<tr><td>… into this many modules</td><td class="n" id="f-into"></td></tr>
+<tr><td>Modules scanned</td><td class="n">${fmt(G.modules)}</td></tr>
+<tr><td>Imports the scan could not resolve</td><td class="n">${fmt(G.unresolved)}</td></tr>
+</tbody></table>
+<div class="side"><p>The count is import lines, not components. A box can hold several.</p></div></section>
+<section class="row" id="figsec"><h2><span>3</span>Figure</h2>
+<figure style="margin:0"><svg id="fig" class="fig" role="group" aria-label="Chord figure of the break lines"></svg></figure>
+<div class="side" id="figcap"></div></section>
+<section class="row"><h2><span>4</span>Imports between layers</h2>
+<div><table id="mx"></table>
+<div class="acts"><button class="lnk" id="edit">Edit rules</button><button class="lnk" id="copy" hidden>Copy rules as JSON</button><button class="lnk" id="reset" hidden>Reset to layers.json</button></div>
+<p class="sub" id="editnote" hidden style="margin-top:10px">Press a cell to allow or forbid that pair. Every count on the page updates; nothing is saved. Paste the JSON below into the <code>allow</code> key of <code>layers.json</code>.</p>
+<textarea id="rjson" hidden readonly rows="8" style="width:100%;font:12px/1.4 'IBM Plex Mono',monospace;margin-top:8px;border:1px solid var(--rule);padding:8px" aria-label="Rules as JSON"></textarea></div>
+<div class="side"><p><b>Table 1.</b> Import lines from the row layer to the column layer. Red with ✕: the pair is forbidden by the rules. Press a red number to list its lines.</p><p><span id="rtot"></span> import lines break the rule.</p></div></section>
+<section class="row"><h2><span>5</span>Where they start and where they land</h2>
+<div><div class="two"><table id="tsrc"></table><table id="tdst"></table></div>
+<div class="acts"><button class="lnk" id="topmore" hidden></button></div></div>
+<div class="side"><p><b>Table 2.</b> <span id="topnote"></span> Press a name to list its lines.</p></div></section>
+<section class="row"><h2><span>6</span>The import lines</h2>
+<div><div class="bar-tools"><label for="q">Filter</label><input id="q" type="search" placeholder="module name, e.g. cohorts" autocomplete="off"><span id="count" role="status"></span></div>
+<p class="chip" id="chip" hidden></p>
+<div class="imp" id="imps"></div>
+<div class="acts"><button class="lnk" id="more"></button><button class="lnk" id="collapse" hidden>Show the first 10 only</button></div></div>
+<div class="side"><p>Importer on the left, imported module on the right. Sorted by importer. The list starts at 10 lines.</p></div></section>
+<section class="row"><h2><span>7</span>What this scan misses</h2>
+<div><ul class="plain">${miss()}</ul>
+<p class="sub" style="margin-top:14px">Rebuild this page from the committed graph:</p><div class="cmd">${esc(cmd)}</div></div></section>
+<footer>code-strata is MIT licensed. ${M.home ? `<a href="${esc(M.home)}">All projects</a> · ` : ""}<a href="https://github.com/rivusglobal/code-strata">Source and install</a>.</footer>`;
+  $("q").addEventListener("input", e => { query = e.target.value.trim().toLowerCase(); shown = 10; list(); });
+  $("more").onclick = () => { shown = shown === 10 ? 200 : shown + 200; list(); };
+  $("collapse").onclick = () => { shown = 10; list(); };
+  $("topmore").onclick = () => { topAll = !topAll; tops(); };
+  $("edit").onclick = () => { editing = !editing; $("copy").hidden = $("reset").hidden = !editing; matrix(); };
+  $("copy").onclick = () => { const t = $("rjson").value; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).catch(() => $("rjson").select()); };
+  $("reset").onclick = () => { ok = ok0.slice(); filter = null; shown = 10; all(); };
+  $("mx").addEventListener("click", e => {
+    const t = e.target.closest("button.cell"); if (!t) return;
+    if (t.dataset.pi !== undefined) { setFilter({ kind: "band", i: +t.dataset.pi, j: +t.dataset.pj }); return; }
+    const i = +t.dataset.i, j = +t.dataset.j; ok[i * NB + j] = !ok[i * NB + j]; filter = null; shown = 10; all();
+    const again = document.querySelector(`#mx button[data-i="${i}"][data-j="${j}"]`); if (again) again.focus();
+  });
+  const pickNode = e => { const t = e.target.closest("[data-n]"); if (!t) return; const i = +t.dataset.n; setFilter(filter && filter.kind === "node" && filter.i === i ? null : { kind: "node", i }); };
+  const fig = $("fig");
+  fig.addEventListener("click", e => { const c = e.target.closest(".chord"); if (c) { const a = +c.dataset.a, b = +c.dataset.b; setFilter(filter && filter.kind === "pair" && filter.a === a && filter.b === b ? null : { kind: "pair", a, b }); } else pickNode(e); });
+  fig.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.target.dispatchEvent(new MouseEvent("click", { bubbles: true })); } });
+  const over = e => { if (filter) return; const c = e.target.closest(".chord"), a = e.target.closest(".arc"); if (c) lit({ kind: "pair", a: +c.dataset.a, b: +c.dataset.b }); else if (a) lit({ kind: "node", i: +a.dataset.n }); };
+  const out = () => { if (!filter) lit(); else lit(); };
+  fig.addEventListener("mouseover", over); fig.addEventListener("focusin", over);
+  fig.addEventListener("mouseout", out); fig.addEventListener("focusout", out);
+  ["tsrc", "tdst"].forEach(id => $(id).addEventListener("click", pickNode));
+  $("imps").addEventListener("mouseover", e => { const r = e.target.closest("div[data-a]"); if (r && !filter) lit({ kind: "pair", a: +r.dataset.a, b: +r.dataset.b }); });
+  $("imps").addEventListener("mouseout", () => lit());
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && filter) setFilter(null); });
+  all();
+}
+build();
+</script>
+</body>
+</html>

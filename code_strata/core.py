@@ -37,69 +37,81 @@ def comp(module: str, depth: int) -> str:
 
 
 def build_data(scan: dict, cfg: Config) -> dict:
+    """The page's data: modules, their boxes, and every import that crosses a layer (as index pairs)."""
     mods = scan["modules"]
     band = place(mods, cfg)
     depth = cfg.component_depth
     per = collections.Counter((comp(m, depth), band[m]) for m in mods)
-    ways = collections.Counter(c for c, _ in per)
 
     def node_of(m: str) -> str:
         c, b = comp(m, depth), band[m]
         return f"{c} -> {b}" if per[(c, b)] >= cfg.fold_below else f"~small {m.split('.')[0]} -> {b}"
 
-    nodes: dict[str, dict] = {}
-    for m, info in mods.items():
-        nid = node_of(m)
-        n = nodes.setdefault(
-            nid, {"id": nid, "c": nid.split(" -> ")[0], "band": band[m], "mods": [], "repos": set()}
-        )
-        n["mods"].append(m)
-        n["repos"].add(info["repo"])
-    for n in nodes.values():
-        n["mods"].sort()
-        n["files"] = len(n["mods"])
-        n["repo"] = ", ".join(sorted(n.pop("repos")))
-        n["split"] = sorted({b for (c, b) in per if c == n["c"] and b != n["band"]})
+    order = {b: i for i, b in enumerate(cfg.bands)}
+    node_ids: dict[str, int] = {}
+    nodes: list[dict] = []
 
-    edges: dict[tuple[str, str], dict] = collections.defaultdict(lambda: {"n": 0, "ex": []})
-    total = 0
+    def node(m: str) -> int:
+        nid = node_of(m)
+        if nid not in node_ids:
+            node_ids[nid] = len(nodes)
+            nodes.append({"c": nid.split(" -> ")[0], "b": order[band[m]], "files": 0})
+        return node_ids[nid]
+
+    for m in mods:
+        nodes[node(m)]["files"] += 1
+    mod_index: dict[str, int] = {}
+    mod_names: list[str] = []
+    mod_node: list[int] = []
+
+    def mod(m: str) -> int:
+        if m not in mod_index:
+            mod_index[m] = len(mod_names)
+            mod_names.append(m)
+            mod_node.append(node(m))
+        return mod_index[m]
+
+    imps: list[int] = []
+    same: collections.Counter = collections.Counter()
     for s, info in mods.items():
         for t in info["imports"]:
-            if band[s] != band[t]:
-                total += 1
-            a, b = node_of(s), node_of(t)
-            if a == b:
-                continue
-            e = edges[(a, b)]
-            e["n"] += 1
-            if len(e["ex"]) < EXAMPLES:
-                e["ex"].append(f"{s} -> {t}")
-    allow = cfg.allow
-    out_edges, breaks = [], collections.Counter()
-    for (a, b), e in edges.items():
-        sb, tb = nodes[a]["band"], nodes[b]["band"]
-        up = sb != tb and tb not in allow[sb]
-        if up:
-            breaks[(sb, tb)] += e["n"]
-        out_edges.append({"s": a, "t": b, "n": e["n"], "up": up, "ex": e["ex"]})
+            if band[s] == band[t]:
+                same[band[s]] += 1
+            else:
+                imps += [mod(s), mod(t)]
+    pairs: collections.Counter = collections.Counter()
+    worst: dict[tuple[int, int], list] = {}
+    for k in range(0, len(imps), 2):
+        s, t = imps[k], imps[k + 1]
+        bs, bt = band[mod_names[s]], band[mod_names[t]]
+        if bt in cfg.allow[bs]:
+            continue
+        pairs[(bs, bt)] += 1
+        e = worst.setdefault((mod_node[s], mod_node[t]), [0, f"{mod_names[s]} -> {mod_names[t]}"])
+        e[0] += 1
     band_n = collections.Counter(band.values())
-    comps = {n["c"] for n in nodes.values() if not n["c"].startswith("~")}
     return {
         "name": cfg.name,
-        "nodes": sorted(nodes.values(), key=lambda n: n["id"]),
-        "edges": out_edges,
-        "W": [[s, t, c] for (s, t), c in breaks.most_common()],
+        "order": cfg.bands,
+        "allow": cfg.allow,
         "bandN": {b: band_n[b] for b in cfg.bands},
-        "allow": allow,
-        "tot": total,
-        "viol": sum(breaks.values()),
+        "same": {b: same[b] for b in cfg.bands},
+        "nodes": nodes,
+        "mods": mod_names,
+        "modNode": mod_node,
+        "imps": imps,
+        "tot": len(imps) // 2,
+        "viol": sum(pairs.values()),
+        "W": [[s, t, n] for (s, t), n in pairs.most_common()],
+        "worst": sorted(([nodes[a]["c"], nodes[b]["c"], n, ex] for (a, b), (n, ex) in worst.items()), key=lambda r: -r[2])[:5],
         "modules": len(mods),
-        "comps": len(comps),
-        "splits": sum(1 for c in comps if ways[c] > 1),
+        "comps": len({n["c"] for n in nodes if not n["c"].startswith("~")}),
         "external": scan.get("external", 0),
         "unresolved": scan.get("unresolved", 0),
         "unresolvedExamples": scan.get("unresolved_examples", []),
-        "order": cfg.bands,
+        "language": cfg.language or scan.get("scanner", ""),
+        "rule": cfg.rule,
+        "source": cfg.source,
     }
 
 
@@ -119,28 +131,24 @@ def _json_for_script(data: object) -> str:
     return json.dumps(data).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
 
 
-def render(data: dict, cfg: Config) -> str:
-    """One self-contained page: Rings tab (default) + Layers tab, sharing the rules panel."""
-    rules_html, rules_js = (TEMPLATES / "rules_snippet.html").read_text().split("<!--JS-->")
+def render(data: dict, cfg: Config, meta: dict | None = None) -> str:
+    """One self-contained page: the rule, the count, a figure, the layer matrix and every breaking import.
+
+    meta (all optional): title (short project name), pageTitle, repo, sha, src, srcLabel, tag, example, home,
+    synthetic, head (extra <head> tags).
+    """
+    meta = {"title": cfg.name, **(meta or {})}
+    summary = (
+        f"<noscript><h1>{html_lib.escape(meta['title'])}: {data['viol']:,} import lines break the layer rule</h1>"
+        f"<p>{data['modules']:,} modules in {len(data['order'])} layers ({html_lib.escape(', '.join(data['order']))}); "
+        f"{data['tot']:,} imports cross between layers. This page needs JavaScript to list them.</p></noscript>"
+    )
     values = {
-        "__RULES_HTML__": rules_html,
-        "__RULES_JS__": rules_js,
-        "__COL__": _json_for_script(cfg.colors),
-        "__NAME__": html_lib.escape(cfg.name),
+        "__TITLE__": html_lib.escape(meta.get("pageTitle", f"{meta['title']} · code-strata")),
+        "__HEAD__": meta.get("head", ""),
         "__FONTS__": _font_css(),
+        "__NOSCRIPT__": summary,
+        "__DATA__": _json_for_script(data),
+        "__META__": _json_for_script({k: v for k, v in meta.items() if k != "head"}),
     }
-
-    # shortcut: the Rings tab never reads n.mods (the module lists are most of the bytes), so it gets the graph without them
-    rings_data = {**data, "nodes": [{k: v for k, v in n.items() if k != "mods"} for n in data["nodes"]]}
-
-    def page(filename: str, data: dict) -> str:
-        v = {**values, "__DATA__": _json_for_script(data)}
-        return _fill(_fill((TEMPLATES / filename).read_text(), {"__RULES_HTML__": rules_html, "__RULES_JS__": rules_js}), v)
-
-    frames = {
-        "__RINGS__": html_lib.escape(page("radial_template.html", rings_data)),
-        "__LAYERS__": html_lib.escape(page("layers_template.html", data)),
-        "__NAME__": values["__NAME__"],
-        "__FONTS__": values["__FONTS__"],
-    }
-    return _fill((TEMPLATES / "combined_template.html").read_text(), frames)
+    return _fill((TEMPLATES / "page.html").read_text(), values)

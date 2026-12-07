@@ -30,6 +30,8 @@ class Config:
     language: str | None = None
     roots: list[str] = field(default_factory=lambda: ["."])
     aliases: dict[str, str] = field(default_factory=dict)
+    rule: str = ""  # the project's own words, quoted on the page
+    source: str = ""  # URL of the file that says it
 
     def band_of(self, module: str) -> str | None:
         for prefix, band in self.place:
@@ -72,4 +74,6 @@ def load(path: Path, default_name: str) -> Config:
         language=raw.get("language"),
         roots=list(raw.get("roots", ["."])),
         aliases=dict(raw.get("aliases", {})),
+        rule=str(raw.get("rule", "")),
+        source=str(raw.get("source", "")),
     )

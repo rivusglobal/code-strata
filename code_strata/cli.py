@@ -101,9 +101,8 @@ def main(argv: list[str] | None = None) -> None:
             )
             for s, t, n in data["W"][:5]:
                 print(f"  {s} -> {t}: {n}")
-            shown = sorted((e for e in data["edges"] if e["up"]), key=lambda e: -e["n"])[:5]
-            for e in shown:
-                print(f"    e.g. {e['ex'][0]}  (x{e['n']} between {e['s']} and {e['t']})")
+            for a, b, n, ex in data["worst"]:
+                print(f"    e.g. {ex}  (x{n} between {a} and {b})")
             if args.max_breaks is not None and data["viol"] > args.max_breaks:
                 sys.exit(f"error: {data['viol']} breaks, more than --max-breaks {args.max_breaks}")
     except ConfigError as e:
