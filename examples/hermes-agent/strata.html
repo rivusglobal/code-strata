@@ -116,7 +116,7 @@ function compute() {
 }
 
 const nodeName = i => G.nodes[i].c.startsWith("~small ") ? G.nodes[i].c.slice(7) + ".* (small folders)" : G.nodes[i].c;
-const nodeShort = i => G.nodes[i].c.startsWith("~small ") ? "small folders" : G.nodes[i].c.split(".").pop();
+const nodeShort = i => G.nodes[i].c.startsWith("~small ") ? "other folders" : G.nodes[i].c.split(".").pop();
 const brkTxt = n => `${fmt(n)} import line${n === 1 ? "" : "s"}`;
 const lang = { python: "Python", js: "JavaScript/TypeScript", go: "Go" }[G.language] || G.language;
 
@@ -207,7 +207,7 @@ function figure() {
     labs.push(`<text class="lab${rank > 3 ? " x" : ""}" x="${x.toFixed(0)}" y="${(y + 5).toFixed(0)}" text-anchor="${right ? "start" : "end"}">${esc(nodeShort(i))} <tspan class="num">${w[i]}</tspan></text>`);
   });
   B.forEach((b, i) => labs.push(`<text class="lay" x="${cx}" y="${cy + R[i] + 20}" text-anchor="middle">${esc(b)}</text>`));
-  svg.setAttribute("viewBox", `-40 0 ${W + 60} ${H}`);
+  svg.setAttribute("viewBox", `-100 0 ${W + 120} ${H}`);
   svg.innerHTML = `<title>Chord figure of the import lines that break the layer rule</title>` + out.join("") + labs.join("");
   $("figcap").innerHTML = `<p><b>Figure 1.</b> The ${fmt(st.brk.length)} import lines that break the layer rule. Each ring is a layer, outer ring first: ${B.map(esc).join(", ")}. Each arc is a box of modules, sized by the break lines it sends or receives; each curve is the break lines between two boxes, as wide as their count.</p><p>Hover or focus an arc or curve to light its lines; press it to list them below. Numbers after names are import lines.</p>`;
 }
