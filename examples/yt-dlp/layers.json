@@ -1,0 +1,138 @@
+{
+ "name": "yt-dlp",
+ "map": true,
+ "language": "python",
+ "roots": [
+  "."
+ ],
+ "bands": [
+  {
+   "name": "extractor",
+   "color": "#EDEDEA"
+  },
+  {
+   "name": "downloader",
+   "color": "#D6D8D9"
+  },
+  {
+   "name": "networking",
+   "color": "#C0C2C5"
+  },
+  {
+   "name": "postprocessor",
+   "color": "#A9ACB0"
+  },
+  {
+   "name": "utils",
+   "color": "#93979C"
+  },
+  {
+   "name": "compat",
+   "color": "#7E8288"
+  },
+  {
+   "name": "__pyinstaller",
+   "color": "#6A6E74"
+  },
+  {
+   "name": "dependencies",
+   "color": "#575B61"
+  },
+  {
+   "name": "top-level files",
+   "color": "#EDEDEA"
+  }
+ ],
+ "place": [
+  {
+   "prefix": "yt_dlp.extractor",
+   "band": "extractor"
+  },
+  {
+   "prefix": "yt_dlp.downloader",
+   "band": "downloader"
+  },
+  {
+   "prefix": "yt_dlp.networking",
+   "band": "networking"
+  },
+  {
+   "prefix": "yt_dlp.postprocessor",
+   "band": "postprocessor"
+  },
+  {
+   "prefix": "yt_dlp.utils",
+   "band": "utils"
+  },
+  {
+   "prefix": "yt_dlp.compat",
+   "band": "compat"
+  },
+  {
+   "prefix": "yt_dlp.__pyinstaller",
+   "band": "__pyinstaller"
+  },
+  {
+   "prefix": "yt_dlp.dependencies",
+   "band": "dependencies"
+  },
+  {
+   "prefix": "*",
+   "band": "top-level files"
+  }
+ ],
+ "component_depth": 3,
+ "fold_below": 4,
+ "exclude": [
+  ".git",
+  "node_modules",
+  "__pycache__",
+  ".venv",
+  "venv",
+  "build",
+  "dist",
+  "vendor",
+  "tests",
+  "test",
+  "__tests__",
+  "*.test.*",
+  "*.spec.*",
+  "*_test.go",
+  "__mocks__",
+  "fixtures",
+  "__fixtures__",
+  "*.d.ts",
+  "testdata",
+  "test_*.py",
+  "*_test.py",
+  "conftest.py",
+  "testing",
+  "*.stories.*",
+  "LICENSE",
+  "uv.lock",
+  "test/*",
+  "yt-dlp.cmd",
+  "Changelog.md",
+  "yt-dlp.sh",
+  ".pre-commit-config.yaml",
+  "Makefile",
+  "Maintainers.md",
+  "pyproject.toml",
+  "THIRD_PARTY_LICENSES.txt",
+  "public.key",
+  "bundle/*",
+  ".pre-commit-hatch.yaml",
+  ".editorconfig",
+  "CONTRIBUTORS",
+  "README.md",
+  ".gitignore",
+  "CONTRIBUTING.md",
+  ".github/*",
+  ".gitattributes",
+  ".NO_AI/*",
+  "devscripts/*",
+  ".git/*",
+  "supportedsites.md",
+  "SECURITY.md"
+ ]
+}

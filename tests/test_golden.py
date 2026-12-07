@@ -284,6 +284,44 @@ class JavaScript(unittest.TestCase):
         self.assertEqual((res.external, res.unresolved), (1, 0))
 
 
+class PackageNameAlias(unittest.TestCase):
+    def test_matches_the_package_and_its_subpaths_only(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            for rel, text in {"packages/react/index.js": "", "packages/react/jsx.js": "",
+                              "app/a.js": "import 'react'; import 'react/jsx'; import 'react-native'"}.items():
+                (root / rel).parent.mkdir(parents=True, exist_ok=True)
+                (root / rel).write_text(text)
+            res = javascript.scan(root, [], ["."], {"react": "packages/react"})
+            self.assertEqual(res.modules["app.a"]["imports"], ["packages.react", "packages.react.jsx"])
+            self.assertEqual((res.external, res.unresolved), (1, 0))
+
+
+class PythonByteOrderMark(unittest.TestCase):
+    def test_a_file_with_a_byte_order_mark_is_scanned(self):
+        with tempfile.TemporaryDirectory() as d:
+            Path(d, "a.py").write_text("\ufeffimport b\n", encoding="utf-8")
+            Path(d, "b.py").write_text("")
+            res = scanners.get("python")(Path(d), [], ["."], {})
+            self.assertEqual(res.modules["a"]["imports"], ["b"])
+
+
+class CssImportInAString(unittest.TestCase):
+    def test_a_css_at_import_inside_a_string_is_not_an_import(self):
+        self.assertEqual(javascript.specifiers("load('@import \"tailwindcss\";'); import x from './y'"), ["./y"])
+
+
+class MapConfig(unittest.TestCase):
+    def test_a_map_has_no_breaks_and_keeps_every_cross_part_import(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d, "layers.json")
+            path.write_text(json.dumps({"map": True, "bands": [{"name": n, "color": "#000000"} for n in "ab"],
+                                        "place": [{"prefix": n, "band": n} for n in "ab"]}))
+            scan = {"modules": {"a.x": {"imports": ["b.y"]}, "b.y": {"imports": ["a.x"]}}}
+            data = core.build_data(scan, load(path, "m"))
+            self.assertEqual((data["viol"], data["tot"], data["map"]), (0, 2, True))
+
+
 class Go(unittest.TestCase):
     LISTING = (
         '{"ImportPath":"ex.com/m/cmd","Module":{"Path":"ex.com/m"},"Imports":["fmt","ex.com/m/store","github.com/x/y"]}\n'

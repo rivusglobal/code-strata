@@ -42,7 +42,14 @@ for (const [width, height] of [[1280, 800], [1440, 900], [1920, 1080], [390, 844
     if (sw > width) problems.push(`horizontal scroll ${sw}>${width}`);
     if (shown !== want) problems.push(`count ${shown} != ${want}`);
     if (errors.length) problems.push(`console: ${errors.join(" | ")}`);
-    if (name !== "gallery" && !h1.includes(String(shown))) problems.push(`h1 lacks count: ${h1}`);
+    const isMap = site.some(p => p.dir === name && p.tag === "map");
+    if (name !== "gallery" && !isMap && !h1.includes(String(shown))) problems.push(`h1 lacks count: ${h1}`);
+    if (isMap) {
+      const judged = await c.ev(`(document.body.innerText.match(/\\bbreaks?\\b|\\bbreaking\\b|forbidden|violat|✕/i) || [""])[0]`);
+      const red = await c.ev(`[...document.querySelectorAll('body *')].some(e => ['color','stroke','fill','backgroundColor'].some(k => getComputedStyle(e)[k] === 'rgb(180, 35, 24)'))`);
+      if (!h1.endsWith("how its parts import each other")) problems.push(`map h1: ${h1}`);
+      if (judged || red) problems.push(`map page reads as a judgement: ${judged || "red"}`);
+    }
     if (name !== "gallery" && name !== "sample" && shown > 0) {
       const probe = await c.ev(`(async () => {
         const s = x => new Promise(r => setTimeout(r, x));
@@ -59,7 +66,7 @@ for (const [width, height] of [[1280, 800], [1440, 900], [1920, 1080], [390, 844
         document.getElementById('zin').click(); await s(80); out.zoomed = vb() !== whole;
         arc.dispatchEvent(new MouseEvent('click', {bubbles: true})); await s(50); out.pinned = !!document.getElementById('unpin');
         document.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape'})); await s(50); out.cleared = !document.getElementById('unpin');
-        document.getElementById('zreset').click(); await s(80); out.reset = vb() === whole;
+        document.getElementById('zreset').click(); await s(80); out.reset = vb().split(' ').every((v, i) => Math.abs(v - whole.split(' ')[i]) < 0.01); // float noise
         return out; })()`);
       if (probe.rows10 !== Math.min(10, shown)) problems.push(`list starts with ${probe.rows10} rows`);
       if (!probe.chip) problems.push("arc click did not filter");

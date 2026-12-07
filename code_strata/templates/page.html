@@ -8,6 +8,7 @@ __HEAD__
 <style>
 __FONTS__
 :root{--ink:#17191c;--mute:#5b626a;--rule:#d9dbde;--ring:#c9ccd0;--paper:#fff;--link:#00677b;--accent:#00b8d9;--break:#b42318;color-scheme:light}
+:root.map{--break:#4a6785}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif}
@@ -24,6 +25,7 @@ button{font:inherit;color:inherit}
 .top a{color:var(--mute)}
 h1{font-size:clamp(20px,2.4vw,28px);line-height:1.2;font-weight:600;margin:10px 0 6px;letter-spacing:-.01em}
 .sub{color:var(--mute);margin:0 0 8px;max-width:40rem;font-size:15px}
+.about{color:var(--mute);margin:0 0 4px;font-size:14px}
 .synth{border:1px solid var(--ink);padding:8px 12px;margin:20px 0 0;max-width:40rem;font-size:14px}
 .num,td.n,.mono,code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
 code{font-size:.85em;overflow-wrap:anywhere}
@@ -97,6 +99,7 @@ noscript p{max-width:40rem}
  .imp div{grid-template-columns:1fr}
  .two td:first-child{white-space:normal;overflow-wrap:anywhere}
  .top{gap:14px;flex-wrap:wrap}
+ .about{font-size:12px;line-height:1.35}
 }
 @media print{.cue,.acts,.bar-tools,.zoom,.read{display:none}.hero:has(#figbox:not([hidden])){height:auto;max-height:none}.fig{flex:none;height:90vw}}
 </style>
@@ -112,6 +115,8 @@ const G = __DATA__, M = __META__;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = n => n.toLocaleString("en-US");
+const MAP = !!G.map; // parts and the imports between them, nothing judged
+if (MAP) document.documentElement.classList.add("map");
 const B = G.order, NB = B.length, NN = G.nodes.length, NI = G.imps.length / 2;
 const nodeB = G.nodes.map(n => n.b), modB = G.modNode.map(i => nodeB[i]);
 const ok0 = Array.from({ length: NB * NB }, (_, k) => { const a = (k / NB) | 0, b = k % NB; return a === b || G.allow[B[a]].includes(B[b]); });
@@ -125,7 +130,7 @@ function compute() {
   for (let k = 0; k < NI; k++) {
     const s = G.imps[2 * k], d = G.imps[2 * k + 1], bs = modB[s], bd = modB[d];
     st.cnt[bs * NB + bd]++;
-    if (ok[bs * NB + bd]) continue;
+    if (!MAP && ok[bs * NB + bd]) continue;
     st.brk.push(k); f.add(s); t.add(d);
     const ns = G.modNode[s], nd = G.modNode[d];
     st.src[ns]++; st.dst[nd]++;
@@ -141,7 +146,7 @@ const lang = { python: "Python", js: "JavaScript/TypeScript", go: "Go" }[G.langu
 
 function head() {
   const n = st.brk.length;
-  $("h1").textContent = n ? `${M.title}: ${fmt(n)} import lines break the layer rule` : `${M.title}: no import line breaks the layer rule`;
+  $("h1").textContent = MAP ? `${M.title}: how its parts import each other` : n ? `${M.title}: ${fmt(n)} import lines break the layer rule` : `${M.title}: no import line breaks the layer rule`;
   $("rtot").textContent = fmt(n);
   $("edited").hidden = !ok.some((v, i) => v !== ok0[i]);
   $("f-tot").textContent = fmt(G.tot);
@@ -151,6 +156,7 @@ function head() {
 }
 
 function ruleBlock() {
+  if (MAP) return `<p style="margin:0;max-width:40rem">This page is a map, not a check: it shows which parts of ${esc(M.title)} import which, and marks nothing as right or wrong. The parts are ${esc(M.src || "its top-level folders")}:</p><ul class="plain">${B.map(b => `<li><b>${esc(b)}</b>, ${fmt(G.bandN[b])} modules</li>`).join("")}</ul>`;
   const label = M.srcLabel || (G.source ? G.source.replace(/^https:\/\/github.com\/[^/]+\/[^/]+\/blob\/[0-9a-f]+\//, "").replace(/#.*/, "") : "");
   const q = G.rule
     ? `<blockquote>${esc(G.rule).replace(/`([^`]+)`/g, "<code>$1</code>")}</blockquote><p class="cite">${G.source ? `<a href="${esc(G.source)}">${esc(label)}</a>` : ""}${M.sha ? ` at <code>${esc(M.sha)}</code>` : ""}</p>`
@@ -277,7 +283,7 @@ function zoomInput() {
 /* ---------- figure ---------- */
 function figure() {
   const cx = 340, cy = 305, rmax = 240, rmin = 70;
-  const R = B.map((_, i) => NB === 1 ? rmax : rmax - (rmax - rmin) * i / (NB - 1));
+  const R = B.map((_, i) => NB === 1 || MAP ? rmax : rmax - (rmax - rmin) * i / (NB - 1));
   const w = st.src.map((v, i) => v + st.dst[i]);
   const inv = w.map((v, i) => v ? i : -1).filter(i => i >= 0);
   const svg = $("fig");
@@ -288,13 +294,22 @@ function figure() {
   st.pairs.forEach((n, key) => { const a = (key / NN) | 0, b = key % NN; nei.get(a).push([b, n]); nei.get(b).push([a, n]); });
   const ang = new Map(), len = new Map(), GAP = 0.8;
   const byBand = B.map((_, b) => inv.filter(i => nodeB[i] === b));
-  const involved = byBand.map((ids, b) => b).filter(b => byBand[b].length), half = involved.length === 2;
+  const involved = byBand.map((ids, b) => b).filter(b => byBand[b].length), half = !MAP && involved.length === 2;
   const sum = ids => ids.reduce((s, i) => s + w[i], 0);
   const place = (ids, order) => {
     const k = (360 - GAP * ids.length) / sum(ids); let a = 0;
     order.forEach(i => { const L = w[i] * k; ang.set(i, a + L / 2); len.set(i, L); a += L + GAP; });
   };
-  if (half) { // one layer sends, one receives: left half and right half, top to bottom, so curves run side to side
+  const mids = []; // map: the middle angle of each part
+  if (MAP) {
+    const PART = 4, k = (360 - GAP * inv.length - PART * involved.length) / sum(inv); let a = 0;
+    involved.forEach(b => {
+      const from = a;
+      byBand[b].slice().sort((x, y) => w[y] - w[x]).forEach(i => { const L = w[i] * k; ang.set(i, a + L / 2); len.set(i, L); a += L + GAP; });
+      mids.push([b, (from + a - GAP) / 2]);
+      a += PART;
+    });
+  } else if (half) { // one layer sends, one receives: left half and right half, top to bottom, so curves run side to side
     const [l, r] = involved;
     const lk = (172 - GAP * (byBand[l].length - 1)) / sum(byBand[l]), rk = (172 - GAP * (byBand[r].length - 1)) / sum(byBand[r]);
     let a = 356; byBand[l].slice().sort((x, y) => w[y] - w[x]).forEach(i => { const L = w[i] * lk; ang.set(i, a - L / 2); len.set(i, L); a -= L + GAP; });
@@ -324,10 +339,10 @@ function figure() {
     list.forEach(([j, n]) => { slots.set(i + ">" + j, [a + n * k / 2, n * k]); a += n * k; });
   });
   const out = [], hits = [], arcHits = [];
-  B.forEach((b, i) => out.push(`<circle class="ring" cx="${cx}" cy="${cy}" r="${R[i]}"/>`));
+  (MAP ? [B[0]] : B).forEach((b, i) => out.push(`<circle class="ring" cx="${cx}" cy="${cy}" r="${R[i]}"/>`));
   [...st.pairs.entries()].map(([key, n]) => [(key / NN) | 0, key % NN, n]).sort((p, q) => q[2] - p[2]).forEach(([a, b, n]) => {
     const ra = R[nodeB[a]], rb = R[nodeB[b]], mid = (ra + rb) / 2, sa = slots.get(a + ">" + b), sb = slots.get(b + ">" + a);
-    const p = pt(ra, sa[0]), q = pt(rb, sb[0]), c1 = half ? pt(ra * .5, sa[0]) : pt(mid, sa[0]), c2 = half ? pt(rb * .5, sb[0]) : pt(mid, sb[0]);
+    const p = pt(ra, sa[0]), q = pt(rb, sb[0]), pull = half ? .5 : MAP ? .3 : 0, c1 = pull ? pt(ra * pull, sa[0]) : pt(mid, sa[0]), c2 = pull ? pt(rb * pull, sb[0]) : pt(mid, sb[0]);
     const sw = Math.max(.5, Math.min(14, Math.min(sa[1] * ra, sb[1] * rb) * Math.PI / 180 * .9));
     const d = `M${p[0].toFixed(1)},${p[1].toFixed(1)}C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${q[0].toFixed(1)},${q[1].toFixed(1)}`;
     hits.push(`<path class="hit" data-a="${a}" data-b="${b}" d="${d}"/>`);
@@ -339,8 +354,8 @@ function figure() {
     arcHits.push(`<path class="hit" data-n="${i}" d="${arcPath(R[nodeB[i]], ang.get(i) - half1, ang.get(i) + half1)}"/>`);
   });
   const arcs = inv.map(i => `<path class="arc" tabindex="0" role="button" data-n="${i}" aria-label="${esc(nodeName(i))} in ${esc(B[nodeB[i]])}: ${brkTxt(w[i])}. Press to list them." d="${arcPath(R[nodeB[i]], ang.get(i) - len.get(i) / 2, ang.get(i) + len.get(i) / 2)}" fill="none"/>`);
-  const bySize = inv.slice().sort((x, y) => w[y] - w[x]);
-  svg.innerHTML = `<title>Chord figure of the import lines that break the layer rule</title>` + out.slice(0, NB).join("") + hits.join("") + out.slice(NB).join("") + arcHits.join("") + arcs.join("") + `<g id="labs"></g>`;
+  const bySize = inv.slice().sort((x, y) => w[y] - w[x]), rings = MAP ? 1 : NB;
+  svg.innerHTML = `<title>Chord figure of the import lines ${MAP ? "between parts" : "that break the layer rule"}</title>` + out.slice(0, rings).join("") + hits.join("") + out.slice(rings).join("") + arcHits.join("") + arcs.join("") + `<g id="labs"></g>`;
   const g = svg.querySelector("#labs");
   const hit = (a, o) => a.x < o.x + o.width && o.x < a.x + a.width && a.y < o.y + o.height && o.y < a.y + a.height;
   const onRing = a => R.some(r => {
@@ -349,9 +364,9 @@ function figure() {
     return near < r + 3 && far > r - 3;
   });
   // names a segment at radius r, nudged up or down until it clears the rings, the other names and the frame
-  const name = (i, r, t, boxes, frame) => {
-    const [x, y] = pt(r, ang.get(i)), right = x >= cx;
-    g.insertAdjacentHTML("beforeend", `<text class="lab" x="${x.toFixed(1)}" text-anchor="${right ? "start" : "end"}">${esc(nodeShort(i))} <tspan class="num">${w[i]}</tspan></text>`);
+  const name = (i, r, t, boxes, frame, deg = ang.get(i), text = nodeShort(i), num = w[i]) => {
+    const [x, y] = pt(r, deg), right = x >= cx;
+    g.insertAdjacentHTML("beforeend", `<text class="lab" x="${x.toFixed(1)}" text-anchor="${right ? "start" : "end"}">${esc(text)} <tspan class="num">${num}</tspan></text>`);
     const el = g.lastChild;
     for (const dy of [0, -18, 18, -36, 36, -54, 54, -72, 72]) {
       el.setAttribute("y", (y + (5 + dy) * t).toFixed(1));
@@ -366,13 +381,18 @@ function figure() {
   let fitting = false;
   labels = () => {
     const t = view.w / svg.clientWidth * .9; // text scale, in figure units
-    g.innerHTML = B.map((b, i) => `<text class="lay" x="${cx}" y="${(cy + R[i] + 20 * t).toFixed(1)}" text-anchor="middle">${esc(b)}</text>`).join("");
+    g.innerHTML = (MAP ? [] : B).map((b, i) => `<text class="lay" x="${cx}" y="${(cy + R[i] + 20 * t).toFixed(1)}" text-anchor="middle">${esc(b)}</text>`).join("");
     const boxes = [...g.children].map(e => e.getBBox());
     if (zoomed()) { // name every segment in view that has room, largest first, next to its own ring
       bySize.forEach(i => {
         const [x, y] = pt(R[nodeB[i]], ang.get(i));
         if (x >= view.x && x <= view.x + view.w && y >= view.y && y <= view.y + view.h) name(i, R[nodeB[i]] + 12 * t, t, boxes, view);
       });
+      return;
+    }
+    if (MAP) { // whole map: name the parts
+      const size = b => sum(byBand[b]);
+      mids.slice().sort((x, y) => size(y[0]) - size(x[0])).forEach(([b, deg]) => name(0, R[0] + 14, t, boxes, fitting ? null : view, deg, B[b], size(b)));
       return;
     }
     // whole figure: names outside the outer ring, with a leader to inner segments; a wider box takes more of them
@@ -402,7 +422,7 @@ function figure() {
     paint();
   };
   fit();
-  $("figcap").innerHTML = `<p><b>Figure 1.</b> The ${fmt(st.brk.length)} import lines that break the layer rule. Each ring is a layer, outer ring first: ${B.map(esc).join(", ")}. Each arc is a box of modules, sized by the break lines it sends or receives; each curve is the break lines between two boxes, as wide as their count.</p><p>Hover or focus an arc or curve to light its lines; press it to list them below. Numbers after names are import lines.</p>`;
+  $("figcap").innerHTML = MAP ? `<p><b>Figure 1.</b> The ${fmt(st.brk.length)} import lines between the parts of ${esc(M.title)}. Each arc is a folder of modules, grouped by part around the ring and sized by the import lines it sends or receives; each curve is the lines between two folders, as wide as their count.</p><p>Hover or focus an arc or curve to light its lines; press it to list them below. Zoom in to name the folders. Numbers after names are import lines.</p>` : `<p><b>Figure 1.</b> The ${fmt(st.brk.length)} import lines that break the layer rule. Each ring is a layer, outer ring first: ${B.map(esc).join(", ")}. Each arc is a box of modules, sized by the break lines it sends or receives; each curve is the break lines between two boxes, as wide as their count.</p><p>Hover or focus an arc or curve to light its lines; press it to list them below. Numbers after names are import lines.</p>`;
 }
 
 /* ---------- matrix ---------- */
@@ -411,10 +431,10 @@ function matrix() {
   const rows = B.map((a, i) => `<tr><th scope="row" style="text-align:left;color:var(--ink);border-bottom:1px solid var(--rule);font-size:14px">${esc(a)}</th>` + B.map((b, j) => {
     if (i === j) return `<td class="n same">·</td>`;
     const n = st.cnt[i * NB + j], allowed = ok[i * NB + j];
-    const cls = allowed ? (n ? "" : "zero") : "brk", txt = n ? fmt(n) : (allowed ? "–" : "0");
-    const lab = `${a} importing ${b}: ${allowed ? "allowed" : "forbidden"}, ${brkTxt(n)}`, mark = allowed ? "" : "✕ ";
+    const cls = allowed ? (n ? "" : "zero") : "brk", press = n && (MAP || !allowed), txt = n ? fmt(n) : (allowed ? "–" : "0");
+    const lab = `${a} importing ${b}: ${MAP ? "" : allowed ? "allowed, " : "forbidden, "}${brkTxt(n)}`, mark = allowed ? "" : "✕ ";
     const inner = editing ? `<button class="cell" data-i="${i}" data-j="${j}" aria-pressed="${!allowed}" aria-label="${esc(lab)}. Press to ${allowed ? "forbid" : "allow"}.">${mark}${txt}</button>`
-      : (!allowed && n ? `<button class="cell" data-pi="${i}" data-pj="${j}" aria-label="${esc(lab)}. Press to list them.">${mark}${txt}</button>` : `<span aria-label="${esc(lab)}">${mark}${txt}</span>`);
+      : (press ? `<button class="cell" data-pi="${i}" data-pj="${j}" aria-label="${esc(lab)}. Press to list them.">${mark}${txt}</button>` : `<span aria-label="${esc(lab)}">${mark}${txt}</span>`);
     return `<td class="n ${cls}">${inner}</td>`;
   }).join("") + "</tr>").join("");
   $("mx").className = editing ? "edit" : "";
@@ -434,10 +454,10 @@ function tops() {
       `<tr class="${i === f ? "act" : ""}"><td><button class="rowbtn" data-n="${i}" aria-label="${esc(nodeName(i))}: ${brkTxt(v)}. Press to list them.">${esc(nodeName(i))}</button></td><td class="n"><span class="bar" style="width:${Math.max(2, v / mx * 90).toFixed(0)}px"></span>${fmt(v)}</td></tr>`).join("") + `</tbody>`;
     return idx.length;
   };
-  const a = mk(st.src, "tsrc", "Starts in"), b = mk(st.dst, "tdst", "Lands in");
+  const a = mk(st.src, "tsrc", MAP ? "Imports from" : "Starts in"), b = mk(st.dst, "tdst", MAP ? "Is imported" : "Lands in");
   $("topmore").hidden = Math.max(a, b) <= 10;
   $("topmore").textContent = topAll ? "Show the top 10 only" : `Show all ${Math.max(a, b)}`;
-  $("topnote").textContent = a + b ? `Boxes are folders of modules at depth 2 (small ones grouped). ${a} boxes send break lines; ${b} receive them.` : "";
+  $("topnote").textContent = a + b ? `Boxes are folders of modules at depth 2 (small ones grouped). ${a} boxes ${MAP ? "import from another part; " + b + " are imported by one" : "send break lines; " + b + " receive them"}.` : "";
 }
 
 /* ---------- import list ---------- */
@@ -483,7 +503,7 @@ function lit(peekSel) { // light the figure parts that belong to the filter (or 
 function readout(f) {
   const b = n => `<b>${esc(n)}</b>`;
   let t = "Pinch, or hold ctrl or ⌘ and scroll, to zoom. Drag to move when zoomed.";
-  if (f && f.kind === "node") t = `${b(nodeName(f.i))} in ${esc(B[nodeB[f.i]])}. Breaking import lines: ${fmt(st.src[f.i])} out, ${fmt(st.dst[f.i])} in.`;
+  if (f && f.kind === "node") t = `${b(nodeName(f.i))} in ${esc(B[nodeB[f.i]])}. ${MAP ? "Import lines to and from other parts" : "Breaking import lines"}: ${fmt(st.src[f.i])} out, ${fmt(st.dst[f.i])} in.`;
   else if (f && f.kind === "pair") t = `${b(nodeName(f.a))} → ${b(nodeName(f.b))}: ${brkTxt(st.pairs.get(f.a * NN + f.b) || 0)}`;
   else if (f) t = `${b(B[f.i])} → ${b(B[f.j])}: ${brkTxt(st.cnt[f.i * NB + f.j])}`;
   $("read").innerHTML = t + (filter ? ` <button class="lnk" id="unpin">Clear selection</button>` : "");
@@ -499,6 +519,7 @@ function miss() {
   if (G.language === "go") items.push(`Go imports come from <code>go list -json</code>.`);
   items.push(`${fmt(G.unresolved)} import${G.unresolved === 1 ? "" : "s"} looked like project code but matched no module (the unresolved count)${G.unresolved ? `, for example ${G.unresolvedExamples.slice(0, 2).map(e => `<code>${esc(e)}</code>`).join(" and ")}` : ""}. ${fmt(G.external)} third-party or standard-library imports are left out of the figure.`);
   items.push(`A count of zero would not prove the layering is clean.`);
+  if (MAP) items.pop();
   return items.map(i => `<li>${i}</li>`).join("");
 }
 
@@ -507,34 +528,35 @@ function build() {
   const cmd = M.example ? `python3 -m code_strata build . --config examples/${M.example}/layers.json --modules examples/${M.example}/modules.json --out strata.html` : `python3 -m code_strata build . --config layers.json --out strata.html`;
   $("app").innerHTML = `
 <div class="hero"><h1 id="h1"></h1>
+${M.about ? `<p class="about">${esc(M.about)}</p>` : ""}
 <section id="figsec"><h2 class="sr">1 Figure</h2>
-<a class="cue" id="cue" href="#below">The ${G.rule ? "rule" : "layers"}, the count and every import line ↓</a>
+<a class="cue" id="cue" href="#below">The ${MAP ? "parts" : G.rule ? "rule" : "layers"}, the count and every import line ↓</a>
 <figure><div id="figbox"><div class="zoom" role="group" aria-label="Figure zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button><button type="button" id="zreset" aria-label="Reset zoom">Reset</button><button type="button" id="zfull">Full screen</button></div>
-<svg id="fig" class="fig" tabindex="-1" role="group" aria-label="Chord figure of the break lines"></svg><p class="read" id="read"></p></div></figure></section></div>
+<svg id="fig" class="fig" tabindex="-1" role="group" aria-label="Chord figure of the ${MAP ? "imports between parts" : "break lines"}"></svg><p class="read" id="read"></p></div></figure></section></div>
 <div class="doc">
-<section class="row" id="below"><h2><span>2</span>${G.rule ? "The rule" : "The layers"}</h2><div>${ruleBlock()}</div>
-<div class="side"><p>${M.tag === "stated" ? "A rule the project states itself." : M.tag === "reading" ? "Our reading of the project's folders, not a rule it states." : ""}</p></div></section>
+<section class="row" id="below"><h2><span>2</span>${MAP ? "The parts" : G.rule ? "The rule" : "The layers"}</h2><div>${ruleBlock()}</div>
+<div class="side"><p>${MAP ? "A map. No rule is checked." : M.tag === "stated" ? "A rule the project states itself." : M.tag === "reading" ? "Our reading of the project's folders, not a rule it states." : ""}</p></div></section>
 ${M.synthetic ? `<p class="synth"><b>Synthetic.</b> A made-up repo with hand-written layers, not a real project.</p>` : ""}
-<p class="sub">${M.repo ? `Scan of <a href="https://github.com/${esc(M.repo)}${M.sha ? "/commit/" + esc(M.sha) : ""}">${esc(M.repo)}${M.sha ? " at <span class='mono'>" + esc(M.sha) + "</span>" : ""}</a>: ` : "Scan: "}${fmt(G.modules)} ${esc(lang)} modules in ${NB} layers. Each break is one import line that crosses the layer rule as written. They are for the maintainers to judge: many are deliberate, and none is a verdict on the code or its authors.</p>
+<p class="sub">${M.repo ? `Scan of <a href="https://github.com/${esc(M.repo)}${M.sha ? "/commit/" + esc(M.sha) : ""}">${esc(M.repo)}${M.sha ? " at <span class='mono'>" + esc(M.sha) + "</span>" : ""}</a>: ` : "Scan: "}${fmt(G.modules)} ${esc(lang)} modules in ${NB} ${MAP ? "parts. Each line counted here is one import of a module in another part." : "layers. Each break is one import line that crosses the layer rule as written. They are for the maintainers to judge: many are deliberate, and none is a verdict on the code or its authors."}</p>
 <p class="sub" id="edited" hidden><b>Rules edited.</b> The counts below follow your edits, not <code>layers.json</code>.</p>
 <div class="side" id="figcap"></div>
 <section class="row"><h2><span>3</span>Result</h2>
 <table class="facts"><tbody>
-<tr><td>Imports that cross between layers</td><td class="n" id="f-tot"></td></tr>
-<tr><td>Import lines that break the layer rule</td><td class="n b" id="f-brk"></td></tr>
+<tr ${MAP ? "hidden" : ""}><td>Imports that cross between layers</td><td class="n" id="f-tot"></td></tr>
+<tr><td>${MAP ? "Import lines between parts" : "Import lines that break the layer rule"}</td><td class="n b" id="f-brk"></td></tr>
 <tr><td>… from this many modules</td><td class="n" id="f-from"></td></tr>
 <tr><td>… into this many modules</td><td class="n" id="f-into"></td></tr>
 <tr><td>Modules scanned</td><td class="n">${fmt(G.modules)}</td></tr>
 <tr><td>Imports the scan could not resolve</td><td class="n">${fmt(G.unresolved)}</td></tr>
 </tbody></table>
 <div class="side"><p>The count is import lines, not components. A box can hold several.</p></div></section>
-<section class="row"><h2><span>4</span>Imports between layers</h2>
-<div><div class="scroll" tabindex="0" role="region" aria-label="Layer matrix"><table id="mx"></table></div>
-<div class="acts"><button class="lnk" id="edit">Edit rules</button><button class="lnk" id="copy" hidden>Copy rules as JSON</button><button class="lnk" id="reset" hidden>Reset to layers.json</button></div>
+<section class="row"><h2><span>4</span>Imports between ${MAP ? "parts" : "layers"}</h2>
+<div><div class="scroll" tabindex="0" role="region" aria-label="${MAP ? "Part" : "Layer"} matrix"><table id="mx"></table></div>
+<div class="acts" ${MAP ? "hidden" : ""}><button class="lnk" id="edit">Edit rules</button><button class="lnk" id="copy" hidden>Copy rules as JSON</button><button class="lnk" id="reset" hidden>Reset to layers.json</button></div>
 <p class="sub" id="editnote" hidden style="margin-top:10px">Press a cell to allow or forbid that pair. Every count on the page updates; nothing is saved. Paste the JSON below into the <code>allow</code> key of <code>layers.json</code>.</p>
 <textarea id="rjson" hidden readonly rows="8" style="width:100%;font:12px/1.4 'IBM Plex Mono',monospace;margin-top:8px;border:1px solid var(--rule);padding:8px" aria-label="Rules as JSON"></textarea></div>
-<div class="side"><p><b>Table 1.</b> Import lines from the row layer to the column layer. Red with ✕: the pair is forbidden by the rules. Press a red number to list its lines.</p><p><span id="rtot"></span> import lines break the rule.</p></div></section>
-<section class="row"><h2><span>5</span>Where they start and where they land</h2>
+<div class="side"><p><b>Table 1.</b> ${MAP ? "Import lines from the row part to the column part. Press a number to list its lines.</p><p><span id=\"rtot\"></span> import lines run between parts.</p>" : "Import lines from the row layer to the column layer. Red with ✕: the pair is forbidden by the rules. Press a red number to list its lines.</p><p><span id=\"rtot\"></span> import lines break the rule.</p>"}</div></section>
+<section class="row"><h2><span>5</span>${MAP ? "Which folders import, and which are imported" : "Where they start and where they land"}</h2>
 <div><div class="two"><table id="tsrc"></table><table id="tdst"></table></div>
 <div class="acts"><button class="lnk" id="topmore" hidden></button></div></div>
 <div class="side"><p><b>Table 2.</b> <span id="topnote"></span> Press a name to list its lines.</p></div></section>

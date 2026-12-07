@@ -1,0 +1,486 @@
+{
+ "name": "OpenClaw",
+ "map": true,
+ "language": "js",
+ "roots": [
+  "."
+ ],
+ "bands": [
+  {
+   "name": "agents",
+   "color": "#EDEDEA"
+  },
+  {
+   "name": "gateway",
+   "color": "#D6D8D9"
+  },
+  {
+   "name": "infra",
+   "color": "#C0C2C5"
+  },
+  {
+   "name": "config",
+   "color": "#A9ACB0"
+  },
+  {
+   "name": "plugins",
+   "color": "#93979C"
+  },
+  {
+   "name": "commands",
+   "color": "#7E8288"
+  },
+  {
+   "name": "cli",
+   "color": "#6A6E74"
+  },
+  {
+   "name": "auto-reply",
+   "color": "#575B61"
+  },
+  {
+   "name": "other folders",
+   "color": "#EDEDEA"
+  },
+  {
+   "name": "packages",
+   "color": "#D6D8D9"
+  }
+ ],
+ "place": [
+  {
+   "prefix": "src.agents",
+   "band": "agents"
+  },
+  {
+   "prefix": "src.gateway",
+   "band": "gateway"
+  },
+  {
+   "prefix": "src.infra",
+   "band": "infra"
+  },
+  {
+   "prefix": "src.config",
+   "band": "config"
+  },
+  {
+   "prefix": "src.plugins",
+   "band": "plugins"
+  },
+  {
+   "prefix": "src.commands",
+   "band": "commands"
+  },
+  {
+   "prefix": "src.cli",
+   "band": "cli"
+  },
+  {
+   "prefix": "src.auto-reply",
+   "band": "auto-reply"
+  },
+  {
+   "prefix": "src.acp",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.audit",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.boards",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.bootstrap",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.canvas",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.channels",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.chat",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.compat",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.context-engine",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.cron",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.daemon",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.decisions",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.flows",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.hooks",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.image-generation",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.interactive",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.link-understanding",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.llm",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.logging",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.mcp",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.media",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.media-generation",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.media-understanding",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.meeting-bot",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.memory",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.memory-host-sdk",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.model-catalog",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.model-picker",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.music-generation",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.node-host",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.pairing",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.plugin-sdk",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.plugin-state",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.process",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.projects",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.provider-runtime",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.proxy-capture",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.realtime-transcription",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.routing",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.secrets",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.security",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.session-cards",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.sessions",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.shared",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.skills",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.snapshot",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.state",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.status",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.storage",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.system-agent",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.talk",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.templates",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.test-fixtures",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.test-helpers",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.test-utils",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.trajectory",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.transcripts",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.tts",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.tui",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.update",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.utils",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.video-generation",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.web",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.web-fetch",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.web-search",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.wizard",
+   "band": "other folders"
+  },
+  {
+   "prefix": "src.worker",
+   "band": "other folders"
+  },
+  {
+   "prefix": "*",
+   "band": "packages"
+  }
+ ],
+ "component_depth": 3,
+ "fold_below": 4,
+ "exclude": [
+  ".git",
+  "node_modules",
+  "__pycache__",
+  ".venv",
+  "venv",
+  "build",
+  "dist",
+  "vendor",
+  "tests",
+  "test",
+  "__tests__",
+  "*.test.*",
+  "*.spec.*",
+  "*_test.go",
+  "__mocks__",
+  "fixtures",
+  "__fixtures__",
+  "*.d.ts",
+  "testdata",
+  "test_*.py",
+  "*_test.py",
+  "conftest.py",
+  "testing",
+  "*.stories.*",
+  "runtime-process-bootstrap.generated.d.mts",
+  "appcast-x86_64.xml",
+  "pnpm-lock.yaml",
+  "ui/*",
+  "runtime-process-scripts.generated.mjs",
+  "tsconfig.packages.json",
+  "node-sqlite-capabilities.mjs",
+  "cli-parent-lifetime.mjs",
+  "render.yaml",
+  "tools/*",
+  "crates/*",
+  "docker-entrypoint.mjs",
+  "gateway-run-argv.d.mts",
+  "git-hooks/*",
+  "cli-parent-lifetime.d.mts",
+  ".crabbox.yaml",
+  "standalone-runtime-profile.mjs",
+  "node-runtime-recovery.mjs",
+  "LICENSE",
+  ".semgrepignore",
+  "test/*",
+  "tsconfig.ui.json",
+  "runtime-process-bootstrap.generated.mjs",
+  "CHANGELOG.md",
+  "release-launcher-forward.mjs",
+  "CHANGELOG/*",
+  "config/*",
+  "gateway-prewarm.mjs",
+  "security/*",
+  "tsconfig.extensions.projects.json",
+  ".pre-commit-config.yaml",
+  "taxonomy.yaml",
+  "Dockerfile",
+  "patches/*",
+  "deploy/*",
+  "node-sqlite.d.mts",
+  ".oxlintrc.json",
+  "GLOSSARY.md",
+  "node-sqlite.mjs",
+  "gateway-run-argv.mjs",
+  "node-sqlite-capabilities.d.mts",
+  "node-compile-cache.mjs",
+  ".agents/*",
+  "cli-root-options.d.mts",
+  ".claude/*",
+  "node-version.mjs",
+  "node-runtime-update.mjs",
+  "tsconfig.core.json",
+  "cli-invocation.d.mts",
+  "qa/*",
+  ".npmrc",
+  "THIRD_PARTY_NOTICES.md",
+  "runtime-process-scripts.generated.d.mts",
+  "cli-root-options.mjs",
+  "docs/*",
+  "node-host-launcher.mjs",
+  ".oxfmtrc.jsonc",
+  "extensions/*",
+  "README.md",
+  "node-runtime-env.d.mts",
+  ".dockerignore",
+  "openclaw.mjs",
+  "tsconfig.extensions.json",
+  "VISION.md",
+  ".openclaw/*",
+  "node-runtime-update.d.mts",
+  ".gitignore",
+  "package.json",
+  "gateway-shutdown-budget.d.mts",
+  "node-runtime-env.mjs",
+  "CONTRIBUTING.md",
+  "examples/*",
+  "tsconfig.scripts.json",
+  "scripts/*",
+  "release-launcher-forward.d.mts",
+  "appcast-arm64.xml",
+  ".github/*",
+  "custodian-skills/*",
+  ".gitattributes",
+  "appcast.xml",
+  "fly.toml",
+  "tsconfig.json",
+  "docker-compose.yml",
+  "skills/*",
+  "cli-invocation.mjs",
+  "tsdown.config.ts",
+  ".env.example",
+  "AGENTS.md",
+  ".git/*",
+  "standalone-runtime-profile.d.mts",
+  ".ci-policy.md",
+  ".vscode/*",
+  "node-compile-cache.d.mts",
+  "vitest.config.ts",
+  "node-runtime-recovery.d.mts",
+  "node-version.d.mts",
+  "gateway-shutdown-budget.mjs",
+  "apps/*",
+  "SECURITY.md",
+  "worker-heap-flag.mjs",
+  "tsdown.ai.config.ts",
+  "pnpm-workspace.yaml"
+ ]
+}

@@ -1,0 +1,132 @@
+{
+ "name": "Transformers",
+ "map": true,
+ "language": "python",
+ "roots": [
+  "src"
+ ],
+ "bands": [
+  {
+   "name": "models",
+   "color": "#EDEDEA"
+  },
+  {
+   "name": "integrations",
+   "color": "#D6D8D9"
+  },
+  {
+   "name": "utils",
+   "color": "#C0C2C5"
+  },
+  {
+   "name": "quantizers",
+   "color": "#A9ACB0"
+  },
+  {
+   "name": "pipelines",
+   "color": "#93979C"
+  },
+  {
+   "name": "generation",
+   "color": "#7E8288"
+  },
+  {
+   "name": "exporters",
+   "color": "#6A6E74"
+  },
+  {
+   "name": "cli",
+   "color": "#575B61"
+  },
+  {
+   "name": "top-level files",
+   "color": "#EDEDEA"
+  },
+  {
+   "name": "other folders",
+   "color": "#D6D8D9"
+  }
+ ],
+ "place": [
+  {
+   "prefix": "transformers.models",
+   "band": "models"
+  },
+  {
+   "prefix": "transformers.integrations",
+   "band": "integrations"
+  },
+  {
+   "prefix": "transformers.utils",
+   "band": "utils"
+  },
+  {
+   "prefix": "transformers.quantizers",
+   "band": "quantizers"
+  },
+  {
+   "prefix": "transformers.pipelines",
+   "band": "pipelines"
+  },
+  {
+   "prefix": "transformers.generation",
+   "band": "generation"
+  },
+  {
+   "prefix": "transformers.exporters",
+   "band": "exporters"
+  },
+  {
+   "prefix": "transformers.cli",
+   "band": "cli"
+  },
+  {
+   "prefix": "transformers.data",
+   "band": "other folders"
+  },
+  {
+   "prefix": "transformers.decision",
+   "band": "other folders"
+  },
+  {
+   "prefix": "transformers.distributed",
+   "band": "other folders"
+  },
+  {
+   "prefix": "transformers.loss",
+   "band": "other folders"
+  },
+  {
+   "prefix": "*",
+   "band": "top-level files"
+  }
+ ],
+ "component_depth": 3,
+ "fold_below": 4,
+ "exclude": [
+  ".git",
+  "node_modules",
+  "__pycache__",
+  ".venv",
+  "venv",
+  "build",
+  "dist",
+  "vendor",
+  "tests",
+  "test",
+  "__tests__",
+  "*.test.*",
+  "*.spec.*",
+  "*_test.go",
+  "__mocks__",
+  "fixtures",
+  "__fixtures__",
+  "*.d.ts",
+  "testdata",
+  "test_*.py",
+  "*_test.py",
+  "conftest.py",
+  "testing",
+  "*.stories.*"
+ ]
+}

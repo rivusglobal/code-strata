@@ -1,0 +1,122 @@
+{
+ "name": "Browser Use",
+ "map": true,
+ "language": "python",
+ "roots": [
+  "."
+ ],
+ "bands": [
+  {
+   "name": "repl",
+   "color": "#EDEDEA"
+  },
+  {
+   "name": "telemetry",
+   "color": "#D6D8D9"
+  },
+  {
+   "name": "agent",
+   "color": "#C0C2C5"
+  },
+  {
+   "name": "browser",
+   "color": "#A9ACB0"
+  },
+  {
+   "name": "mcp",
+   "color": "#93979C"
+  },
+  {
+   "name": "skills",
+   "color": "#7E8288"
+  },
+  {
+   "name": "top-level files",
+   "color": "#6A6E74"
+  }
+ ],
+ "place": [
+  {
+   "prefix": "browser_use.repl",
+   "band": "repl"
+  },
+  {
+   "prefix": "browser_use.telemetry",
+   "band": "telemetry"
+  },
+  {
+   "prefix": "browser_use.agent",
+   "band": "agent"
+  },
+  {
+   "prefix": "browser_use.browser",
+   "band": "browser"
+  },
+  {
+   "prefix": "browser_use.mcp",
+   "band": "mcp"
+  },
+  {
+   "prefix": "browser_use.skills",
+   "band": "skills"
+  },
+  {
+   "prefix": "*",
+   "band": "top-level files"
+  }
+ ],
+ "component_depth": 3,
+ "fold_below": 4,
+ "exclude": [
+  ".git",
+  "node_modules",
+  "__pycache__",
+  ".venv",
+  "venv",
+  "build",
+  "dist",
+  "vendor",
+  "tests",
+  "test",
+  "__tests__",
+  "*.test.*",
+  "*.spec.*",
+  "*_test.go",
+  "__mocks__",
+  "fixtures",
+  "__fixtures__",
+  "*.d.ts",
+  "testdata",
+  "test_*.py",
+  "*_test.py",
+  "conftest.py",
+  "testing",
+  "*.stories.*",
+  "docker/*",
+  "LICENSE",
+  "uv.lock",
+  "server.json",
+  "bin/*",
+  ".pre-commit-config.yaml",
+  "Dockerfile",
+  "pyproject.toml",
+  "tests/*",
+  "README.md",
+  "CLOUD.md",
+  ".dockerignore",
+  ".gitignore",
+  "static/*",
+  "examples/*",
+  "scripts/*",
+  ".github/*",
+  ".gitattributes",
+  ".python-version",
+  "skills/*",
+  ".env.example",
+  "AGENTS.md",
+  ".git/*",
+  "MIGRATING.md",
+  "context7.json",
+  "CLAUDE.md"
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "Ollama",
+ "map": true,
+ "language": "go",
+ "roots": [
+  "."
+ ],
+ "bands": [
+  {
+   "name": "mlxrunner",
+   "color": "#EDEDEA"
+  },
+  {
+   "name": "app",
+   "color": "#D6D8D9"
+  },
+  {
+   "name": "internal",
+   "color": "#C0C2C5"
+  },
+  {
+   "name": "api",
+   "color": "#A9ACB0"
+  },
+  {
+   "name": "cmd",
+   "color": "#93979C"
+  },
+  {
+   "name": "mlx",
+   "color": "#7E8288"
+  },
+  {
+   "name": "fs",
+   "color": "#6A6E74"
+  },
+  {
+   "name": "model",
+   "color": "#575B61"
+  },
+  {
+   "name": "other folders",
+   "color": "#EDEDEA"
+  },
+  {
+   "name": "top-level files",
+   "color": "#D6D8D9"
+  }
+ ],
+ "place": [
+  {
+   "prefix": "mlxrunner",
+   "band": "mlxrunner"
+  },
+  {
+   "prefix": "app",
+   "band": "app"
+  },
+  {
+   "prefix": "internal",
+   "band": "internal"
+  },
+  {
+   "prefix": "api",
+   "band": "api"
+  },
+  {
+   "prefix": "cmd",
+   "band": "cmd"
+  },
+  {
+   "prefix": "mlx",
+   "band": "mlx"
+  },
+  {
+   "prefix": "fs",
+   "band": "fs"
+  },
+  {
+   "prefix": "model",
+   "band": "model"
+  },
+  {
+   "prefix": "anthropic",
+   "band": "other folders"
+  },
+  {
+   "prefix": "auth",
+   "band": "other folders"
+  },
+  {
+   "prefix": "compatmigrate",
+   "band": "other folders"
+  },
+  {
+   "prefix": "create",
+   "band": "other folders"
+  },
+  {
+   "prefix": "decision",
+   "band": "other folders"
+  },
+  {
+   "prefix": "discover",
+   "band": "other folders"
+  },
+  {
+   "prefix": "docs",
+   "band": "other folders"
+  },
+  {
+   "prefix": "envconfig",
+   "band": "other folders"
+  },
+  {
+   "prefix": "format",
+   "band": "other folders"
+  },
+  {
+   "prefix": "harmony",
+   "band": "other folders"
+  },
+  {
+   "prefix": "llm",
+   "band": "other folders"
+  },
+  {
+   "prefix": "logutil",
+   "band": "other folders"
+  },
+  {
+   "prefix": "manifest",
+   "band": "other folders"
+  },
+  {
+   "prefix": "middleware",
+   "band": "other folders"
+  },
+  {
+   "prefix": "ml",
+   "band": "other folders"
+  },
+  {
+   "prefix": "openai",
+   "band": "other folders"
+  },
+  {
+   "prefix": "parser",
+   "band": "other folders"
+  },
+  {
+   "prefix": "progress",
+   "band": "other folders"
+  },
+  {
+   "prefix": "readline",
+   "band": "other folders"
+  },
+  {
+   "prefix": "server",
+   "band": "other folders"
+  },
+  {
+   "prefix": "template",
+   "band": "other folders"
+  },
+  {
+   "prefix": "thinking",
+   "band": "other folders"
+  },
+  {
+   "prefix": "tools",
+   "band": "other folders"
+  },
+  {
+   "prefix": "transfer",
+   "band": "other folders"
+  },
+  {
+   "prefix": "types",
+   "band": "other folders"
+  },
+  {
+   "prefix": "version",
+   "band": "other folders"
+  },
+  {
+   "prefix": "*",
+   "band": "top-level files"
+  }
+ ],
+ "component_depth": 2,
+ "fold_below": 1,
+ "exclude": [
+  ".git",
+  "node_modules",
+  "__pycache__",
+  ".venv",
+  "venv",
+  "build",
+  "dist",
+  "vendor",
+  "tests",
+  "test",
+  "__tests__",
+  "*.test.*",
+  "*.spec.*",
+  "*_test.go",
+  "__mocks__",
+  "fixtures",
+  "__fixtures__",
+  "*.d.ts",
+  "testdata",
+  "test_*.py",
+  "*_test.py",
+  "conftest.py",
+  "testing",
+  "*.stories.*"
+ ]
+}

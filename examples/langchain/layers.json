@@ -1,0 +1,177 @@
+{
+ "name": "LangChain",
+ "map": true,
+ "language": "python",
+ "roots": [
+  "libs/core",
+  "libs/langchain",
+  "libs/langchain_v1",
+  "libs/text-splitters",
+  "libs/partners/anthropic",
+  "libs/partners/chroma",
+  "libs/partners/deepseek",
+  "libs/partners/exa",
+  "libs/partners/fireworks",
+  "libs/partners/groq",
+  "libs/partners/huggingface",
+  "libs/partners/mistralai",
+  "libs/partners/nomic",
+  "libs/partners/ollama",
+  "libs/partners/openai",
+  "libs/partners/openrouter",
+  "libs/partners/perplexity",
+  "libs/partners/qdrant",
+  "libs/partners/typesafe",
+  "libs/partners/xai"
+ ],
+ "bands": [
+  {
+   "name": "langchain_classic",
+   "color": "#EDEDEA"
+  },
+  {
+   "name": "langchain_core",
+   "color": "#D6D8D9"
+  },
+  {
+   "name": "langchain",
+   "color": "#C0C2C5"
+  },
+  {
+   "name": "langchain_openai",
+   "color": "#A9ACB0"
+  },
+  {
+   "name": "langchain_anthropic",
+   "color": "#93979C"
+  },
+  {
+   "name": "langchain_huggingface",
+   "color": "#7E8288"
+  },
+  {
+   "name": "langchain_text_splitters",
+   "color": "#6A6E74"
+  },
+  {
+   "name": "langchain_fireworks",
+   "color": "#575B61"
+  },
+  {
+   "name": "other folders",
+   "color": "#EDEDEA"
+  }
+ ],
+ "place": [
+  {
+   "prefix": "langchain_classic",
+   "band": "langchain_classic"
+  },
+  {
+   "prefix": "langchain_core",
+   "band": "langchain_core"
+  },
+  {
+   "prefix": "langchain",
+   "band": "langchain"
+  },
+  {
+   "prefix": "langchain_openai",
+   "band": "langchain_openai"
+  },
+  {
+   "prefix": "langchain_anthropic",
+   "band": "langchain_anthropic"
+  },
+  {
+   "prefix": "langchain_huggingface",
+   "band": "langchain_huggingface"
+  },
+  {
+   "prefix": "langchain_text_splitters",
+   "band": "langchain_text_splitters"
+  },
+  {
+   "prefix": "langchain_fireworks",
+   "band": "langchain_fireworks"
+  },
+  {
+   "prefix": "langchain_chroma",
+   "band": "other folders"
+  },
+  {
+   "prefix": "langchain_deepseek",
+   "band": "other folders"
+  },
+  {
+   "prefix": "langchain_exa",
+   "band": "other folders"
+  },
+  {
+   "prefix": "langchain_groq",
+   "band": "other folders"
+  },
+  {
+   "prefix": "langchain_mistralai",
+   "band": "other folders"
+  },
+  {
+   "prefix": "langchain_nomic",
+   "band": "other folders"
+  },
+  {
+   "prefix": "langchain_ollama",
+   "band": "other folders"
+  },
+  {
+   "prefix": "langchain_openrouter",
+   "band": "other folders"
+  },
+  {
+   "prefix": "langchain_perplexity",
+   "band": "other folders"
+  },
+  {
+   "prefix": "langchain_qdrant",
+   "band": "other folders"
+  },
+  {
+   "prefix": "langchain_typesafe",
+   "band": "other folders"
+  },
+  {
+   "prefix": "langchain_xai",
+   "band": "other folders"
+  }
+ ],
+ "component_depth": 2,
+ "fold_below": 4,
+ "exclude": [
+  ".git",
+  "node_modules",
+  "__pycache__",
+  ".venv",
+  "venv",
+  "build",
+  "dist",
+  "vendor",
+  "tests",
+  "test",
+  "__tests__",
+  "*.test.*",
+  "*.spec.*",
+  "*_test.go",
+  "__mocks__",
+  "fixtures",
+  "__fixtures__",
+  "*.d.ts",
+  "testdata",
+  "test_*.py",
+  "*_test.py",
+  "conftest.py",
+  "testing",
+  "*.stories.*",
+  "scripts",
+  "examples"
+ ]
+}

@@ -1,0 +1,148 @@
+{
+ "name": "Next.js",
+ "map": true,
+ "language": "js",
+ "roots": [
+  "packages/next/src"
+ ],
+ "bands": [
+  {
+   "name": "server",
+   "color": "#EDEDEA"
+  },
+  {
+   "name": "build",
+   "color": "#D6D8D9"
+  },
+  {
+   "name": "client",
+   "color": "#C0C2C5"
+  },
+  {
+   "name": "next-devtools",
+   "color": "#A9ACB0"
+  },
+  {
+   "name": "shared",
+   "color": "#93979C"
+  },
+  {
+   "name": "lib",
+   "color": "#7E8288"
+  },
+  {
+   "name": "cli",
+   "color": "#6A6E74"
+  },
+  {
+   "name": "api",
+   "color": "#575B61"
+  },
+  {
+   "name": "other folders",
+   "color": "#EDEDEA"
+  },
+  {
+   "name": "top-level files",
+   "color": "#D6D8D9"
+  }
+ ],
+ "place": [
+  {
+   "prefix": "server",
+   "band": "server"
+  },
+  {
+   "prefix": "build",
+   "band": "build"
+  },
+  {
+   "prefix": "client",
+   "band": "client"
+  },
+  {
+   "prefix": "next-devtools",
+   "band": "next-devtools"
+  },
+  {
+   "prefix": "shared",
+   "band": "shared"
+  },
+  {
+   "prefix": "lib",
+   "band": "lib"
+  },
+  {
+   "prefix": "cli",
+   "band": "cli"
+  },
+  {
+   "prefix": "api",
+   "band": "api"
+  },
+  {
+   "prefix": "bin",
+   "band": "other folders"
+  },
+  {
+   "prefix": "diagnostics",
+   "band": "other folders"
+  },
+  {
+   "prefix": "experimental",
+   "band": "other folders"
+  },
+  {
+   "prefix": "export",
+   "band": "other folders"
+  },
+  {
+   "prefix": "pages",
+   "band": "other folders"
+  },
+  {
+   "prefix": "telemetry",
+   "band": "other folders"
+  },
+  {
+   "prefix": "trace",
+   "band": "other folders"
+  },
+  {
+   "prefix": "*",
+   "band": "top-level files"
+  }
+ ],
+ "component_depth": 2,
+ "fold_below": 4,
+ "exclude": [
+  ".git",
+  "node_modules",
+  "__pycache__",
+  ".venv",
+  "venv",
+  "dist",
+  "vendor",
+  "tests",
+  "test",
+  "__tests__",
+  "*.test.*",
+  "*.spec.*",
+  "*_test.go",
+  "__mocks__",
+  "fixtures",
+  "__fixtures__",
+  "*.d.ts",
+  "testdata",
+  "test_*.py",
+  "*_test.py",
+  "conftest.py",
+  "testing",
+  "*.stories.*",
+  "compiled",
+  "bundles"
+ ],
+ "aliases": {
+  "next/dist/": "packages/next/src/"
+ }
+}

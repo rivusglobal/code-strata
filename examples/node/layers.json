@@ -1,0 +1,308 @@
+{
+ "name": "Node.js",
+ "map": true,
+ "language": "js",
+ "roots": [
+  "lib"
+ ],
+ "bands": [
+  {
+   "name": "streams",
+   "color": "#EDEDEA"
+  },
+  {
+   "name": "crypto",
+   "color": "#D6D8D9"
+  },
+  {
+   "name": "test_runner",
+   "color": "#C0C2C5"
+  },
+  {
+   "name": "vfs",
+   "color": "#A9ACB0"
+  },
+  {
+   "name": "modules",
+   "color": "#93979C"
+  },
+  {
+   "name": "main",
+   "color": "#7E8288"
+  },
+  {
+   "name": "util",
+   "color": "#6A6E74"
+  },
+  {
+   "name": "zip",
+   "color": "#575B61"
+  },
+  {
+   "name": "other folders",
+   "color": "#EDEDEA"
+  },
+  {
+   "name": "public modules",
+   "color": "#D6D8D9"
+  }
+ ],
+ "place": [
+  {
+   "prefix": "internal.streams",
+   "band": "streams"
+  },
+  {
+   "prefix": "internal.crypto",
+   "band": "crypto"
+  },
+  {
+   "prefix": "internal.test_runner",
+   "band": "test_runner"
+  },
+  {
+   "prefix": "internal.vfs",
+   "band": "vfs"
+  },
+  {
+   "prefix": "internal.modules",
+   "band": "modules"
+  },
+  {
+   "prefix": "internal.main",
+   "band": "main"
+  },
+  {
+   "prefix": "internal.util",
+   "band": "util"
+  },
+  {
+   "prefix": "internal.zip",
+   "band": "zip"
+  },
+  {
+   "prefix": "internal.assert",
+   "band": "other folders"
+  },
+  {
+   "prefix": "internal.async_local_storage",
+   "band": "other folders"
+  },
+  {
+   "prefix": "internal.bench_runner",
+   "band": "other folders"
+  },
+  {
+   "prefix": "internal.bootstrap",
+   "band": "other folders"
+  },
+  {
+   "prefix": "internal.child_process",
+   "band": "other folders"
+  },
+  {
+   "prefix": "internal.cluster",
+   "band": "other folders"
+  },
+  {
+   "prefix": "internal.console",
+   "band": "other folders"
+  },
+  {
+   "prefix": "internal.debugger",
+   "band": "other folders"
+  },
+  {
+   "prefix": "internal.dns",
+   "band": "other folders"
+  },
+  {
+   "prefix": "internal.dtls",
+   "band": "other folders"
+  },
+  {
+   "prefix": "internal.encoding",
+   "band": "other folders"
+  },
+  {
+   "prefix": "internal.errors",
+   "band": "other folders"
+  },
+  {
+   "prefix": "internal.events",
+   "band": "other folders"
+  },
+  {
+   "prefix": "internal.ffi",
+   "band": "other folders"
+  },
+  {
+   "prefix": "internal.fs",
+   "band": "other folders"
+  },
+  {
+   "prefix": "internal.http",
+   "band": "other folders"
+  },
+  {
+   "prefix": "internal.http2",
+   "band": "other folders"
+  },
+  {
+   "prefix": "internal.inspector",
+   "band": "other folders"
+  },
+  {
+   "prefix": "internal.legacy",
+   "band": "other folders"
+  },
+  {
+   "prefix": "internal.net",
+   "band": "other folders"
+  },
+  {
+   "prefix": "internal.per_context",
+   "band": "other folders"
+  },
+  {
+   "prefix": "internal.perf",
+   "band": "other folders"
+  },
+  {
+   "prefix": "internal.process",
+   "band": "other folders"
+  },
+  {
+   "prefix": "internal.quic",
+   "band": "other folders"
+  },
+  {
+   "prefix": "internal.readline",
+   "band": "other folders"
+  },
+  {
+   "prefix": "internal.repl",
+   "band": "other folders"
+  },
+  {
+   "prefix": "internal.source_map",
+   "band": "other folders"
+  },
+  {
+   "prefix": "internal.tls",
+   "band": "other folders"
+  },
+  {
+   "prefix": "internal.v8",
+   "band": "other folders"
+  },
+  {
+   "prefix": "internal.vm",
+   "band": "other folders"
+  },
+  {
+   "prefix": "internal.watch_mode",
+   "band": "other folders"
+  },
+  {
+   "prefix": "internal.webstreams",
+   "band": "other folders"
+  },
+  {
+   "prefix": "internal.worker",
+   "band": "other folders"
+  },
+  {
+   "prefix": "*",
+   "band": "public modules"
+  }
+ ],
+ "component_depth": 3,
+ "fold_below": 4,
+ "exclude": [
+  ".git",
+  "node_modules",
+  "__pycache__",
+  ".venv",
+  "venv",
+  "build",
+  "dist",
+  "vendor",
+  "tests",
+  "test",
+  "__tests__",
+  "*.test.*",
+  "*.spec.*",
+  "*_test.go",
+  "__mocks__",
+  "fixtures",
+  "__fixtures__",
+  "*.d.ts",
+  "testdata",
+  "test_*.py",
+  "*_test.py",
+  "conftest.py",
+  "testing",
+  "*.stories.*"
+ ],
+ "aliases": {
+  "node:": "lib/",
+  "internal/": "lib/internal/",
+  "constants": "lib/constants",
+  "net": "lib/net",
+  "dtls": "lib/dtls",
+  "trace_events": "lib/trace_events",
+  "events": "lib/events",
+  "bench": "lib/bench",
+  "repl": "lib/repl",
+  "util": "lib/util",
+  "dgram": "lib/dgram",
+  "vm": "lib/vm",
+  "sqlite": "lib/sqlite",
+  "stream": "lib/stream",
+  "child_process": "lib/child_process",
+  "assert": "lib/assert",
+  "test": "lib/test",
+  "http2": "lib/http2",
+  "sea": "lib/sea",
+  "inspector": "lib/inspector",
+  "os": "lib/os",
+  "_http_server": "lib/_http_server",
+  "timers": "lib/timers",
+  "console": "lib/console",
+  "perf_hooks": "lib/perf_hooks",
+  "readline": "lib/readline",
+  "path": "lib/path",
+  "punycode": "lib/punycode",
+  "_http_incoming": "lib/_http_incoming",
+  "https": "lib/https",
+  "domain": "lib/domain",
+  "dns": "lib/dns",
+  "_http_client": "lib/_http_client",
+  "diagnostics_channel": "lib/diagnostics_channel",
+  "zlib": "lib/zlib",
+  "tty": "lib/tty",
+  "quic": "lib/quic",
+  "_http_agent": "lib/_http_agent",
+  "_http_outgoing": "lib/_http_outgoing",
+  "querystring": "lib/querystring",
+  "module": "lib/module",
+  "worker_threads": "lib/worker_threads",
+  "sys": "lib/sys",
+  "ffi": "lib/ffi",
+  "_http_common": "lib/_http_common",
+  "string_decoder": "lib/string_decoder",
+  "vfs": "lib/vfs",
+  "cluster": "lib/cluster",
+  "v8": "lib/v8",
+  "crypto": "lib/crypto",
+  "wasi": "lib/wasi",
+  "url": "lib/url",
+  "tls": "lib/tls",
+  "fs": "lib/fs",
+  "async_hooks": "lib/async_hooks",
+  "process": "lib/process",
+  "http": "lib/http",
+  "buffer": "lib/buffer"
+ }
+}

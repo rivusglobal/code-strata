@@ -95,10 +95,8 @@ def main(argv: list[str] | None = None) -> None:
                 scan, _ = _scan(root, cfg, args.lang)
             data = core.build_data(scan, cfg)
             args.out.write_text(core.render(data, cfg), encoding="utf-8")
-            print(
-                f"build: {len(data['nodes'])} boxes, {data['tot']} cross-layer imports, "
-                f"{data['viol']} break the rules -> {args.out}"
-            )
+            tail = "map, no rules" if cfg.map else f"{data['viol']} break the rules"
+            print(f"build: {len(data['nodes'])} boxes, {data['tot']} cross-layer imports, {tail} -> {args.out}")
             for s, t, n in data["W"][:5]:
                 print(f"  {s} -> {t}: {n}")
             for a, b, n, ex in data["worst"]:

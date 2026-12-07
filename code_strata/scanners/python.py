@@ -60,7 +60,7 @@ def scan(root: Path, exclude: list[str], roots: list[str], aliases: dict[str, st
     for module in sorted(files):
         edges: set[str] = set()
         for path in files[module]:
-            tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+            tree = ast.parse(path.read_text(encoding="utf-8-sig"), filename=str(path))
             package = module if path.name == "__init__.py" else module.rpartition(".")[0]
             for base, names in _imports(tree, package):
                 if base and base.split(".")[0] not in tops:

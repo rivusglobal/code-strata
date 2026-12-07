@@ -1,5 +1,5 @@
 // Stills of the built pages: README images, the gallery figures, the per-example figure.png, the launch PNGs and the social card art.
-// usage: node tools/shots.mjs [readme|stills|launch|gallery|social|all]   (needs Chrome, cwebp, pngquant; run tools/build_site.py first)
+// usage: node tools/shots.mjs [readme|stills|launch|gallery [dir...]|social|all]   (needs Chrome, cwebp, pngquant; run tools/build_site.py first)
 // LAUNCH_DIR overrides where the launch PNGs go (default ~/.orca/bots/opensource-manager/launch-images).
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, mkdirSync, readFileSync, statSync, writeFileSync, renameSync } from "node:fs";
@@ -14,7 +14,7 @@ const tmp = mkdtempSync(join(tmpdir(), "shots-"));
 const what = process.argv[2] || "all";
 const page = dir => join(root, "docs/demo", dir, "index.html");
 
-const FREE = `.hero{height:auto!important;max-height:none!important;min-height:0!important}.fig{flex:none!important}.cue{display:none!important}`;
+const FREE = `.hero{height:auto!important;max-height:none!important;min-height:0!important}.fig{flex:none!important}.cue,.about{display:none!important}`;
 // the 1280x720 still: title and rule on the left, the figure on the right
 const WIDE = FREE + `.top,.doc>*:not(section):not(.sub),.doc>section~section,#edited,.zoom,.read{display:none!important}
 .page{padding:28px 40px}.hero,.doc{display:contents!important}#app{display:grid;grid-template-columns:480px 1fr;gap:0 40px;align-items:start;align-content:start}
@@ -25,7 +25,7 @@ const WIDE = FREE + `.top,.doc>*:not(section):not(.sub),.doc>section~section,#ed
 const square = h => FREE + `.top,.doc,.zoom,.read{display:none!important}
 .page{padding:16px 20px}h1{margin:0 0 8px;font-size:26px}.fig{height:${h}px}`;
 // the figure alone, for the gallery and the social card
-const BARE = `.top,h1,.doc,.cue,.zoom,.read{display:none!important}.page{padding:0}.hero{height:100vh!important;max-height:none!important;min-height:0!important}`;
+const BARE = `.top,h1,.about,.doc,.cue,.zoom,.read{display:none!important}.page{padding:0}.hero{height:100vh!important;max-height:none!important;min-height:0!important}`;
 
 const c = await launch({ width: 1280, height: 720 });
 async function open(file, width, height, dsf, css = "") {
@@ -71,7 +71,7 @@ if (what === "readme" || what === "all") {
   webp(await shot("posthog-list", { x: 0, y: l.y - 60, width: 390, height: 520 }), join(img, "posthog-list.webp"));
 }
 if (what === "stills" || what === "all") {
-  for (const p of site) {
+  for (const p of site.filter(p => p.tag !== "map")) {
     await open(page(p.dir), 1280, 720, 1, WIDE);
     png(await shot(`${p.dir}-figure`), join(root, "examples", p.example, "figure.png"), 150);
   }
@@ -86,9 +86,9 @@ if (what === "launch" || what === "all") {
 }
 if (what === "gallery" || what === "all") {
   mkdirSync(join(img, "fig"), { recursive: true });
-  for (const p of site) {
-    await open(page(p.dir), 720, 540, 1.75, BARE);
-    webp(await shot(`${p.dir}-gallery`), join(img, "fig", `${p.dir}.webp`), 72);
+  for (const p of site.filter(p => !process.argv[3] || process.argv.slice(3).includes(p.dir))) {
+    await open(page(p.dir), 720, 540, p.tag === "map" ? 1.25 : 1.75, BARE); // maps: smaller files
+    webp(await shot(`${p.dir}-gallery`), join(img, "fig", `${p.dir}.webp`), p.tag === "map" ? 62 : 72);
   }
 }
 if (what === "social" || what === "all") {

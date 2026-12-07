@@ -17,7 +17,7 @@ from . import ScanResult, iter_files
 SUFFIXES = (".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".mts", ".cts")
 TS_FOR_JS = {".js": (".ts", ".tsx"), ".jsx": (".tsx",), ".mjs": (".mts",), ".cjs": (".cts",)}
 SPEC = re.compile(
-    r"""(?:\bimport\s+(?:[^'"()]*?\bfrom\s*)?|\bexport\s+[^'"()]*?\bfrom\s*|\brequire\s*\(\s*|\bimport\s*\(\s*)(['"])([^'"\n]+)\1"""
+    r"""(?:(?<!@)\bimport\s+(?:[^'"()]*?\bfrom\s*)?|\bexport\s+[^'"()]*?\bfrom\s*|\brequire\s*\(\s*|\bimport\s*\(\s*)(['"])([^'"\n]+)\1"""
 )
 BLOCK = re.compile(r"/\*.*?\*/", re.S)
 LINE = re.compile(r"^\s*//.*$", re.M)
@@ -84,13 +84,15 @@ def scan(root: Path, exclude: list[str], roots: list[str], aliases: dict[str, st
     for path, module in sorted(by_path.items(), key=lambda kv: kv[1]):
         edges: set[str] = set()
         for spec in specifiers(path.read_text(encoding="utf-8", errors="replace")):
-            alias = next((a for a in sorted(aliases, key=len, reverse=True) if spec.startswith(a)), None)
+            # a bare package name as alias ("react") matches itself and "react/x", not "react-dom"
+            alias = next((a for a in sorted(aliases, key=len, reverse=True)
+                          if spec.startswith(a) and (not a[-1].isalnum() or spec[len(a):][:1] in ("", "/"))), None)
             if spec.startswith("."):
                 target = (path.parent / spec).resolve()
             elif spec in exact:
                 target = (root / exact[spec]).resolve()
             elif alias:
-                target = (root / aliases[alias] / spec[len(alias) :]).resolve()
+                target = (root / aliases[alias] / spec[len(alias) :].lstrip("/")).resolve()
             else:
                 result.external += 1
                 continue
