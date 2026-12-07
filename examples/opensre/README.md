@@ -4,7 +4,7 @@
 `804081b3dd58c423b07299e0cf43d6f6096f53fb` (2,307 Python modules in its seven first-party packages, tests excluded). OpenSRE is
 Apache-2.0 licensed; nothing of its source is copied here, only module names and the import graph between them.
 
-![Rings view for OpenSRE: surfaces and gateway on top, tools and integrations below, core and infrastructure under them and config at the bottom, the 23 imports that cross a tier rule in lime](rings-dark.png)
+![Figure for OpenSRE: the 23 import lines that break the layer rule, drawn as red curves between the layers](figure.png)
 
 ## The rule
 

@@ -4,7 +4,7 @@
 `732204be41f30e5de626a63e516464d89eaff49c` (881 Python modules: `airflow-core/src` and `task-sdk/src`, tests and example Dags excluded).
 Airflow is Apache-2.0 licensed; nothing of its source is copied here, only module names and the import graph between them.
 
-![Rings view for Airflow: core on top, the Task SDK below, the 149 imports between them in lime](rings-dark.png)
+![Figure for Apache Airflow: the 149 import lines that break the layer rule, drawn as red curves between the layers](figure.png)
 
 ## The rule
 

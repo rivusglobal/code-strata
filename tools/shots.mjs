@@ -1,97 +1,91 @@
-// README images: phone-sized crops (390 CSS px at 2x, so text stays legible) of the real PostHog and PyTorch pages, plus the try-it GIF.
-// usage: PYTHON=python3.13 node tools/shots.mjs   (writes docs/img; needs Python 3.11+, node >= 22, Chrome, cwebp, ffmpeg)
+// Stills of the built pages: README images, the per-example figure.png, the launch PNGs and the social card art.
+// usage: node tools/shots.mjs [readme|stills|launch|social|all]   (needs Chrome, cwebp, pngquant; run tools/build_site.py first)
+// LAUNCH_DIR overrides where the launch PNGs go (default ~/.orca/bots/opensource-manager/launch-images).
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, rmSync, statSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { mkdtempSync, mkdirSync, readFileSync, statSync, writeFileSync, renameSync } from "node:fs";
+import { homedir, tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { launch, sleep } from "./cdp.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), ".."), img = join(root, "docs/img");
+const site = JSON.parse(readFileSync(join(root, "docs/site.json"), "utf8"));
 const tmp = mkdtempSync(join(tmpdir(), "shots-"));
-const run = args => execFileSync(process.env.PYTHON || "python3", ["-m", "code_strata", ...args], { cwd: root, encoding: "utf8" });
-const buildArgs = p => ["build", ".", "--config", `examples/${p}/layers.json`, "--modules", `examples/${p}/modules.json`];
-const logs = {};
-for (const p of ["posthog", "pytorch"]) logs[p] = run([...buildArgs(p), "--out", join(tmp, `${p}.html`)]);
+const what = process.argv[2] || "all";
+const page = dir => join(root, "docs/demo", dir, "index.html");
 
-const c = await launch({ width: 390, height: 390 });
-async function open(file, width, height) {
-  await c.send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 2, mobile: false });
+// the 1280x720 still: title and rule on the left, the figure on the right
+const WIDE = `.top,footer,#app>section:not(:first-of-type):not(#figsec),#figcap,#figsec>h2,#edited{display:none!important}
+.page{max-width:none;padding:28px 40px}#app{display:grid;grid-template-columns:480px 1fr;gap:0 40px;align-items:start}
+#app>h1{grid-column:1;margin:0 0 12px;font-size:34px}#app>.sub{grid-column:1}
+#app>section:first-of-type{display:block;grid-column:1;margin-top:8px;border:0;padding:0}#app>section:first-of-type .side{display:none}
+#app>#figsec{display:block;grid-column:2;grid-row:1/span 6;border:0;margin:0;padding:0}.row{display:block}`;
+// the square still for the README: title above the figure
+const SQUARE = `.top,#app>*:not(h1):not(#figsec),#figcap,#figsec>h2{display:none!important}
+.fig .x{display:none}.fig .lab{font-size:22px}.fig .lab .num{font-size:18px}.fig .lay{font-size:19px}
+.page{padding:16px 20px}#app>h1{margin:0 0 8px;font-size:26px}#app>#figsec{display:block;border:0;margin:0;padding:0}.row{display:block}`;
+
+const c = await launch({ width: 1280, height: 720 });
+async function open(file, width, height, dsf, css = "") {
+  await c.send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: dsf, mobile: width < 600 });
   await c.send("Page.navigate", { url: pathToFileURL(file).href });
-  await sleep(1500);
+  await sleep(1200);
+  if (css) await c.ev(`(() => { const s = document.createElement("style"); s.textContent = ${JSON.stringify(css)}; document.head.appendChild(s); })()`);
+  await sleep(200);
 }
-async function png(name) {
-  const r = await c.send("Page.captureScreenshot", { format: "png" });
+async function shot(name, clip) {
+  const r = await c.send("Page.captureScreenshot", { format: "png", captureBeyondViewport: !!clip, ...(clip ? { clip: { ...clip, scale: 1 } } : {}) });
   const f = join(tmp, `${name}.png`);
   writeFileSync(f, Buffer.from(r.result.data, "base64"));
   return f;
 }
-function webp(from, name) {
-  const to = join(img, `${name}.webp`);
-  execFileSync("cwebp", ["-quiet", "-q", "82", "-m", "6", "-sharp_yuv", from, "-o", to]);
-  console.log(name, statSync(to).size);
+const box = sel => c.ev(`(() => { const r = document.querySelector(${JSON.stringify(sel)}).getBoundingClientRect(); return { x: r.left, y: r.top + scrollY, width: r.width, height: r.height }; })()`);
+function webp(from, to, q = 82) {
+  execFileSync("cwebp", ["-quiet", "-q", String(q), "-m", "6", from, "-o", to]);
+  const kb = statSync(to).size / 1000;
+  if (kb > 150) throw new Error(`${to} is ${kb} KB, over the 150 KB README limit`);
+  console.log(to.replace(root + "/", ""), `${kb.toFixed(0)} KB`);
 }
-// run js inside one tab of the built page, with that tab filling the window
-const inTab = (tab, js) => c.ev(`(() => {
-  const f = document.getElementById("${tab}");
-  f.classList.add("on"); f.style.cssText = "position:fixed;inset:0;width:100%;height:100%;z-index:9";
-  return f.contentWindow.eval(${JSON.stringify(js)});
-})()`);
-const style = css => `document.head.insertAdjacentHTML("beforeend", ${JSON.stringify(`<style>${css}</style>`)});`;
-
-// the rings view: same drawing as the page, with the layer names enlarged and the per-dot labels left out
-async function rings(project, title, caption, name) {
-  await open(join(tmp, `${project}.html`), 390, 390);
-  await inTab("rings", style(`.dock,.hint,.row,.key,aside{display:none!important}.hud{left:18px!important;top:14px!important;width:354px!important}
-    h1{font-size:22px!important;color:var(--ink)!important;margin:0!important}.big{font-size:72px!important;line-height:1!important}.sub{font-size:17px!important;line-height:1.3!important;margin:2px 0!important;color:var(--ink)!important}`) + `
-    document.querySelector("h1").textContent = ${JSON.stringify(title)};
-    document.getElementById("sub").textContent = ${JSON.stringify(caption)};
-    const set = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, "font").set;
-    Object.defineProperty(ctx, "font", { set(v) { set.call(ctx, v.includes("Instrument") ? v.replace("12px", "17px") : v); } });
-    const text = ctx.fillText.bind(ctx);
-    ctx.fillText = (s, x, y) => { if (ORDER.includes(s)) text(s, Math.min(x, W - ctx.measureText(s).width - 8), y); };
-    spin = false; yaw = .5; pitch = .3; CX = W * .41; CY = H * .7; k = Math.min(W * .3, H * .5 / ((ORDER.length - 1) * sepK + .6)) / RMAX;`);
-  await sleep(4500);
-  webp(await png(name), name);
+function png(from, to, limit) {
+  execFileSync("pngquant", ["--quality", "70-95", "--force", "--output", to, from]);
+  const kb = statSync(to).size / 1000;
+  if (kb > limit) throw new Error(`${to} is ${kb} KB, over ${limit} KB`);
+  console.log(to.replace(/^.*\/(examples|launch-images|docs|tools)/, "$1"), `${kb.toFixed(0)} KB`);
 }
-await rings("posthog", "PostHog", "imports go from core into product internals, around the facade", "posthog-580");
-await rings("pytorch", "PyTorch torch._inductor", "imports go from the runtime back into the compiler", "pytorch-31");
 
-// the first step of "Trace breaks": the page's own panel naming one break and its import lines
-await open(join(tmp, "posthog.html"), 390, 400);
-await inTab("rings", style(`.hud,.dock,.hint,#banner,aside h3:last-child{display:none!important}
-  aside{inset:0!important;width:auto!important;max-height:none!important;border:0!important;padding:18px!important;background:var(--bg)!important}
-  aside h3{font-size:16px!important;margin:0 0 12px!important}aside h2{font-size:22px!important}aside h2+div,aside p{font-size:17px!important}aside li{font-size:14px!important;padding:5px 0!important}aside li:nth-child(n+3){display:none}`) + `
-  startTrace(); clearInterval(traceT);`);
-await sleep(600);
-webp(await png("posthog-trace"), "posthog-trace");
-
-// the rules matrix, on PostHog's four layers
-await open(join(tmp, "posthog.html"), 390, 400);
-await inTab("rings", style(`.hud,.dock,.hint,aside{display:none!important}#rules .box{width:100vw!important;max-height:none!important;height:100%;border:0!important;padding:18px 12px!important;box-sizing:border-box}
-  #rules p,#rules textarea,#rules .acts,#rules .msg{display:none!important}#rules h2{font-size:22px!important;margin-bottom:10px!important}
-  #rules th{font-size:13px!important;padding:6px 3px!important}#rules td button{font:600 14px var(--mono)!important;padding:16px 0!important;white-space:nowrap}#rules .tot{font-size:17px!important}`) + `
-  document.getElementById("rulesBtn").click();`);
-await sleep(900);
-webp(await png("posthog-rules"), "posthog-rules");
-
-// try-it: the real build command and its real output on the checked-in PyTorch graph, then the picture it produces
-const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const shown = logs.pytorch.split("\n").slice(0, 3).join("\n").replace(/-> \/.*$/m, "-> strata.html").replace(/ {2}\(x\d+ between.*$/gm, "").replace("e.g. ", "e.g.\n  ").replace(" -> torch._inductor.cache_key", "\n  -> torch._inductor.cache_key");
-const cmd = "$ cd code-strata\n$ python3 -m code_strata build . \\\n  --config examples/pytorch/layers.json \\\n  --modules examples/pytorch/modules.json";
-const frames = [];
-for (const [i, out] of ["", shown].entries()) {
-  const f = join(tmp, `term${i}.html`);
-  writeFileSync(f, `<meta charset="utf-8"><body style="margin:0;padding:18px 14px;background:#0C0D0F;color:#E9E9E6;font:14px/1.6 Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere">${esc(cmd)}\n\n${esc(out).replace(/31 break the rules/, '<b style="color:#FF6B6B">31 break the rules</b>')}`);
-  await open(f, 390, 390);
-  frames.push(await png(`term${i}`));
+if (what === "readme" || what === "all") {
+  await open(page("posthog"), 640, 640, 2, SQUARE);
+  const b = await box("#figsec");
+  webp(await shot("posthog-580", { x: 0, y: 0, width: 640, height: Math.ceil(b.y + b.height + 16) }), join(img, "posthog-580.webp"));
+  await open(page("pytorch"), 640, 640, 2, SQUARE);
+  const p = await box("#figsec");
+  webp(await shot("pytorch-31", { x: 0, y: 0, width: 640, height: Math.ceil(p.y + p.height + 16) }), join(img, "pytorch-31.webp"));
+  await open(page("posthog"), 390, 800, 2);
+  const m = await box("#mx");
+  webp(await shot("posthog-rules", { x: 0, y: m.y - 70, width: 390, height: m.height + 120 }), join(img, "posthog-rules.webp"));
+  await c.ev(`document.querySelector('.chord').dispatchEvent(new MouseEvent('click', {bubbles: true}))`);
+  await sleep(200);
+  const l = await box("#chip");
+  webp(await shot("posthog-list", { x: 0, y: l.y - 60, width: 390, height: 520 }), join(img, "posthog-list.webp"));
+}
+if (what === "stills" || what === "all") {
+  for (const p of site) {
+    await open(page(p.dir), 1280, 720, 1, WIDE);
+    png(await shot(`${p.dir}-figure`), join(root, "examples", p.example, "figure.png"), 150);
+  }
+}
+if (what === "launch" || what === "all") {
+  const out = process.env.LAUNCH_DIR || join(homedir(), ".orca/bots/opensource-manager/launch-images");
+  mkdirSync(out, { recursive: true });
+  for (const d of ["ray", "airflow", "univer", "saleor", "pytorch", "posthog"]) {
+    await open(page(d), 1280, 720, 1, WIDE);
+    png(await shot(`${d}-launch`), join(out, `${d}-figure-1280x720.png`), 300);
+  }
+}
+if (what === "social" || what === "all") {
+  await open(page("posthog"), 700, 640, 1, `.top,#app>*:not(#figsec),#figcap,#figsec>h2{display:none!important}.page{padding:0}#app>#figsec{display:block;border:0;margin:0;padding:0}.row{display:block}`);
+  const b = await box("#figsec");
+  renameSync(await shot("social-figure", { x: 0, y: 0, width: 700, height: Math.ceil(b.height) }), join(root, "tools/social-posthog.png"));
+  console.log("tools/social-posthog.png");
 }
 c.close();
-const last = join(tmp, "last.png");
-execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-i", join(tmp, "pytorch-31.png"), last]);
-const list = join(tmp, "list.txt");
-writeFileSync(list, [[frames[0], 2], [frames[1], 5], [last, 5], [last, 0.1]].map(([f, d]) => `file '${f}'\nduration ${d}`).join("\n"));
-execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", list,
-  "-vf", "scale=600:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128[p];[b][p]paletteuse=dither=none", "-fps_mode", "vfr", join(img, "try-pytorch.gif")]);
-console.log("try-pytorch.gif", statSync(join(img, "try-pytorch.gif")).size);
-rmSync(tmp, { recursive: true, force: true });

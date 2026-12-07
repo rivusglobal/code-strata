@@ -4,7 +4,7 @@
 `0ec245c90fbcefb733e82a56cb2c6f6fab311546` (344 Python modules of `sklearn`, tests and benchmarks excluded). scikit-learn is BSD-3-licensed; nothing of its
 source is copied here, only module names and the import graph between them.
 
-![Rings view for scikit-learn: three layers, the 14 imports that go up in lime](rings-dark.png)
+![Figure for scikit-learn: the 14 import lines that break the layer rule, drawn as red curves between the layers](figure.png)
 
 ## The rule
 

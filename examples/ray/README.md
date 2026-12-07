@@ -4,7 +4,7 @@
 `8ac9c86ee5dc101bb73844675381fa28e15e6e5b` (2,270 Python modules under `python/`, tests and examples excluded). Ray is Apache-2.0
 licensed; nothing of its source is copied here, only module names and the import graph between them.
 
-![Rings view for Ray: the five libraries on top, Ray core in the middle, ray._private at the bottom, the 67 imports from the libraries into ray._private in lime](rings-dark.png)
+![Figure for Ray: the 67 import lines that break the layer rule, drawn as red curves between the layers](figure.png)
 
 ## The rule
 

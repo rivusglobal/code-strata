@@ -4,7 +4,7 @@
 `3edbb071473066bd8a4e1203135fd6d7febd1bca` (3,139 Python modules of the shipped packages, tests, scripts, docs and skills excluded).
 Hermes Agent is MIT licensed; nothing of its source is copied here, only module names and the import graph between them.
 
-![Rings view for Hermes Agent: bundled plugin modules on top, the published plugin API in the middle, the rest of core at the bottom, the 260 crossings in lime](rings-dark.png)
+![Figure for Hermes Agent: the 260 import lines that break the layer rule, drawn as red curves between the layers](figure.png)
 
 ## The rule
 
