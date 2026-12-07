@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>code-strata: layer breaks in 18 open-source projects</title>
+<meta name="description" content="">
+<style>
+@font-face{font-family:"Instrument Sans";font-weight:400;src:url(../fonts/instrument-sans-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instrument Sans";font-weight:600;src:url(../fonts/instrument-sans-latin-600-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;src:url(../fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"IBM Plex Mono";font-weight:500;src:url(../fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2");font-display:swap}
+
+:root{--ink:#1b1a17;--mute:#6a665c;--paper:#f5f2ea;--rule:#d6d1c4;--accent:#00b8d9;--link:#1b1a17;--break:#b42318;color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif}
+a{color:var(--link);text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
+.serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+.mono,.num{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:76rem;margin:0 auto;padding:0 16px}
+.mast{border-top:4px solid var(--accent);padding:12px 0;display:flex;gap:16px;align-items:center;border-bottom:1px solid var(--ink);font-size:14px}
+.mast img{width:22px;height:22px;display:block}
+.mast b{font-weight:600;margin-right:auto}
+.mast a{color:var(--mute);text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px}
+.lede{grid-column:1/9;padding:36px 0 28px}
+h1{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:700;font-size:clamp(28px,4vw,44px);line-height:1.12;margin:0 0 14px;letter-spacing:-.01em}
+.dek{font-size:17px;color:var(--mute);margin:0;max-width:38rem}
+.rail{grid-column:1/4;border-top:1px solid var(--ink);padding-top:10px;font-size:13px;color:var(--mute)}
+.rail h2,.main h2{font-size:12px;font-weight:600;margin:0 0 6px;color:var(--ink)}
+.main{grid-column:4/13;border-top:1px solid var(--ink);padding:10px 0 28px}
+.rail,.main{margin-top:0}
+.pull{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:clamp(19px,2.2vw,25px);line-height:1.38;margin:6px 0 10px;max-width:34em}
+.cite{font-size:14px;color:var(--mute);margin:0 0 6px}
+.cite code{font:13px "IBM Plex Mono",monospace;color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0 24px;margin:6px 0 0}
+.facts div{border-top:1px solid var(--rule);padding:6px 0 0}
+.facts b{display:block;font:500 22px/1.2 "IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
+.facts b.r{color:var(--break)}
+.facts span{font-size:13px;color:var(--mute);display:block}
+.fig{display:block;width:100%;max-width:520px;height:auto;font-family:"Instrument Sans",sans-serif}
+.fig .lab{font-size:12.5px;fill:var(--ink)}
+.fig .lab .num{fill:var(--mute);font-size:11.5px}
+.fig .lay{font-size:11.5px;font-weight:600;fill:var(--ink)}
+.fig .lay.dim{fill:var(--mute);font-weight:400}
+.figrow{display:grid;grid-template-columns:minmax(0,520px) 1fr;gap:28px;align-items:start}
+.note{font-size:14px;color:var(--mute)}.note p{margin:0 0 .8em}
+table{border-collapse:collapse;width:100%;font-size:14px;max-width:34rem}
+th{text-align:right;font-weight:400;color:var(--mute);padding:3px 8px;border-bottom:1px solid var(--ink);font-size:13px}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+td{padding:5px 8px;border-bottom:1px solid var(--rule);text-align:right}
+td.n{font:13px "IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
+td.brk{background:var(--break);color:#fff;font-weight:500}
+td.same{color:#a29d90}td.zero{color:#a29d90}
+.lst{margin:0;padding:0;list-style:none;font-size:14px}
+.lst li{display:grid;grid-template-columns:11rem 3ch 1fr;gap:0 10px;align-items:center;padding:3px 0;border-bottom:1px solid var(--rule)}
+.lst .num{text-align:right;font-size:13px}
+.lst i{display:block;max-width:100%;height:8px;background:var(--break)}
+.half{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+.imp{font:12.5px/1.45 "IBM Plex Mono",monospace}
+.imp div{padding:3px 0;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+.imp div em{font-style:normal;color:var(--mute)}
+details summary{cursor:pointer;margin-top:10px;font-size:14px}
+.cmd{font:13px/1.5 "IBM Plex Mono",monospace;background:#ebe7da;padding:8px 12px;overflow-x:auto;white-space:pre;margin:0 0 6px}
+footer{grid-column:4/13;font-size:13px;color:var(--mute);padding:16px 0 56px;border-top:1px solid var(--ink)}
+.ent{display:grid;grid-template-columns:1fr 6ch;gap:0 16px;padding:12px 0 10px;border-bottom:1px solid var(--rule)}
+.ent h3{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:22px;margin:0;line-height:1.2}
+.ent h3 a{text-decoration:none}.ent h3 a:hover{text-decoration:underline}
+.ent .c{font:500 20px "IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;text-align:right;color:var(--break)}
+.ent p{margin:3px 0 0;font-size:15px}
+.ent .m{font-size:12.5px;color:var(--mute);margin-top:3px}
+.ent .bl{grid-column:1/-1;height:5px;background:var(--break);margin-top:8px}
+@media(max-width:900px){
+ .lede,.rail,.main,footer{grid-column:1/-1}.rail{margin-top:0}.facts{grid-template-columns:1fr 1fr}.figrow{grid-template-columns:1fr}.half{grid-template-columns:1fr}
+}
+@media(max-width:640px){.lst li{grid-template-columns:8.5rem 3ch 1fr}}
+
+</style>
+</head>
+<body>
+<div class="wrap"><div class="mast"><img src="../../img/rivus-logo.svg" alt=""><b>code-strata</b><a href="index.html">Projects</a><a href="posthog.html">PostHog</a><a href="https://github.com/rivusglobal/code-strata">Source</a></div></div>
+<div class="wrap"><div class="grid">
+<div class="lede"><h1>Where 18 open-source projects break their own layer rules</h1>
+<p class="dek">code-strata checks a codebase against the layers you write down. It scans imports (Python, JavaScript/TypeScript, Go) and lists each one that crosses a rule. Every project here was scanned at a fixed commit.</p></div>
+<div class="rail"><h2>Install</h2><div class="cmd">/plugin marketplace add rivusglobal/code-strata
+/plugin install code-strata@rivusglobal</div>
+<p style="margin-top:14px"><span class="mono">56,039</span> modules,<br><span class="mono">1,680</span> breaking imports.<br>Bars share one scale.</p></div>
+<div class="main"><h2>By number of breaking imports</h2><div class="ent"><h3><a href="posthog.html">PostHog</a></h3><div class="c">580</div><p style="grid-column:1/-1">core reaches a product only through its facade</p><div class="m" style="grid-column:1/-1">stated by the project · <span class="mono">products/architecture.md</span> · 17,657 modules · <a href="https://github.com/PostHog/posthog/commit/f03d255" class="mono">f03d255</a></div><div class="bl" style="width:100.0%"></div></div><div class="ent"><h3><a href="../../demo/hermes-agent/index.html">Hermes Agent</a></h3><div class="c">260</div><p style="grid-column:1/-1">core never imports a specific bundled plugin, and plugins use only the published plugin API</p><div class="m" style="grid-column:1/-1">stated by the project · <span class="mono">AGENTS.md</span> · 3,139 modules · <a href="https://github.com/NousResearch/hermes-agent/commit/3edbb07" class="mono">3edbb07</a></div><div class="bl" style="width:44.8%"></div></div><div class="ent"><h3><a href="../../demo/airflow/index.html">Apache Airflow</a></h3><div class="c">149</div><p style="grid-column:1/-1">core and the Task SDK may not import each other, in either direction</p><div class="m" style="grid-column:1/-1">stated by the project · <span class="mono">CI import checks</span> · 881 modules · <a href="https://github.com/apache/airflow/commit/732204b" class="mono">732204b</a></div><div class="bl" style="width:25.7%"></div></div><div class="ent"><h3><a href="../../demo/univer/index.html">Univer</a></h3><div class="c">116</div><p style="grid-column:1/-1">commands → services → models → common: each folder imports only the folders below it</p><div class="m" style="grid-column:1/-1">stated by the project · <span class="mono">CONTRIBUTING.md</span> · 5,046 modules · <a href="https://github.com/dream-num/univer/commit/c15a0c5" class="mono">c15a0c5</a></div><div class="bl" style="width:20.0%"></div></div><div class="ent"><h3><a href="../../demo/saleor/index.html">Saleor</a></h3><div class="c">73</div><p style="grid-column:1/-1">non-GraphQL code never imports from the graphql layer</p><div class="m" style="grid-column:1/-1">stated by the project · <span class="mono">AGENTS.md</span> · 2,628 modules · <a href="https://github.com/saleor/saleor/commit/d2f08ad" class="mono">d2f08ad</a></div><div class="bl" style="width:12.6%"></div></div><div class="ent"><h3><a href="../../demo/ray/index.html">Ray</a></h3><div class="c">67</div><p style="grid-column:1/-1">the five libraries should not depend on ray._private</p><div class="m" style="grid-column:1/-1">stated by the project · <span class="mono">python/ray/_common/README.md</span> · 2,270 modules · <a href="https://github.com/ray-project/ray/commit/8ac9c86" class="mono">8ac9c86</a></div><div class="bl" style="width:11.6%"></div></div><div class="ent"><h3><a href="../../demo/django/index.html">Django</a></h3><div class="c">63</div><p style="grid-column:1/-1">eight bands, entry points first: tooling → contrib apps → web → rendering → http → data → core services → foundation</p><div class="m" style="grid-column:1/-1">our reading · <span class="mono">folder structure</span> · 739 modules · <a href="https://github.com/django/django/commit/7028aa6" class="mono">7028aa6</a></div><div class="bl" style="width:10.9%"></div></div><div class="ent"><h3><a href="../../demo/excalidraw/index.html">Excalidraw</a></h3><div class="c">52</div><p style="grid-column:1/-1">imports run down: app → excalidraw → element → math → common</p><div class="m" style="grid-column:1/-1">our reading · <span class="mono">package.json</span> · 513 modules · <a href="https://github.com/excalidraw/excalidraw/commit/4a12eff" class="mono">4a12eff</a></div><div class="bl" style="width:9.0%"></div></div><div class="ent"><h3><a href="../../demo/gitea/index.html">Gitea</a></h3><div class="c">50</div><p style="grid-column:1/-1">dependencies flow one way: cmd → routers → services → models → modules</p><div class="m" style="grid-column:1/-1">stated by the project · <span class="mono">docs/guidelines-backend.md</span> · 364 modules · <a href="https://github.com/go-gitea/gitea/commit/3ad403d" class="mono">3ad403d</a></div><div class="bl" style="width:8.6%"></div></div><div class="ent"><h3><a href="../../demo/langflow/index.html">Langflow</a></h3><div class="c">49</div><p style="grid-column:1/-1">lfx must not import langflow.*; existing upward imports are known violations</p><div class="m" style="grid-column:1/-1">stated by the project · <span class="mono">docs/agents/ARCHITECTURE.md</span> · 2,303 modules · <a href="https://github.com/langflow-ai/langflow/commit/3863c7f" class="mono">3863c7f</a></div><div class="bl" style="width:8.4%"></div></div><div class="ent"><h3><a href="../../demo/home-assistant/index.html">Home Assistant</a></h3><div class="c">48</div><p style="grid-column:1/-1">integrations depend on the framework, never the other way</p><div class="m" style="grid-column:1/-1">our reading · <span class="mono">framework vs integrations</span> · 11,220 modules · <a href="https://github.com/home-assistant/core/commit/384b405" class="mono">384b405</a></div><div class="bl" style="width:8.3%"></div></div><div class="ent"><h3><a href="../../demo/ragflow/index.html">RAGFlow</a></h3><div class="c">40</div><p style="grid-column:1/-1">shared web layers (components, hooks, services, utils) must not import from pages</p><div class="m" style="grid-column:1/-1">stated by the project · <span class="mono">web/AGENTS.md</span> · 1,542 modules · <a href="https://github.com/infiniflow/ragflow/commit/dd7018c" class="mono">dd7018c</a></div><div class="bl" style="width:6.9%"></div></div><div class="ent"><h3><a href="../../demo/superset/index.html">Apache Superset</a></h3><div class="c">34</div><p style="grid-column:1/-1">imports run down: api → commands → daos → models → utils</p><div class="m" style="grid-column:1/-1">our reading · <span class="mono">AGENTS.md</span> · 1,286 modules · <a href="https://github.com/apache/superset/commit/2954eeb" class="mono">2954eeb</a></div><div class="bl" style="width:5.9%"></div></div><div class="ent"><h3><a href="../../demo/pytorch/index.html">PyTorch</a></h3><div class="c">31</div><p style="grid-column:1/-1">the Inductor runtime may import torch, but not other files in torch._inductor</p><div class="m" style="grid-column:1/-1">stated by the project · <span class="mono">torch/_inductor/runtime/README.md</span> · 2,606 modules · <a href="https://github.com/pytorch/pytorch/commit/dda1c90" class="mono">dda1c90</a></div><div class="bl" style="width:5.3%"></div></div><div class="ent"><h3><a href="../../demo/diffusers/index.html">Diffusers</a></h3><div class="c">25</div><p style="grid-column:1/-1">modular pipeline blocks must not import the standard diffusers.pipelines.*</p><div class="m" style="grid-column:1/-1">stated by the project · <span class="mono">.ai/references/modular.md</span> · 1,170 modules · <a href="https://github.com/huggingface/diffusers/commit/facc812" class="mono">facc812</a></div><div class="bl" style="width:4.3%"></div></div><div class="ent"><h3><a href="../../demo/opensre/index.html">OpenSRE</a></h3><div class="c">23</div><p style="grid-column:1/-1">a lower package tier never imports a higher one; tools and integrations are peers</p><div class="m" style="grid-column:1/-1">stated by the project · <span class="mono">docs/ARCHITECTURE.md</span> · 2,307 modules · <a href="https://github.com/Tracer-Cloud/opensre/commit/804081b" class="mono">804081b</a></div><div class="bl" style="width:4.0%"></div></div><div class="ent"><h3><a href="../../demo/scikit-learn/index.html">scikit-learn</a></h3><div class="c">14</div><p style="grid-column:1/-1">shared helpers sit below sklearn.base, which sits below the estimator packages</p><div class="m" style="grid-column:1/-1">our reading · <span class="mono">shared helpers</span> · 344 modules · <a href="https://github.com/scikit-learn/scikit-learn/commit/0ec245c" class="mono">0ec245c</a></div><div class="bl" style="width:2.4%"></div></div><div class="ent"><h3><a href="../../demo/flask/index.html">Flask</a></h3><div class="c">6</div><p style="grid-column:1/-1">five bands, entry points first: facade → application → request handling → sansio core → support</p><div class="m" style="grid-column:1/-1">our reading · <span class="mono">module names</span> · 24 modules · <a href="https://github.com/pallets/flask/commit/49943b5" class="mono">49943b5</a></div><div class="bl" style="width:1.0%"></div></div></div>
+<footer>Each count is import lines, not components, and is for the maintainers to judge. Many breaks are deliberate: type-only imports, legacy exceptions. Not listed: <a href="../../sample/index.html">a synthetic sample repo</a>. Static mock, direction C.</footer>
+</div></div>
+</body>
+</html>

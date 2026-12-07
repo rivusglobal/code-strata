@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>code-strata: layer breaks in 18 open-source projects</title>
+<meta name="description" content="">
+<style>
+@font-face{font-family:"Instrument Sans";font-weight:400;src:url(../fonts/instrument-sans-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instrument Sans";font-weight:600;src:url(../fonts/instrument-sans-latin-600-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;src:url(../fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"IBM Plex Mono";font-weight:500;src:url(../fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2");font-display:swap}
+
+:root{--ink:#17191c;--mute:#5b626a;--rule:#d9dbde;--ring:#c9ccd0;--paper:#fff;--accent:#00b8d9;--link:#00677b;--break:#b42318;color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif}
+a{color:var(--link);text-underline-offset:2px}
+.page{max-width:66rem;margin:0 auto;padding:0 16px 64px}
+.top{display:flex;gap:20px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.top b{font-weight:600;color:var(--ink);margin-right:auto}
+.top a{color:var(--mute)}
+h1{font-size:clamp(24px,3.4vw,32px);line-height:1.2;font-weight:600;margin:40px 0 8px;max-width:30em;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 8px;max-width:40rem;font-size:15px}
+.num,td.n,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.row{display:grid;grid-template-columns:minmax(0,44rem) 15rem;gap:0 3rem;margin-top:36px;padding-top:12px;border-top:1px solid var(--rule)}
+.row>h2{grid-column:1/-1;font-size:15px;font-weight:600;margin:0 0 10px}
+.row>h2 span{color:var(--mute);font-weight:400;margin-right:.6em}
+.side{font-size:13px;color:var(--mute);line-height:1.45}
+.side p{margin:0 0 .8em}
+blockquote{margin:0;padding:0 0 0 16px;border-left:3px solid var(--accent);font-size:18px;line-height:1.5;max-width:36em}
+.cite{font-size:13px;color:var(--mute);margin:10px 0 0 19px}
+.cite code,code{font:13px "IBM Plex Mono",monospace}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font-weight:400;color:var(--mute);text-align:right;padding:4px 8px;border-bottom:1px solid var(--ink);font-size:13px}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+td{padding:5px 8px;border-bottom:1px solid var(--rule);text-align:right;vertical-align:baseline}
+td.n{font-size:13px}
+td.brk{color:var(--break);font-weight:500}
+td.same,td.zero{color:#9aa0a6}
+td.ok{color:var(--ink)}
+.facts td:first-child{color:var(--ink)}
+.facts td.n{font-size:14px}
+.facts .b{color:var(--break);font-weight:500}
+figure{margin:0}
+.fig{display:block;width:100%;height:auto;font-family:"Instrument Sans",sans-serif}
+.fig .lab{font-size:15.5px;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px}
+.fig .lab .num{fill:var(--mute);font-size:13px}
+.fig .lay{font-size:13.5px;fill:var(--mute);paint-order:stroke;stroke:#fff;stroke-width:4px}
+.bar{display:inline-block;height:6px;background:var(--break);vertical-align:middle;margin-right:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 2rem}
+.two td:first-child{white-space:nowrap}
+.imp{font:12.5px/1.45 "IBM Plex Mono",monospace;margin-top:14px}
+.imp div{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;padding:3px 0;border-top:1px solid var(--rule)}
+.imp span{overflow-wrap:anywhere}
+.imp span+span::before{content:"→ ";color:var(--mute)}
+details summary{cursor:pointer;color:var(--link);margin-top:12px;font-size:14px}
+ul.plain{margin:0;padding-left:1.1em;font-size:15px;max-width:40rem}ul.plain li{margin:.25em 0}
+.cmd{font:13px/1.5 "IBM Plex Mono",monospace;background:#f4f5f6;padding:10px 12px;overflow-x:auto;margin:8px 0;white-space:pre}
+footer{margin-top:48px;padding-top:12px;border-top:1px solid var(--rule);font-size:13px;color:var(--mute);max-width:44rem}
+.gal td.n:nth-child(2){white-space:nowrap}
+.gal td.proj{font-weight:600}
+.gal td.rule{text-align:left;color:var(--ink);min-width:16rem}
+.gal td.rule small{display:block;color:var(--mute);font-size:12.5px}
+.gal th.l{text-align:left}
+@media(max-width:900px){.row{grid-template-columns:minmax(0,1fr);gap:0}.side{margin-top:12px}.two{grid-template-columns:1fr}}
+@media(max-width:640px){
+ .fig .x{display:none}.fig .lab{font-size:22px}.fig .lab .num{font-size:18px}.fig .lay{font-size:19px}
+ .imp div{grid-template-columns:1fr}
+ .gal thead{display:none}
+ .gal,.gal tbody,.gal tr,.gal td{display:block;width:100%}
+ .gal tr{padding:10px 0;border-bottom:1px solid var(--rule)}
+ .gal td{border:0;padding:1px 0;text-align:left}
+ .gal td.rule{min-width:0}
+ .top{gap:14px;flex-wrap:wrap}
+}
+
+</style>
+</head>
+<body>
+<div class="page">
+<div class="top"><b>code-strata</b><a href="index.html">Projects</a><a href="posthog.html">PostHog</a><a href="https://github.com/rivusglobal/code-strata">Source</a></div>
+<h1>Imports that break the layer rules of 18 open-source projects</h1>
+<p class="sub">code-strata checks a codebase against its own layer rules. You write the layers in <code>layers.json</code>; it scans the imports (Python, JavaScript/TypeScript, Go) and lists each one that crosses a rule. Each project below was scanned at a fixed commit, and its page lists every breaking import.</p>
+<div class="cmd">/plugin marketplace add rivusglobal/code-strata
+/plugin install code-strata@rivusglobal</div>
+<p class="sub">56,039 modules scanned, 1,680 imports that break a rule. A count is for the maintainers to judge; it is not a verdict on the code.</p>
+<table class="gal" style="margin-top:28px"><thead><tr><th class="l">Project</th><th>Breaks</th><th class="l">Rule</th><th>Modules</th><th>Commit</th></tr></thead><tbody><tr><td class="proj"><a href="posthog.html">PostHog</a></td><td class="n"><span class="bar" style="width:48px"></span>580</td><td class="rule">core reaches a product only through its facade<small>Rule stated by the project: <span class="mono">products/architecture.md</span></small></td><td class="n">17,657</td><td class="n"><a href="https://github.com/PostHog/posthog/commit/f03d255">f03d255</a></td></tr><tr><td class="proj"><a href="../../demo/hermes-agent/index.html">Hermes Agent</a></td><td class="n"><span class="bar" style="width:22px"></span>260</td><td class="rule">core never imports a specific bundled plugin, and plugins use only the published plugin API<small>Rule stated by the project: <span class="mono">AGENTS.md</span></small></td><td class="n">3,139</td><td class="n"><a href="https://github.com/NousResearch/hermes-agent/commit/3edbb07">3edbb07</a></td></tr><tr><td class="proj"><a href="../../demo/airflow/index.html">Apache Airflow</a></td><td class="n"><span class="bar" style="width:12px"></span>149</td><td class="rule">core and the Task SDK may not import each other, in either direction<small>Rule stated by the project: <span class="mono">CI import checks</span></small></td><td class="n">881</td><td class="n"><a href="https://github.com/apache/airflow/commit/732204b">732204b</a></td></tr><tr><td class="proj"><a href="../../demo/univer/index.html">Univer</a></td><td class="n"><span class="bar" style="width:10px"></span>116</td><td class="rule">commands → services → models → common: each folder imports only the folders below it<small>Rule stated by the project: <span class="mono">CONTRIBUTING.md</span></small></td><td class="n">5,046</td><td class="n"><a href="https://github.com/dream-num/univer/commit/c15a0c5">c15a0c5</a></td></tr><tr><td class="proj"><a href="../../demo/saleor/index.html">Saleor</a></td><td class="n"><span class="bar" style="width:6px"></span>73</td><td class="rule">non-GraphQL code never imports from the graphql layer<small>Rule stated by the project: <span class="mono">AGENTS.md</span></small></td><td class="n">2,628</td><td class="n"><a href="https://github.com/saleor/saleor/commit/d2f08ad">d2f08ad</a></td></tr><tr><td class="proj"><a href="../../demo/ray/index.html">Ray</a></td><td class="n"><span class="bar" style="width:6px"></span>67</td><td class="rule">the five libraries should not depend on ray._private<small>Rule stated by the project: <span class="mono">python/ray/_common/README.md</span></small></td><td class="n">2,270</td><td class="n"><a href="https://github.com/ray-project/ray/commit/8ac9c86">8ac9c86</a></td></tr><tr><td class="proj"><a href="../../demo/django/index.html">Django</a></td><td class="n"><span class="bar" style="width:5px"></span>63</td><td class="rule">eight bands, entry points first: tooling → contrib apps → web → rendering → http → data → core services → foundation<small>Our reading of its folders: <span class="mono">folder structure</span></small></td><td class="n">739</td><td class="n"><a href="https://github.com/django/django/commit/7028aa6">7028aa6</a></td></tr><tr><td class="proj"><a href="../../demo/excalidraw/index.html">Excalidraw</a></td><td class="n"><span class="bar" style="width:4px"></span>52</td><td class="rule">imports run down: app → excalidraw → element → math → common<small>Our reading of its folders: <span class="mono">package.json</span></small></td><td class="n">513</td><td class="n"><a href="https://github.com/excalidraw/excalidraw/commit/4a12eff">4a12eff</a></td></tr><tr><td class="proj"><a href="../../demo/gitea/index.html">Gitea</a></td><td class="n"><span class="bar" style="width:4px"></span>50</td><td class="rule">dependencies flow one way: cmd → routers → services → models → modules<small>Rule stated by the project: <span class="mono">docs/guidelines-backend.md</span></small></td><td class="n">364</td><td class="n"><a href="https://github.com/go-gitea/gitea/commit/3ad403d">3ad403d</a></td></tr><tr><td class="proj"><a href="../../demo/langflow/index.html">Langflow</a></td><td class="n"><span class="bar" style="width:4px"></span>49</td><td class="rule">lfx must not import langflow.*; existing upward imports are known violations<small>Rule stated by the project: <span class="mono">docs/agents/ARCHITECTURE.md</span></small></td><td class="n">2,303</td><td class="n"><a href="https://github.com/langflow-ai/langflow/commit/3863c7f">3863c7f</a></td></tr><tr><td class="proj"><a href="../../demo/home-assistant/index.html">Home Assistant</a></td><td class="n"><span class="bar" style="width:4px"></span>48</td><td class="rule">integrations depend on the framework, never the other way<small>Our reading of its folders: <span class="mono">framework vs integrations</span></small></td><td class="n">11,220</td><td class="n"><a href="https://github.com/home-assistant/core/commit/384b405">384b405</a></td></tr><tr><td class="proj"><a href="../../demo/ragflow/index.html">RAGFlow</a></td><td class="n"><span class="bar" style="width:3px"></span>40</td><td class="rule">shared web layers (components, hooks, services, utils) must not import from pages<small>Rule stated by the project: <span class="mono">web/AGENTS.md</span></small></td><td class="n">1,542</td><td class="n"><a href="https://github.com/infiniflow/ragflow/commit/dd7018c">dd7018c</a></td></tr><tr><td class="proj"><a href="../../demo/superset/index.html">Apache Superset</a></td><td class="n"><span class="bar" style="width:3px"></span>34</td><td class="rule">imports run down: api → commands → daos → models → utils<small>Our reading of its folders: <span class="mono">AGENTS.md</span></small></td><td class="n">1,286</td><td class="n"><a href="https://github.com/apache/superset/commit/2954eeb">2954eeb</a></td></tr><tr><td class="proj"><a href="../../demo/pytorch/index.html">PyTorch</a></td><td class="n"><span class="bar" style="width:3px"></span>31</td><td class="rule">the Inductor runtime may import torch, but not other files in torch._inductor<small>Rule stated by the project: <span class="mono">torch/_inductor/runtime/README.md</span></small></td><td class="n">2,606</td><td class="n"><a href="https://github.com/pytorch/pytorch/commit/dda1c90">dda1c90</a></td></tr><tr><td class="proj"><a href="../../demo/diffusers/index.html">Diffusers</a></td><td class="n"><span class="bar" style="width:2px"></span>25</td><td class="rule">modular pipeline blocks must not import the standard diffusers.pipelines.*<small>Rule stated by the project: <span class="mono">.ai/references/modular.md</span></small></td><td class="n">1,170</td><td class="n"><a href="https://github.com/huggingface/diffusers/commit/facc812">facc812</a></td></tr><tr><td class="proj"><a href="../../demo/opensre/index.html">OpenSRE</a></td><td class="n"><span class="bar" style="width:2px"></span>23</td><td class="rule">a lower package tier never imports a higher one; tools and integrations are peers<small>Rule stated by the project: <span class="mono">docs/ARCHITECTURE.md</span></small></td><td class="n">2,307</td><td class="n"><a href="https://github.com/Tracer-Cloud/opensre/commit/804081b">804081b</a></td></tr><tr><td class="proj"><a href="../../demo/scikit-learn/index.html">scikit-learn</a></td><td class="n"><span class="bar" style="width:1px"></span>14</td><td class="rule">shared helpers sit below sklearn.base, which sits below the estimator packages<small>Our reading of its folders: <span class="mono">shared helpers</span></small></td><td class="n">344</td><td class="n"><a href="https://github.com/scikit-learn/scikit-learn/commit/0ec245c">0ec245c</a></td></tr><tr><td class="proj"><a href="../../demo/flask/index.html">Flask</a></td><td class="n"><span class="bar" style="width:1px"></span>6</td><td class="rule">five bands, entry points first: facade → application → request handling → sansio core → support<small>Our reading of its folders: <span class="mono">module names</span></small></td><td class="n">24</td><td class="n"><a href="https://github.com/pallets/flask/commit/49943b5">49943b5</a></td></tr></tbody></table>
+<footer>Each count is import lines, not components. Fixing one means moving the import behind an allowed layer, or allowing the pair in <code>layers.json</code>. Many breaks are deliberate: type-only imports, legacy exceptions. Not in this list: <a href="../../sample/index.html">a synthetic sample repo</a>. Static mock, direction A.</footer>
+</div>
+</body>
+</html>
