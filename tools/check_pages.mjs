@@ -1,5 +1,5 @@
-// Opens the gallery, the sample and every demo page at 1280 and 390 px; fails on a console error, horizontal scroll,
-// a wrong count, or a broken interaction.
+// Opens the gallery, the sample and every demo page at 1280x800, 390x844 and 1920x1080; fails on a console error, horizontal scroll,
+// a wrong count, a figure below the first screen, or a broken interaction.
 // usage: node tools/check_pages.mjs        (needs Chrome; counts come from docs/real-project-candidates.md, else from the "expected" field in docs/site.json)
 import { readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -18,8 +18,8 @@ const recorded = Object.fromEntries(site.map(p => [p.dir, p.expected]));
 let failed = 0;
 const rows = [];
 
-for (const width of [1280, 390]) {
-  const c = await launch({ width, height: 900 });
+for (const [width, height] of [[1280, 800], [390, 844], [1920, 1080]]) {
+  const c = await launch({ width, height });
   const errors = [];
   c.on(m => {
     if (m.method === "Runtime.exceptionThrown") errors.push(m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text);
@@ -30,7 +30,7 @@ for (const width of [1280, 390]) {
   const pages = [["gallery", "docs/index.html"], ["sample", "docs/sample/index.html"], ...site.map(p => [p.dir, `docs/demo/${p.dir}/index.html`])];
   for (const [name, file] of pages) {
     errors.length = 0;
-    await c.send("Emulation.setDeviceMetricsOverride", { width, height: 900, deviceScaleFactor: 1, mobile: width < 600 });
+    await c.send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: width < 600 });
     await c.send("Page.navigate", { url: pathToFileURL(join(root, file)).href });
     await sleep(900);
     const sw = await c.ev("document.documentElement.scrollWidth");
@@ -66,6 +66,40 @@ for (const width of [1280, 390]) {
       if (probe.after !== Math.min(shown, 200)) problems.push(`show all gave ${probe.after}`);
       if (!probe.zoomed || !probe.reset) problems.push("zoom or reset did nothing");
       if (!probe.pinned || !probe.cleared) problems.push("selection did not pin or clear with Esc");
+    }
+    const first = await c.ev(`(() => { const r = document.querySelector(${name === "gallery" ? "'.shots img'" : "'#fig'"}).getBoundingClientRect(); return { bottom: r.bottom, width: r.width }; })()`);
+    if (first.bottom > height) problems.push(`first figure ends at ${first.bottom}, below the first screen`);
+    if (name !== "gallery" && first.width < width - 40) problems.push(`figure is ${first.width} wide`);
+    if (name === "gallery") {
+      const broken = await c.ev(`(async () => { const all = [...document.querySelectorAll('.shots img')]; all.forEach(i => i.loading = 'eager'); await Promise.all(all.map(i => i.decode().catch(() => {}))); return all.filter(i => !i.naturalWidth).length + Math.abs(all.length - ${site.length}); })()`);
+      if (broken) problems.push(`${broken} gallery figures missing`);
+    } else {
+      const full = await c.ev(`(async () => {
+        const s = () => new Promise(r => setTimeout(r, 200));
+        const $ = id => document.getElementById(id), box = $('figbox'), btn = $('zfull');
+        if (box.hidden) return [];
+        const esc = () => document.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape'}));
+        const wheel = () => { const e = new WheelEvent('wheel', {deltaY: -100, cancelable: true, bubbles: true}); $('fig').dispatchEvent(e); return e.defaultPrevented; };
+        const covers = () => { const r = box.getBoundingClientRect(); return r.top === 0 && r.left === 0 && r.width === innerWidth && r.height === innerHeight; };
+        const bad = [];
+        if (wheel()) bad.push('plain wheel blocks page scroll');
+        for (const native of [true, false]) { // with requestFullscreen (headless Chrome may refuse it), then without (iPhone Safari)
+          if (!native) box.requestFullscreen = undefined;
+          document.querySelector('.arc').dispatchEvent(new MouseEvent('click', {bubbles: true}));
+          btn.focus(); btn.click(); await s();
+          if (!covers() || btn.textContent !== 'Exit full screen') bad.push('did not enter full screen');
+          if (!wheel()) bad.push('wheel does not zoom in full screen');
+          $('zreset').click(); await s();
+          esc(); await s();
+          if (covers() || document.fullscreenElement || document.querySelector('[inert]')) bad.push('Esc did not leave full screen');
+          if (!$('unpin')) bad.push('the same Esc cleared the selection');
+          btn.click(); await s(); btn.click(); await s();
+          if (covers()) bad.push('button did not leave full screen');
+          esc(); await s();
+          if ($('unpin')) bad.push('second Esc did not clear');
+        }
+        return bad; })()`);
+      if (full.length) problems.push(full.join(", "));
     }
     if (name !== "gallery") {
       const bad = await c.ev(`(() => {

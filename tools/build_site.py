@@ -95,11 +95,15 @@ GALLERY_CSS = """
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif}
 a{color:var(--link);text-underline-offset:2px}
-.page{max-width:66rem;margin:0 auto;padding:0 16px 64px}
-.top{display:flex;gap:20px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.page{padding:0 16px 64px}.doc{max-width:66rem;margin:0 auto}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,34rem),1fr));gap:20px 24px;margin-top:12px}
+.shots a{display:block;color:var(--ink);text-decoration:none;font-size:14px}.shots a:hover span{text-decoration:underline}
+.shots img{display:block;width:100%;height:auto;border:1px solid var(--rule);margin-bottom:6px}
+.shots em{font-style:normal;color:var(--break);font-weight:500}
+.top{display:flex;gap:20px;align-items:baseline;padding:10px 0 8px;border-bottom:1px solid var(--rule);font-size:13px}
 .top b{font-weight:600;margin-right:auto}.top b .mk{display:inline-block;width:10px;height:10px;background:var(--accent);margin-right:8px}
 .top a{color:var(--mute)}
-h1{font-size:clamp(24px,3.4vw,32px);line-height:1.2;font-weight:600;margin:40px 0 8px;max-width:30em;letter-spacing:-.01em}
+h1{font-size:clamp(20px,2.4vw,28px);line-height:1.2;font-weight:600;margin:10px 0 6px;letter-spacing:-.01em}
 .sub{color:var(--mute);margin:0 0 8px;max-width:40rem;font-size:15px}
 code,.n,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}code{font-size:.85em}
 .cmd{font:13px/1.5 "IBM Plex Mono",monospace;background:#f4f5f6;padding:10px 12px;overflow-x:auto;margin:14px 0;white-space:pre}
@@ -126,8 +130,11 @@ def gallery(rows: list[tuple[dict, dict]], sample_n: int) -> str:
     mods = sum(d["modules"] for _, d in rows)
     breaks = sum(d["viol"] for _, d in rows)
     mx = max(d["viol"] for _, d in rows)
-    body = ""
-    for p, d in rows:
+    body = shots = ""
+    for i, (p, d) in enumerate(rows):
+        lazy = ' loading="lazy"' if i > 3 else ""
+        shots += (f'<a href="demo/{p["dir"]}/index.html" class="shot"><img src="img/fig/{p["dir"]}.webp" width="1260" height="945" alt=""{lazy}>'
+                  f'<span><b>{E(p["name"])}</b>: <em>{d["viol"]:,}</em> import lines break the layer rule</span></a>')
         kind = "Rule stated by the project" if p["tag"] == "stated" else "Our reading of its folders"
         body += (f'<tr><td class="proj"><a href="demo/{p["dir"]}/index.html">{E(p["name"])}</a></td>'
                  f'<td class="n b"><span class="bar" style="width:{max(1, d["viol"] / mx * 48):.0f}px"></span>{d["viol"]}</td>'
@@ -161,6 +168,8 @@ def gallery(rows: list[tuple[dict, dict]], sample_n: int) -> str:
 <div class="page">
 <div class="top"><b><span class="mk"></span>code-strata</b><a href="{GH}">Source</a><a href="{GH}/tree/main/examples">layers.json for each project</a></div>
 <h1>{len(rows)} real codebases: the import lines that break their layer rules</h1>
+<div class="shots">{shots}</div>
+<div class="doc">
 <p class="sub">code-strata is a skill for your AI coding agent. It checks a codebase against the layers you write down in <code>layers.json</code>, scans the imports (Python, JavaScript/TypeScript, Go) and lists each import line that crosses a rule, with the rule, the commit and a page you can filter. The pages below are projects scanned at a fixed commit.</p>
 <div class="cmd">/plugin marketplace add rivusglobal/code-strata
 /plugin install code-strata@rivusglobal</div>
@@ -171,6 +180,7 @@ def gallery(rows: list[tuple[dict, dict]], sample_n: int) -> str:
 <p>Synthetic, not a real project: <a href="sample/index.html">the synthetic sample</a>, a made-up monorepo with hand-written layers ({sample_n} breaking imports), useful for trying the tool before pointing it at yours.</p>
 <p>Rebuild any page from its committed graph: <code>code-strata build . --config examples/&lt;project&gt;/layers.json --modules examples/&lt;project&gt;/modules.json --out strata.html</code>. Python 3.11+, standard library only. Until the first PyPI release, install from a clone: <code>pip install git+{GH}</code></p>
 </footer>
+</div>
 </div>
 </body>
 </html>
