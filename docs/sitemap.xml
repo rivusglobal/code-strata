@@ -1,13 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://rivusglobal.github.io/code-strata/</loc></url>
+  <url><loc>https://rivusglobal.github.io/code-strata/demo/openclaw/index.html</loc></url>
+  <url><loc>https://rivusglobal.github.io/code-strata/demo/deepseek-harness/index.html</loc></url>
   <url><loc>https://rivusglobal.github.io/code-strata/demo/hermes-agent/index.html</loc></url>
+  <url><loc>https://rivusglobal.github.io/code-strata/demo/react/index.html</loc></url>
+  <url><loc>https://rivusglobal.github.io/code-strata/demo/opencode/index.html</loc></url>
+  <url><loc>https://rivusglobal.github.io/code-strata/demo/firecrawl/index.html</loc></url>
+  <url><loc>https://rivusglobal.github.io/code-strata/demo/yt-dlp/index.html</loc></url>
+  <url><loc>https://rivusglobal.github.io/code-strata/demo/n8n/index.html</loc></url>
+  <url><loc>https://rivusglobal.github.io/code-strata/demo/ollama/index.html</loc></url>
+  <url><loc>https://rivusglobal.github.io/code-strata/demo/autogpt/index.html</loc></url>
+  <url><loc>https://rivusglobal.github.io/code-strata/demo/transformers/index.html</loc></url>
+  <url><loc>https://rivusglobal.github.io/code-strata/demo/dify/index.html</loc></url>
   <url><loc>https://rivusglobal.github.io/code-strata/demo/langflow/index.html</loc></url>
+  <url><loc>https://rivusglobal.github.io/code-strata/demo/langchain/index.html</loc></url>
+  <url><loc>https://rivusglobal.github.io/code-strata/demo/comfyui/index.html</loc></url>
+  <url><loc>https://rivusglobal.github.io/code-strata/demo/next-js/index.html</loc></url>
   <url><loc>https://rivusglobal.github.io/code-strata/demo/excalidraw/index.html</loc></url>
+  <url><loc>https://rivusglobal.github.io/code-strata/demo/kubernetes/index.html</loc></url>
+  <url><loc>https://rivusglobal.github.io/code-strata/demo/node/index.html</loc></url>
+  <url><loc>https://rivusglobal.github.io/code-strata/demo/browser-use/index.html</loc></url>
+  <url><loc>https://rivusglobal.github.io/code-strata/demo/immich/index.html</loc></url>
+  <url><loc>https://rivusglobal.github.io/code-strata/demo/supabase/index.html</loc></url>
+  <url><loc>https://rivusglobal.github.io/code-strata/demo/gemini-cli/index.html</loc></url>
   <url><loc>https://rivusglobal.github.io/code-strata/demo/pytorch/index.html</loc></url>
+  <url><loc>https://rivusglobal.github.io/code-strata/demo/fastapi/index.html</loc></url>
+  <url><loc>https://rivusglobal.github.io/code-strata/demo/playwright/index.html</loc></url>
+  <url><loc>https://rivusglobal.github.io/code-strata/demo/tailwindcss/index.html</loc></url>
   <url><loc>https://rivusglobal.github.io/code-strata/demo/ragflow/index.html</loc></url>
   <url><loc>https://rivusglobal.github.io/code-strata/demo/home-assistant/index.html</loc></url>
   <url><loc>https://rivusglobal.github.io/code-strata/demo/django/index.html</loc></url>
+  <url><loc>https://rivusglobal.github.io/code-strata/demo/grafana/index.html</loc></url>
   <url><loc>https://rivusglobal.github.io/code-strata/demo/superset/index.html</loc></url>
   <url><loc>https://rivusglobal.github.io/code-strata/demo/flask/index.html</loc></url>
   <url><loc>https://rivusglobal.github.io/code-strata/demo/scikit-learn/index.html</loc></url>

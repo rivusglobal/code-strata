@@ -1,5 +1,7 @@
 {
   "name": "PyTorch (torch._inductor.runtime)",
+  "source": "https://github.com/pytorch/pytorch/blob/dda1c907ad430a353606c7dfcd98e61c7b763f49/torch/_inductor/runtime/README.md#L4-L6",
+  "rule": "The output code of Inductor will import `torch` and `torch._inductor.runtime`, but should not import from other files in `torch._inductor.*`.",
   "language": "python",
   "roots": ["."],
   "bands": [

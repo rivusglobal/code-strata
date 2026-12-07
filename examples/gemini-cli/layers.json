@@ -1,0 +1,98 @@
+{
+ "name": "Gemini CLI",
+ "map": true,
+ "language": "js",
+ "roots": [
+  "packages"
+ ],
+ "bands": [
+  {
+   "name": "cli",
+   "color": "#EDEDEA"
+  },
+  {
+   "name": "core",
+   "color": "#D6D8D9"
+  },
+  {
+   "name": "a2a-server",
+   "color": "#C0C2C5"
+  },
+  {
+   "name": "sdk",
+   "color": "#A9ACB0"
+  },
+  {
+   "name": "vscode-ide-companion",
+   "color": "#93979C"
+  },
+  {
+   "name": "devtools",
+   "color": "#7E8288"
+  }
+ ],
+ "place": [
+  {
+   "prefix": "cli",
+   "band": "cli"
+  },
+  {
+   "prefix": "core",
+   "band": "core"
+  },
+  {
+   "prefix": "a2a-server",
+   "band": "a2a-server"
+  },
+  {
+   "prefix": "sdk",
+   "band": "sdk"
+  },
+  {
+   "prefix": "vscode-ide-companion",
+   "band": "vscode-ide-companion"
+  },
+  {
+   "prefix": "devtools",
+   "band": "devtools"
+  }
+ ],
+ "component_depth": 3,
+ "fold_below": 4,
+ "exclude": [
+  ".git",
+  "node_modules",
+  "__pycache__",
+  ".venv",
+  "venv",
+  "build",
+  "dist",
+  "vendor",
+  "tests",
+  "test",
+  "__tests__",
+  "*.test.*",
+  "*.spec.*",
+  "*_test.go",
+  "__mocks__",
+  "fixtures",
+  "__fixtures__",
+  "*.d.ts",
+  "testdata",
+  "test_*.py",
+  "*_test.py",
+  "conftest.py",
+  "testing",
+  "*.stories.*",
+  "test-utils"
+ ],
+ "aliases": {
+  "@google/gemini-cli-a2a-server": "packages/a2a-server",
+  "@google/gemini-cli": "packages/cli",
+  "@google/gemini-cli-core": "packages/core",
+  "@google/gemini-cli-devtools": "packages/devtools",
+  "@google/gemini-cli-sdk": "packages/sdk",
+  "@google/gemini-cli-test-utils": "packages/test-utils",
+  "gemini-cli-vscode-ide-companion": "packages/vscode-ide-companion"
+ }
+}

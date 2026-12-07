@@ -1,0 +1,158 @@
+{
+ "name": "Tailwind CSS",
+ "map": true,
+ "language": "js",
+ "roots": [
+  "packages"
+ ],
+ "bands": [
+  {
+   "name": "tailwindcss",
+   "color": "#EDEDEA"
+  },
+  {
+   "name": "tailwindcss-upgrade",
+   "color": "#D6D8D9"
+  },
+  {
+   "name": "tailwindcss-node",
+   "color": "#C0C2C5"
+  },
+  {
+   "name": "tailwindcss-cli",
+   "color": "#A9ACB0"
+  },
+  {
+   "name": "tailwindcss-browser",
+   "color": "#93979C"
+  },
+  {
+   "name": "tailwindcss-postcss",
+   "color": "#7E8288"
+  },
+  {
+   "name": "tailwindcss-standalone",
+   "color": "#6A6E74"
+  },
+  {
+   "name": "tailwindcss-turbopack",
+   "color": "#575B61"
+  },
+  {
+   "name": "other folders",
+   "color": "#EDEDEA"
+  },
+  {
+   "name": "top-level files",
+   "color": "#D6D8D9"
+  }
+ ],
+ "place": [
+  {
+   "prefix": "tailwindcss",
+   "band": "tailwindcss"
+  },
+  {
+   "prefix": "@tailwindcss-upgrade",
+   "band": "tailwindcss-upgrade"
+  },
+  {
+   "prefix": "@tailwindcss-node",
+   "band": "tailwindcss-node"
+  },
+  {
+   "prefix": "@tailwindcss-cli",
+   "band": "tailwindcss-cli"
+  },
+  {
+   "prefix": "@tailwindcss-browser",
+   "band": "tailwindcss-browser"
+  },
+  {
+   "prefix": "@tailwindcss-postcss",
+   "band": "tailwindcss-postcss"
+  },
+  {
+   "prefix": "@tailwindcss-standalone",
+   "band": "tailwindcss-standalone"
+  },
+  {
+   "prefix": "@tailwindcss-turbopack",
+   "band": "tailwindcss-turbopack"
+  },
+  {
+   "prefix": "@tailwindcss-vite",
+   "band": "other folders"
+  },
+  {
+   "prefix": "@tailwindcss-webpack",
+   "band": "other folders"
+  },
+  {
+   "prefix": "*",
+   "band": "top-level files"
+  }
+ ],
+ "component_depth": 2,
+ "fold_below": 4,
+ "exclude": [
+  ".git",
+  "node_modules",
+  "__pycache__",
+  ".venv",
+  "venv",
+  "build",
+  "dist",
+  "vendor",
+  "tests",
+  "test",
+  "__tests__",
+  "*.test.*",
+  "*.spec.*",
+  "*_test.go",
+  "__mocks__",
+  "fixtures",
+  "__fixtures__",
+  "*.d.ts",
+  "testdata",
+  "test_*.py",
+  "*_test.py",
+  "conftest.py",
+  "testing",
+  "*.stories.*"
+ ],
+ "aliases": {
+  "@tailwindcss/browser/": "packages/@tailwindcss-browser/src/",
+  "@tailwindcss/browser": "packages/@tailwindcss-browser/src",
+  "@tailwindcss/cli/": "packages/@tailwindcss-cli/src/",
+  "@tailwindcss/cli": "packages/@tailwindcss-cli/src",
+  "@tailwindcss/node/": "packages/@tailwindcss-node/src/",
+  "@tailwindcss/node": "packages/@tailwindcss-node/src",
+  "@tailwindcss/node/require-cache": "packages/@tailwindcss-node/src/require-cache",
+  "@tailwindcss/node/esm-cache-loader": "packages/@tailwindcss-node/src/esm-cache.loader",
+  "@tailwindcss/postcss/": "packages/@tailwindcss-postcss/src/",
+  "@tailwindcss/postcss": "packages/@tailwindcss-postcss/src",
+  "@tailwindcss/standalone/": "packages/@tailwindcss-standalone/src/",
+  "@tailwindcss/standalone": "packages/@tailwindcss-standalone/src",
+  "@tailwindcss/turbopack/": "packages/@tailwindcss-turbopack/src/",
+  "@tailwindcss/turbopack": "packages/@tailwindcss-turbopack/src",
+  "@tailwindcss/upgrade/": "packages/@tailwindcss-upgrade/src/",
+  "@tailwindcss/upgrade": "packages/@tailwindcss-upgrade/src",
+  "@tailwindcss/vite/": "packages/@tailwindcss-vite/src/",
+  "@tailwindcss/vite": "packages/@tailwindcss-vite/src",
+  "@tailwindcss/webpack/": "packages/@tailwindcss-webpack/src/",
+  "@tailwindcss/webpack": "packages/@tailwindcss-webpack/src",
+  "internal-example-plugin/": "packages/internal-example-plugin/",
+  "internal-example-plugin": "packages/internal-example-plugin/index",
+  "tailwindcss/": "packages/tailwindcss/src/",
+  "tailwindcss": "packages/tailwindcss/src",
+  "tailwindcss/colors": "packages/tailwindcss/src/compat/colors",
+  "tailwindcss/colors.js": "packages/tailwindcss/src/compat/colors",
+  "tailwindcss/lib/util/flattenColorPalette": "packages/tailwindcss/src/compat/flatten-color-palette",
+  "tailwindcss/lib/util/flattenColorPalette.js": "packages/tailwindcss/src/compat/flatten-color-palette",
+  "tailwindcss/defaultTheme": "packages/tailwindcss/src/compat/default-theme",
+  "tailwindcss/defaultTheme.js": "packages/tailwindcss/src/compat/default-theme",
+  "tailwindcss/plugin": "packages/tailwindcss/src/plugin",
+  "tailwindcss/plugin.js": "packages/tailwindcss/src/plugin"
+ }
+}

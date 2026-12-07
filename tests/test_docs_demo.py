@@ -1,3 +1,4 @@
+import json
 import re
 import unittest
 from pathlib import Path
@@ -22,6 +23,9 @@ class GalleryCoversEveryExample(unittest.TestCase):
             if p.parent.name != "sample"
         )
         self.cards = sorted(set(re.findall(r'href="demo/([a-z0-9-]+)/index\.html"', self.html)))
+        pages = {c: (DOCS / "demo" / c / "index.html").read_text() for c in self.cards}
+        self.maps = [c for c in self.cards if '"map": true' in pages[c]]
+        self.rules = [c for c in self.cards if c not in self.maps]
 
     def test_every_example_has_a_card(self):
         self.assertEqual(
@@ -44,23 +48,46 @@ class GalleryCoversEveryExample(unittest.TestCase):
 
     def test_gallery_marks_breaks_in_red(self):
         self.assertIn("--break:#b42318", self.html)
-        self.assertEqual(self.html.count('class="n b"'), len(self.cards))
+        self.assertEqual(self.html.count('class="n b"'), len(self.rules))
         self.assertIn("import lines, not components", self.html)
 
     def test_header_count_matches_the_cards(self):
         shown = re.search(r"<b>(\d+)</b> real projects", self.html)
         self.assertIsNotNone(shown)
         self.assertEqual(int(shown.group(1)), len(self.cards))
-        h1 = re.search(r"<h1>(\d+) real codebases", self.html)
+        h1 = re.search(r"<h1>(\d+) well-known codebases", self.html)
         self.assertIsNotNone(h1, "the h1 should open with a numeral")
         self.assertEqual(int(h1.group(1)), len(self.cards))
 
     def test_gallery_counts_match_the_built_pages(self):
-        for slug in self.cards:
+        for slug in self.rules:
             with self.subTest(slug=slug):
-                row = re.search(rf'href="demo/{slug}/index\.html">.*?class="n b"><span[^>]*></span>(\d+)<', self.html, re.S)
+                row = re.search(rf'<td class="proj"><a href="demo/{slug}/index\.html">.*?class="n b">(\d+)<', self.html, re.S)
                 title = re.search(r"<title>.*?: (\d+) imports that break", (DOCS / "demo" / slug / "index.html").read_text())
                 self.assertEqual(row.group(1), title.group(1))
+
+
+    def test_maps_judge_nothing(self):
+        self.assertTrue(self.maps)
+        for slug in self.maps:
+            with self.subTest(slug=slug):
+                card = re.search(rf'<a href="demo/{slug}/index\.html" class="shot">.*?</a>', self.html).group(0)
+                row = re.search(rf'<td class="proj"><a href="demo/{slug}/.*?</tr>', self.html).group(0)
+                self.assertNotRegex(card + row, r'(?i)break|<em>|class="n b"')
+                page = (DOCS / "demo" / slug / "index.html").read_text()
+                self.assertIn(": how its parts import each other | code-strata</title>", page)
+                self.assertIn('"viol": 0', page)
+
+    def test_one_list_ordered_by_stars_and_every_page_says_what_it_is(self):
+        site = {p["dir"]: p for p in json.loads((DOCS / "site.json").read_text())}
+        order = re.findall(r'<td class="proj"><a href="demo/([a-z0-9-]+)/', self.html)
+        self.assertEqual(sorted(order), self.cards)
+        self.assertEqual(order, sorted(order, key=lambda d: -site[d]["stars"]))
+        for slug in order:
+            with self.subTest(slug=slug):
+                meta = re.search(r"M = (\{.*\});\n", (DOCS / "demo" / slug / "index.html").read_text()).group(1)
+                self.assertTrue(json.loads(meta)["about"].startswith(site[slug]["about"]))
+                self.assertIn("(read 20", json.loads(meta)["about"])
 
 
 class ReadmeImagesRender(unittest.TestCase):

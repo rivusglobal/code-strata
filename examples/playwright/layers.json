@@ -1,0 +1,204 @@
+{
+ "name": "Playwright",
+ "map": true,
+ "language": "js",
+ "roots": [
+  "packages"
+ ],
+ "bands": [
+  {
+   "name": "playwright-core",
+   "color": "#EDEDEA"
+  },
+  {
+   "name": "playwright",
+   "color": "#D6D8D9"
+  },
+  {
+   "name": "isomorphic",
+   "color": "#C0C2C5"
+  },
+  {
+   "name": "trace-viewer",
+   "color": "#A9ACB0"
+  },
+  {
+   "name": "html-reporter",
+   "color": "#93979C"
+  },
+  {
+   "name": "utils",
+   "color": "#7E8288"
+  },
+  {
+   "name": "web",
+   "color": "#6A6E74"
+  },
+  {
+   "name": "injected",
+   "color": "#575B61"
+  },
+  {
+   "name": "other folders",
+   "color": "#EDEDEA"
+  }
+ ],
+ "place": [
+  {
+   "prefix": "playwright-core",
+   "band": "playwright-core"
+  },
+  {
+   "prefix": "playwright",
+   "band": "playwright"
+  },
+  {
+   "prefix": "isomorphic",
+   "band": "isomorphic"
+  },
+  {
+   "prefix": "trace-viewer",
+   "band": "trace-viewer"
+  },
+  {
+   "prefix": "html-reporter",
+   "band": "html-reporter"
+  },
+  {
+   "prefix": "utils",
+   "band": "utils"
+  },
+  {
+   "prefix": "web",
+   "band": "web"
+  },
+  {
+   "prefix": "injected",
+   "band": "injected"
+  },
+  {
+   "prefix": "dashboard",
+   "band": "other folders"
+  },
+  {
+   "prefix": "extension",
+   "band": "other folders"
+  },
+  {
+   "prefix": "playwright-browser-chromium",
+   "band": "other folders"
+  },
+  {
+   "prefix": "playwright-browser-firefox",
+   "band": "other folders"
+  },
+  {
+   "prefix": "playwright-browser-webkit",
+   "band": "other folders"
+  },
+  {
+   "prefix": "playwright-chromium",
+   "band": "other folders"
+  },
+  {
+   "prefix": "playwright-client",
+   "band": "other folders"
+  },
+  {
+   "prefix": "playwright-firefox",
+   "band": "other folders"
+  },
+  {
+   "prefix": "playwright-test",
+   "band": "other folders"
+  },
+  {
+   "prefix": "playwright-webkit",
+   "band": "other folders"
+  },
+  {
+   "prefix": "protocol",
+   "band": "other folders"
+  },
+  {
+   "prefix": "recorder",
+   "band": "other folders"
+  }
+ ],
+ "component_depth": 2,
+ "fold_below": 4,
+ "exclude": [
+  ".git",
+  "node_modules",
+  "__pycache__",
+  ".venv",
+  "venv",
+  "build",
+  "dist",
+  "vendor",
+  "tests",
+  "test",
+  "__tests__",
+  "*.test.*",
+  "*.spec.*",
+  "*_test.go",
+  "__mocks__",
+  "fixtures",
+  "__fixtures__",
+  "*.d.ts",
+  "testdata",
+  "test_*.py",
+  "*_test.py",
+  "conftest.py",
+  "testing",
+  "*.stories.*"
+ ],
+ "aliases": {
+  "@playwright/dashboard/": "packages/dashboard/src/",
+  "@playwright/dashboard": "packages/dashboard/src",
+  "@playwright/extension/": "packages/extension/src/",
+  "@playwright/extension": "packages/extension/src",
+  "html-reporter/": "packages/html-reporter/src/",
+  "html-reporter": "packages/html-reporter/src",
+  "playwright/": "packages/playwright/src/",
+  "playwright": "packages/playwright/index",
+  "playwright/lib/common": "packages/playwright/src/common",
+  "playwright/lib/program": "packages/playwright/src/program",
+  "playwright/lib/runner": "packages/playwright/src/runner",
+  "playwright/lib/transform/babelBundle": "packages/playwright/src/transform/babelBundle",
+  "playwright/lib/util": "packages/playwright/src/util",
+  "playwright/test": "packages/playwright/test",
+  "@playwright/browser-chromium/": "packages/playwright-browser-chromium/",
+  "@playwright/browser-chromium": "packages/playwright-browser-chromium/index",
+  "@playwright/browser-firefox/": "packages/playwright-browser-firefox/",
+  "@playwright/browser-firefox": "packages/playwright-browser-firefox/index",
+  "@playwright/browser-webkit/": "packages/playwright-browser-webkit/",
+  "@playwright/browser-webkit": "packages/playwright-browser-webkit/index",
+  "playwright-chromium/": "packages/playwright-chromium/",
+  "playwright-chromium": "packages/playwright-chromium/index",
+  "@playwright/client/": "packages/playwright-client/src/",
+  "@playwright/client": "packages/playwright-client/src",
+  "playwright-core/": "packages/playwright-core/src/",
+  "playwright-core": "packages/playwright-core/index",
+  "playwright-core/lib/bootstrap": "packages/playwright-core/src/bootstrap",
+  "playwright-core/lib/coreBundle": "packages/playwright-core/src/coreBundle",
+  "playwright-core/lib/utilsBundle": "packages/playwright-core/src/utilsBundle",
+  "playwright-core/lib/tools/cli-client/program": "packages/playwright-core/src/tools/cli-client/program",
+  "playwright-firefox/": "packages/playwright-firefox/",
+  "playwright-firefox": "packages/playwright-firefox/index",
+  "@playwright/test/": "packages/playwright-test/",
+  "@playwright/test": "packages/playwright-test/index",
+  "@playwright/test/cli": "packages/playwright-test/cli",
+  "@playwright/test/reporter": "packages/playwright-test/reporter",
+  "playwright-webkit/": "packages/playwright-webkit/",
+  "playwright-webkit": "packages/playwright-webkit/index",
+  "recorder/": "packages/recorder/src/",
+  "recorder": "packages/recorder/src",
+  "trace-viewer/": "packages/trace-viewer/src/",
+  "trace-viewer": "packages/trace-viewer/src",
+  "web/": "packages/web/src/",
+  "web": "packages/web/src",
+  "playwright-core/lib/": "packages/playwright-core/src/",
+  "playwright/lib/": "packages/playwright/src/"
+ }
+}

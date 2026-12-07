@@ -1,0 +1,143 @@
+{
+ "name": "Supabase",
+ "map": true,
+ "language": "js",
+ "roots": [
+  "apps/studio"
+ ],
+ "bands": [
+  {
+   "name": "components",
+   "color": "#EDEDEA"
+  },
+  {
+   "name": "data",
+   "color": "#D6D8D9"
+  },
+  {
+   "name": "routes",
+   "color": "#C0C2C5"
+  },
+  {
+   "name": "lib",
+   "color": "#A9ACB0"
+  },
+  {
+   "name": "hooks",
+   "color": "#93979C"
+  },
+  {
+   "name": "state",
+   "color": "#7E8288"
+  },
+  {
+   "name": "types",
+   "color": "#6A6E74"
+  },
+  {
+   "name": "fonts",
+   "color": "#575B61"
+  },
+  {
+   "name": "top-level files",
+   "color": "#EDEDEA"
+  },
+  {
+   "name": "other folders",
+   "color": "#D6D8D9"
+  }
+ ],
+ "place": [
+  {
+   "prefix": "components",
+   "band": "components"
+  },
+  {
+   "prefix": "data",
+   "band": "data"
+  },
+  {
+   "prefix": "routes",
+   "band": "routes"
+  },
+  {
+   "prefix": "lib",
+   "band": "lib"
+  },
+  {
+   "prefix": "hooks",
+   "band": "hooks"
+  },
+  {
+   "prefix": "state",
+   "band": "state"
+  },
+  {
+   "prefix": "types",
+   "band": "types"
+  },
+  {
+   "prefix": "fonts",
+   "band": "fonts"
+  },
+  {
+   "prefix": "static-data",
+   "band": "other folders"
+  },
+  {
+   "prefix": "*",
+   "band": "top-level files"
+  }
+ ],
+ "component_depth": 2,
+ "fold_below": 4,
+ "exclude": [
+  ".git",
+  "node_modules",
+  "__pycache__",
+  ".venv",
+  "venv",
+  "build",
+  "dist",
+  "vendor",
+  "tests",
+  "test",
+  "__tests__",
+  "*.test.*",
+  "*.spec.*",
+  "*_test.go",
+  "__mocks__",
+  "fixtures",
+  "__fixtures__",
+  "*.d.ts",
+  "testdata",
+  "test_*.py",
+  "*_test.py",
+  "conftest.py",
+  "testing",
+  "*.stories.*",
+  "evals",
+  "public",
+  "scripts"
+ ],
+ "aliases": {
+  "@/": "apps/studio/",
+  "__mocks__/": "apps/studio/__mocks__/",
+  "evals/": "apps/studio/evals/",
+  "types/": "apps/studio/types/",
+  "tests/": "apps/studio/tests/",
+  "static-data/": "apps/studio/static-data/",
+  ".claude/": "apps/studio/.claude/",
+  "state/": "apps/studio/state/",
+  "styles/": "apps/studio/styles/",
+  "components/": "apps/studio/components/",
+  "public/": "apps/studio/public/",
+  "hooks/": "apps/studio/hooks/",
+  "scripts/": "apps/studio/scripts/",
+  ".github/": "apps/studio/.github/",
+  "lib/": "apps/studio/lib/",
+  "fonts/": "apps/studio/fonts/",
+  "data/": "apps/studio/data/",
+  "routes/": "apps/studio/routes/"
+ }
+}

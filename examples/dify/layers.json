@@ -1,0 +1,191 @@
+{
+ "name": "Dify",
+ "map": true,
+ "language": "python",
+ "roots": [
+  "api"
+ ],
+ "bands": [
+  {
+   "name": "services",
+   "color": "#EDEDEA"
+  },
+  {
+   "name": "core",
+   "color": "#D6D8D9"
+  },
+  {
+   "name": "controllers",
+   "color": "#C0C2C5"
+  },
+  {
+   "name": "repositories",
+   "color": "#A9ACB0"
+  },
+  {
+   "name": "extensions",
+   "color": "#93979C"
+  },
+  {
+   "name": "providers",
+   "color": "#7E8288"
+  },
+  {
+   "name": "tasks",
+   "color": "#6A6E74"
+  },
+  {
+   "name": "configs",
+   "color": "#575B61"
+  },
+  {
+   "name": "other folders",
+   "color": "#EDEDEA"
+  },
+  {
+   "name": "top-level files",
+   "color": "#D6D8D9"
+  }
+ ],
+ "place": [
+  {
+   "prefix": "services",
+   "band": "services"
+  },
+  {
+   "prefix": "core",
+   "band": "core"
+  },
+  {
+   "prefix": "controllers",
+   "band": "controllers"
+  },
+  {
+   "prefix": "repositories",
+   "band": "repositories"
+  },
+  {
+   "prefix": "extensions",
+   "band": "extensions"
+  },
+  {
+   "prefix": "providers",
+   "band": "providers"
+  },
+  {
+   "prefix": "tasks",
+   "band": "tasks"
+  },
+  {
+   "prefix": "configs",
+   "band": "configs"
+  },
+  {
+   "prefix": "adapters",
+   "band": "other folders"
+  },
+  {
+   "prefix": "clients",
+   "band": "other folders"
+  },
+  {
+   "prefix": "commands",
+   "band": "other folders"
+  },
+  {
+   "prefix": "constants",
+   "band": "other folders"
+  },
+  {
+   "prefix": "context",
+   "band": "other folders"
+  },
+  {
+   "prefix": "contexts",
+   "band": "other folders"
+  },
+  {
+   "prefix": "domain",
+   "band": "other folders"
+  },
+  {
+   "prefix": "enterprise",
+   "band": "other folders"
+  },
+  {
+   "prefix": "enums",
+   "band": "other folders"
+  },
+  {
+   "prefix": "events",
+   "band": "other folders"
+  },
+  {
+   "prefix": "factories",
+   "band": "other folders"
+  },
+  {
+   "prefix": "fields",
+   "band": "other folders"
+  },
+  {
+   "prefix": "gunicorn",
+   "band": "other folders"
+  },
+  {
+   "prefix": "libs",
+   "band": "other folders"
+  },
+  {
+   "prefix": "machinery",
+   "band": "other folders"
+  },
+  {
+   "prefix": "models",
+   "band": "other folders"
+  },
+  {
+   "prefix": "runtime_contracts",
+   "band": "other folders"
+  },
+  {
+   "prefix": "schedule",
+   "band": "other folders"
+  },
+  {
+   "prefix": "*",
+   "band": "top-level files"
+  }
+ ],
+ "component_depth": 2,
+ "fold_below": 4,
+ "exclude": [
+  ".git",
+  "node_modules",
+  "__pycache__",
+  ".venv",
+  "venv",
+  "build",
+  "dist",
+  "vendor",
+  "tests",
+  "test",
+  "__tests__",
+  "*.test.*",
+  "*.spec.*",
+  "*_test.go",
+  "__mocks__",
+  "fixtures",
+  "__fixtures__",
+  "*.d.ts",
+  "testdata",
+  "test_*.py",
+  "*_test.py",
+  "conftest.py",
+  "testing",
+  "*.stories.*",
+  "migrations",
+  "dev",
+  "docker"
+ ]
+}

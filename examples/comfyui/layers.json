@@ -1,0 +1,133 @@
+{
+ "name": "ComfyUI",
+ "map": true,
+ "language": "python",
+ "roots": [
+  "."
+ ],
+ "bands": [
+  {
+   "name": "comfy",
+   "color": "#EDEDEA"
+  },
+  {
+   "name": "comfy_extras",
+   "color": "#D6D8D9"
+  },
+  {
+   "name": "comfy_api_nodes",
+   "color": "#C0C2C5"
+  },
+  {
+   "name": "app",
+   "color": "#A9ACB0"
+  },
+  {
+   "name": "comfy_api",
+   "color": "#93979C"
+  },
+  {
+   "name": "comfy_execution",
+   "color": "#7E8288"
+  },
+  {
+   "name": "api_server",
+   "color": "#6A6E74"
+  },
+  {
+   "name": "utils",
+   "color": "#575B61"
+  },
+  {
+   "name": "top-level files",
+   "color": "#EDEDEA"
+  },
+  {
+   "name": "other folders",
+   "color": "#D6D8D9"
+  }
+ ],
+ "place": [
+  {
+   "prefix": "comfy",
+   "band": "comfy"
+  },
+  {
+   "prefix": "comfy_extras",
+   "band": "comfy_extras"
+  },
+  {
+   "prefix": "comfy_api_nodes",
+   "band": "comfy_api_nodes"
+  },
+  {
+   "prefix": "app",
+   "band": "app"
+  },
+  {
+   "prefix": "comfy_api",
+   "band": "comfy_api"
+  },
+  {
+   "prefix": "comfy_execution",
+   "band": "comfy_execution"
+  },
+  {
+   "prefix": "api_server",
+   "band": "api_server"
+  },
+  {
+   "prefix": "utils",
+   "band": "utils"
+  },
+  {
+   "prefix": "blueprints",
+   "band": "other folders"
+  },
+  {
+   "prefix": "comfy_config",
+   "band": "other folders"
+  },
+  {
+   "prefix": "middleware",
+   "band": "other folders"
+  },
+  {
+   "prefix": "*",
+   "band": "top-level files"
+  }
+ ],
+ "component_depth": 2,
+ "fold_below": 4,
+ "exclude": [
+  ".git",
+  "node_modules",
+  "__pycache__",
+  ".venv",
+  "venv",
+  "build",
+  "dist",
+  "vendor",
+  "tests",
+  "test",
+  "__tests__",
+  "*.test.*",
+  "*.spec.*",
+  "*_test.go",
+  "__mocks__",
+  "fixtures",
+  "__fixtures__",
+  "*.d.ts",
+  "testdata",
+  "test_*.py",
+  "*_test.py",
+  "conftest.py",
+  "testing",
+  "*.stories.*",
+  "tests-unit",
+  "tests-ci",
+  "script_examples",
+  "alembic_db",
+  "custom_nodes"
+ ]
+}

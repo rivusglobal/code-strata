@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- 24 import maps of well-known repositories (which top-level folders or packages import which, with no rule checked). `layers.json` takes `"map": true` to draw one.
+- The gallery is one list ordered by GitHub stars, each entry labelled as a rule check or an import map; every card and project page says what the project is, with its star count and the date it was read. The README leads with PyTorch. The PyTorch page now quotes the rule it checks.
+- JS/TS: a package-name alias (`"react": "packages/react"`) now resolves `react` and `react/x` and no longer matches `react-dom`; a CSS `@import` inside a string is no longer read as an import.
+- Python: a source file that starts with a byte order mark is scanned.
 - The first screen of a page ends at about 80% of the window, so the rule below it shows, with a link to it under the figure. The figure caption and the sample's synthetic note moved below the rule.
 - The figure is the first thing on each page and uses the full width of the first screen, with more boxes named where there is room. A Full screen button (Esc leaves it) fills the screen, with an overlay where the browser has no element full screen. The gallery opens with the figures.
 - The figure zooms and pans (pinch, ctrl or ⌘ and scroll, drag, or the + − Reset buttons) and names more boxes as you zoom in. Pointing at or tapping an arc or curve shows what it is, and the pinned selection has its own clear button. Names no longer overlap or run off the figure, and a focused arc is highlighted instead of boxed.

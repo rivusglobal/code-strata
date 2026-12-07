@@ -1,0 +1,110 @@
+{
+ "name": "FastAPI",
+ "map": true,
+ "language": "python",
+ "roots": [
+  "."
+ ],
+ "bands": [
+  {
+   "name": "middleware",
+   "color": "#EDEDEA"
+  },
+  {
+   "name": "security",
+   "color": "#D6D8D9"
+  },
+  {
+   "name": "openapi",
+   "color": "#C0C2C5"
+  },
+  {
+   "name": "telemetry",
+   "color": "#A9ACB0"
+  },
+  {
+   "name": "_compat",
+   "color": "#93979C"
+  },
+  {
+   "name": "dependencies",
+   "color": "#7E8288"
+  },
+  {
+   "name": "top-level files",
+   "color": "#6A6E74"
+  }
+ ],
+ "place": [
+  {
+   "prefix": "fastapi.middleware",
+   "band": "middleware"
+  },
+  {
+   "prefix": "fastapi.security",
+   "band": "security"
+  },
+  {
+   "prefix": "fastapi.openapi",
+   "band": "openapi"
+  },
+  {
+   "prefix": "fastapi.telemetry",
+   "band": "telemetry"
+  },
+  {
+   "prefix": "fastapi._compat",
+   "band": "_compat"
+  },
+  {
+   "prefix": "fastapi.dependencies",
+   "band": "dependencies"
+  },
+  {
+   "prefix": "*",
+   "band": "top-level files"
+  }
+ ],
+ "component_depth": 3,
+ "fold_below": 4,
+ "exclude": [
+  ".git",
+  "node_modules",
+  "__pycache__",
+  ".venv",
+  "venv",
+  "build",
+  "dist",
+  "vendor",
+  "tests",
+  "test",
+  "__tests__",
+  "*.test.*",
+  "*.spec.*",
+  "*_test.go",
+  "__mocks__",
+  "fixtures",
+  "__fixtures__",
+  "*.d.ts",
+  "testdata",
+  "test_*.py",
+  "*_test.py",
+  "conftest.py",
+  "testing",
+  "*.stories.*",
+  "LICENSE",
+  "uv.lock",
+  ".pre-commit-config.yaml",
+  "CITATION.cff",
+  "pyproject.toml",
+  "tests/*",
+  "docs/*",
+  "README.md",
+  ".gitignore",
+  "scripts/*",
+  ".github/*",
+  ".python-version",
+  "docs_src/*",
+  ".git/*"
+ ]
+}

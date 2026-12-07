@@ -1,0 +1,124 @@
+{
+ "name": "Firecrawl",
+ "map": true,
+ "language": "js",
+ "roots": [
+  "apps/api/src"
+ ],
+ "bands": [
+  {
+   "name": "lib",
+   "color": "#EDEDEA"
+  },
+  {
+   "name": "scraper",
+   "color": "#D6D8D9"
+  },
+  {
+   "name": "services",
+   "color": "#C0C2C5"
+  },
+  {
+   "name": "controllers",
+   "color": "#A9ACB0"
+  },
+  {
+   "name": "service",
+   "color": "#93979C"
+  },
+  {
+   "name": "exports",
+   "color": "#7E8288"
+  },
+  {
+   "name": "search",
+   "color": "#6A6E74"
+  },
+  {
+   "name": "routes",
+   "color": "#575B61"
+  },
+  {
+   "name": "top-level files",
+   "color": "#EDEDEA"
+  },
+  {
+   "name": "other folders",
+   "color": "#D6D8D9"
+  }
+ ],
+ "place": [
+  {
+   "prefix": "lib",
+   "band": "lib"
+  },
+  {
+   "prefix": "scraper",
+   "band": "scraper"
+  },
+  {
+   "prefix": "services",
+   "band": "services"
+  },
+  {
+   "prefix": "controllers",
+   "band": "controllers"
+  },
+  {
+   "prefix": "service",
+   "band": "service"
+  },
+  {
+   "prefix": "exports",
+   "band": "exports"
+  },
+  {
+   "prefix": "search",
+   "band": "search"
+  },
+  {
+   "prefix": "routes",
+   "band": "routes"
+  },
+  {
+   "prefix": "main",
+   "band": "other folders"
+  },
+  {
+   "prefix": "utils",
+   "band": "other folders"
+  },
+  {
+   "prefix": "*",
+   "band": "top-level files"
+  }
+ ],
+ "component_depth": 2,
+ "fold_below": 4,
+ "exclude": [
+  ".git",
+  "node_modules",
+  "__pycache__",
+  ".venv",
+  "venv",
+  "build",
+  "dist",
+  "vendor",
+  "tests",
+  "test",
+  "__tests__",
+  "*.test.*",
+  "*.spec.*",
+  "*_test.go",
+  "__mocks__",
+  "fixtures",
+  "__fixtures__",
+  "*.d.ts",
+  "testdata",
+  "test_*.py",
+  "*_test.py",
+  "conftest.py",
+  "testing",
+  "*.stories.*"
+ ]
+}

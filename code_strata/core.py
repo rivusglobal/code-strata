@@ -112,6 +112,7 @@ def build_data(scan: dict, cfg: Config) -> dict:
         "language": cfg.language or scan.get("scanner", ""),
         "rule": cfg.rule,
         "source": cfg.source,
+        "map": cfg.map,
     }
 
 
@@ -138,10 +139,12 @@ def render(data: dict, cfg: Config, meta: dict | None = None) -> str:
     synthetic, head (extra <head> tags).
     """
     meta = {"title": cfg.name, **(meta or {})}
+    title, parts = html_lib.escape(meta["title"]), html_lib.escape(", ".join(data["order"]))
+    h1 = f"{title}: how its parts import each other" if cfg.map else f"{title}: {data['viol']:,} import lines break the layer rule"
+    unit = "parts" if cfg.map else "layers"
     summary = (
-        f"<noscript><h1>{html_lib.escape(meta['title'])}: {data['viol']:,} import lines break the layer rule</h1>"
-        f"<p>{data['modules']:,} modules in {len(data['order'])} layers ({html_lib.escape(', '.join(data['order']))}); "
-        f"{data['tot']:,} imports cross between layers. This page needs JavaScript to list them.</p></noscript>"
+        f"<noscript><h1>{h1}</h1><p>{data['modules']:,} modules in {len(data['order'])} {unit} ({parts}); "
+        f"{data['tot']:,} imports cross between {unit}. This page needs JavaScript to list them.</p></noscript>"
     )
     values = {
         "__TITLE__": html_lib.escape(meta.get("pageTitle", f"{meta['title']} · code-strata")),

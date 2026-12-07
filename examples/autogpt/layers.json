@@ -1,0 +1,139 @@
+{
+ "name": "AutoGPT",
+ "map": true,
+ "language": "python",
+ "roots": [
+  "autogpt_platform/backend"
+ ],
+ "bands": [
+  {
+   "name": "copilot",
+   "color": "#EDEDEA"
+  },
+  {
+   "name": "blocks",
+   "color": "#D6D8D9"
+  },
+  {
+   "name": "api",
+   "color": "#C0C2C5"
+  },
+  {
+   "name": "data",
+   "color": "#A9ACB0"
+  },
+  {
+   "name": "util",
+   "color": "#93979C"
+  },
+  {
+   "name": "integrations",
+   "color": "#7E8288"
+  },
+  {
+   "name": "notifications",
+   "color": "#6A6E74"
+  },
+  {
+   "name": "executor",
+   "color": "#575B61"
+  },
+  {
+   "name": "other folders",
+   "color": "#EDEDEA"
+  },
+  {
+   "name": "top-level files",
+   "color": "#D6D8D9"
+  }
+ ],
+ "place": [
+  {
+   "prefix": "backend.copilot",
+   "band": "copilot"
+  },
+  {
+   "prefix": "backend.blocks",
+   "band": "blocks"
+  },
+  {
+   "prefix": "backend.api",
+   "band": "api"
+  },
+  {
+   "prefix": "backend.data",
+   "band": "data"
+  },
+  {
+   "prefix": "backend.util",
+   "band": "util"
+  },
+  {
+   "prefix": "backend.integrations",
+   "band": "integrations"
+  },
+  {
+   "prefix": "backend.notifications",
+   "band": "notifications"
+  },
+  {
+   "prefix": "backend.executor",
+   "band": "executor"
+  },
+  {
+   "prefix": "backend.cli",
+   "band": "other folders"
+  },
+  {
+   "prefix": "backend.monitoring",
+   "band": "other folders"
+  },
+  {
+   "prefix": "backend.platform_linking",
+   "band": "other folders"
+  },
+  {
+   "prefix": "backend.sdk",
+   "band": "other folders"
+  },
+  {
+   "prefix": "backend.usecases",
+   "band": "other folders"
+  },
+  {
+   "prefix": "*",
+   "band": "top-level files"
+  }
+ ],
+ "component_depth": 3,
+ "fold_below": 4,
+ "exclude": [
+  ".git",
+  "node_modules",
+  "__pycache__",
+  ".venv",
+  "venv",
+  "build",
+  "dist",
+  "vendor",
+  "tests",
+  "test",
+  "__tests__",
+  "*.test.*",
+  "*.spec.*",
+  "*_test.go",
+  "__mocks__",
+  "fixtures",
+  "__fixtures__",
+  "*.d.ts",
+  "testdata",
+  "test_*.py",
+  "*_test.py",
+  "conftest.py",
+  "testing",
+  "*.stories.*",
+  "scripts/*",
+  "test",
+  "*_test.py"
+ ]
+}

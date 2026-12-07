@@ -32,6 +32,7 @@ class Config:
     aliases: dict[str, str] = field(default_factory=dict)
     rule: str = ""  # the project's own words, quoted on the page
     source: str = ""  # URL of the file that says it
+    map: bool = False  # parts only, no rule: nothing counts as a break
 
     def band_of(self, module: str) -> str | None:
         for prefix, band in self.place:
@@ -45,7 +46,8 @@ def load(path: Path, default_name: str) -> Config:
     try:
         bands = [b["name"] for b in raw["bands"]]
         colors = {b["name"]: b["color"] for b in raw["bands"]}
-        allow = {b: list(raw["allow"].get(b, [])) for b in bands}
+        is_map = bool(raw.get("map", False))
+        allow = {b: [t for t in bands if t != b] if is_map else list(raw["allow"].get(b, [])) for b in bands}
         place = [(p["prefix"], p["band"]) for p in raw["place"]]
     except (KeyError, TypeError) as e:
         raise ConfigError(f"{path}: missing or malformed key {e}; see docs/config.md") from e
@@ -76,4 +78,5 @@ def load(path: Path, default_name: str) -> Config:
         aliases=dict(raw.get("aliases", {})),
         rule=str(raw.get("rule", "")),
         source=str(raw.get("source", "")),
+        map=is_map,
     )

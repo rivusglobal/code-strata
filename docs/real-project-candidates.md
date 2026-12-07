@@ -20,6 +20,10 @@ those files across GitHub; 31 of those projects are in this table. Most new proj
 dependency-cruiser, ESLint/oxlint, AST gates or custom scripts in CI), and they scan at or near 0; three of the 31 were kept. Stars for
 this pass were read on 2026-12-02.
 
+A third pass (2026-12-07) widened the gallery with projects readers recognise: 24 well-known and trending repositories are drawn as
+[import maps](#maps), which check nothing. Three more written rules turned up on the way (Storybook, Mermaid, Docling), all enforced by their
+own tooling, so the pass added no rule page.
+
 | stars | project | license | the rule, in the project's words | breaks | kept? |
 |---|---|---|---|---|---|
 | 487,070 | [REA](https://github.com/morluto/rea) @ `5000433` | MIT | `CONTRIBUTING.md`: each top-level `src/` unit is checked "against its layer in `scripts/lib/module-layers.mjs`" and against a baseline that "may only shrink" | 0 | dropped: the baseline file (`scripts/lib/module-layers.baseline.json`) is empty and the check runs in lint |
@@ -103,9 +107,47 @@ this pass were read on 2026-12-02.
 | 11,745 | [OpenIDEA](https://github.com/l0ng-ai/openidea) @ `18ac414` | Apache-2.0 | `AGENTS.md` (line 45): "Frontend features never import each other; communicate via actions, contributions and services." | 73 (`github` into `vcs` 32, `agents` into `settings` 11) | dropped: one layer per feature (55 features, 17 of them involved) makes no readable page; a 19-layer page was tried |
 | 10,334 | [pip](https://github.com/pypa/pip) @ `0d0a297` | MIT | `src/pip/_internal/exceptions/__init__.py`: "This package MUST NOT try to import from anything within `pip._internal` to operate." | 3 | dropped: low count, small package |
 | 10,272 | [OpenPencil](https://github.com/open-pencil/open-pencil) | MIT | `AGENTS.md`: "Across package/app boundaries import the owning package's public exports, never workspace internals" | not run | dropped: `bun run check:arch` enforces it |
+| 91,917 | [Storybook](https://github.com/storybookjs/storybook) @ `925c7d7` | MIT | `code/.oxlintrc.json`: "`cli/skills/content` is the pure `storybook/internal/skills` entry; probing and anything server-side belongs in `cli/skills/` outside `content/`." | not run | dropped: narrow, lint-enforced rule, no layering |
+| 91,369 | [Mermaid](https://github.com/mermaid-js/mermaid) @ `3ff79fd` | MIT | `AGENTS.md`: "`core` imports nothing outside itself. `shared` imports only `core`." | not run | dropped: its ESLint rule `mermaid/import-boundaries` makes a forbidden import a lint error |
+| 71,564 | [Docling](https://github.com/docling-project/docling) @ `a0bd015` | MIT | `tach.toml`: "Layers are ordered highest first." | not run | dropped: `tach check` runs in pre-commit |
 | — | SQLAlchemy, Sphinx, Twisted, NumPy, Scrapy, Wagtail, NetBox, mypy | MIT, BSD or Apache | docs grepped for "must not import", "should not depend on" and similar: only notes about circular imports, and a NetBox rule for plugin GraphQL modules | not run | dropped: no layering rule |
 | — | Moby, Temporal, Prometheus, containerd, Cilium, Traefik, Ollama | Apache-2.0 or MIT | their golangci depguard rules ban third-party or standard-library packages (for example "Use go.uber.org/atomic instead of sync/atomic"), not imports between their own packages | not run | dropped: no layering rule |
 
 How a count was made: the project's rule written as a `layers.json`, a shallow clone at the commit shown, then
 `python3 -m code_strata scan <checkout> --config layers.json --out modules.json` and `build --modules modules.json`. The kept examples carry the
 config, the graph and the full list of imports; the dropped ones were not kept, so their counts are from these runs only.
+
+## Maps
+
+Maps are for well-known repositories. They show imports between top-level folders or packages and judge nothing. Where the project writes a
+rule down, the column below says so and the result of the rule pass; the map does not check it. A map copies no source, only module names and
+the imports between them, so it is drawn for projects under GPL, AGPL or source-available licenses too, which the rule pages above left out.
+Each scan was checked by reading sampled import lines in the source; one that was mostly unresolved or misparsed would have been left out,
+and none was. VS Code is not mapped, by choice.
+
+| stars | project | the parts | modules | import lines between parts | unresolved | written rule (not checked here) | files |
+|---|---|---|---|---|---|---|---|
+| 395,757 | [OpenClaw](https://github.com/openclaw/openclaw) @ `9818094` | the folders of src/, with packages/ as one part (extensions/ and the apps are not drawn) | 18,954 | 73,771 | 1,613 | `AGENTS.md`, plugins and core (0) | [examples/openclaw](../examples/openclaw) |
+| 291,776 | [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) @ `da0d984` | the folders under packages/ | 3,860 | 4,061 | 618 | `packages/client/AGENTS.md` (not run) | [examples/deepseek-harness](../examples/deepseek-harness) |
+| 252,520 | [React](https://github.com/react/react) @ `1b7f0e2` | the packages under packages/ | 1,240 | 1,246 | 309 | none found | [examples/react](../examples/react) |
+| 231,519 | [opencode](https://github.com/anomalyco/opencode) @ `b22c3fd` | the packages under packages/ | 5,393 | 4,146 | 393 | `AGENTS.md`, client runtime (0) | [examples/opencode](../examples/opencode) |
+| 217,768 | [Firecrawl](https://github.com/firecrawl/firecrawl) @ `60e708c` | the folders of apps/api/src/, the API server | 219 | 775 | 0 | none found | [examples/firecrawl](../examples/firecrawl) |
+| 213,535 | [yt-dlp](https://github.com/yt-dlp/yt-dlp) @ `8a9aca7` | the folders of yt_dlp/ | 1,042 | 1,447 | 3 | none found | [examples/yt-dlp](../examples/yt-dlp) |
+| 213,384 | [n8n](https://github.com/n8n-io/n8n) @ `2b45ed4` | the folders under packages/ (files marked .ee left out) | 13,836 | 14,978 | 1,140 | `AGENTS.md` layering, lint-enforced (not run) | [examples/n8n](../examples/n8n) |
+| 189,434 | [Ollama](https://github.com/ollama/ollama) @ `5823000` | the top-level Go folders | 116 | 198 | 0 | none found | [examples/ollama](../examples/ollama) |
+| 188,328 | [AutoGPT](https://github.com/Significant-Gravitas/AutoGPT) @ `835eab3` | the folders of autogpt_platform/backend/backend/, the platform's server | 1,906 | 3,819 | 104 | ESLint `no-restricted-imports` (lint-enforced, not run) | [examples/autogpt](../examples/autogpt) |
+| 169,724 | [Transformers](https://github.com/huggingface/transformers) @ `e42188f` | the folders of src/transformers/ | 3,326 | 18,206 | 6 | TRF009 in `utils/rules.toml` (16, all allowlisted) | [examples/transformers](../examples/transformers) |
+| 162,566 | [Dify](https://github.com/langgenius/dify) @ `ed99138` | the folders of api/, the Python backend | 2,929 | 9,847 | 13 | `api/.importlinter` (3) | [examples/dify](../examples/dify) |
+| 150,469 | [LangChain](https://github.com/langchain-ai/langchain) @ `e33e22f` | the Python packages under libs/ | 1,717 | 1,322 | 0 | `lint_imports.sh` (1, allowed) | [examples/langchain](../examples/langchain) |
+| 150,318 | [ComfyUI](https://github.com/Comfy-Org/ComfyUI) @ `237920d` | the top-level folders | 763 | 814 | 4 | none found | [examples/comfyui](../examples/comfyui) |
+| 144,014 | [Next.js](https://github.com/vercel/next.js) @ `8bbd2e5` | the folders of packages/next/src | 1,566 | 2,694 | 549 | ESLint `no-restricted-imports` (lint-enforced, not run) | [examples/next-js](../examples/next-js) |
+| 129,001 | [Kubernetes](https://github.com/kubernetes/kubernetes) @ `d576041` | the folders of pkg/, with the modules under staging/ as one part | 2,574 | 8,294 | 90 | `pkg/.import-restrictions` and `AGENTS.md` (0 and 0) | [examples/kubernetes](../examples/kubernetes) |
+| 123,662 | [Node.js](https://github.com/nodejs/node) @ `066aab8` | the folders of lib/internal, with the public modules of lib/ as one part | 435 | 1,707 | 27 | none found | [examples/node](../examples/node) |
+| 122,939 | [Browser Use](https://github.com/browser-use/browser-use) @ `51b3cf3` | the folders of browser_use/ | 47 | 104 | 0 | none found | [examples/browser-use](../examples/browser-use) |
+| 121,028 | [Immich](https://github.com/immich-app/immich) @ `1f33bde` | the folders of server/src/, the server | 488 | 1,682 | 0 | ESLint `no-restricted-imports` (lint-enforced, not run) | [examples/immich](../examples/immich) |
+| 115,976 | [Supabase](https://github.com/supabase/supabase) @ `32593d3` | the folders of apps/studio/, the dashboard | 4,112 | 9,302 | 127 | ESLint `no-restricted-imports` (lint-enforced, not run) | [examples/supabase](../examples/supabase) |
+| 109,722 | [Gemini CLI](https://github.com/google-gemini/gemini-cli) @ `8ba1fdb` | the packages under packages/ | 1,100 | 327 | 11 | ESLint `no-restricted-imports` (lint-enforced, not run) | [examples/gemini-cli](../examples/gemini-cli) |
+| 105,342 | [FastAPI](https://github.com/fastapi/fastapi) @ `0124309` | the folders of fastapi/ | 54 | 63 | 0 | none found | [examples/fastapi](../examples/fastapi) |
+| 101,993 | [Playwright](https://github.com/microsoft/playwright) @ `2cfa0bc` | the packages under packages/ | 741 | 1,047 | 482 | `AGENTS.md`, client and server (0) | [examples/playwright](../examples/playwright) |
+| 99,195 | [Tailwind CSS](https://github.com/tailwindlabs/tailwindcss) @ `30cfc52` | the packages under packages/, the TypeScript part | 179 | 148 | 13 | none found | [examples/tailwindcss](../examples/tailwindcss) |
+| 78,513 | [Grafana](https://github.com/grafana/grafana) @ `eef2d00` | the folders of pkg/, the Go server | 992 | 3,881 | 4 | `.golangci.yml` depguard (not run) | [examples/grafana](../examples/grafana) |

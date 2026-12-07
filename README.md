@@ -4,7 +4,7 @@
 
 **Vibe code without the spaghetti: a skill that shows where your codebase breaks its own layers.**
 
-<a href="https://rivusglobal.github.io/code-strata/"><img alt="code-strata on PostHog: the 580 import lines from core into product internals, drawn as red curves between core packages and products" src="https://rivusglobal.github.io/code-strata/img/posthog-580.webp" width="480"></a>
+<a href="https://rivusglobal.github.io/code-strata/demo/pytorch/index.html"><img alt="code-strata on PyTorch Inductor: the 31 import lines from the runtime layer back into the compiler layer, drawn as red curves" src="https://rivusglobal.github.io/code-strata/img/pytorch-31.webp" width="480"></a>
 
 Coding agents add code fast, and nothing checks the structure as the codebase grows: imports pile up across layers until nobody can say what depends on what. code-strata is the check. You give the agent a layer map, a small `layers.json`; it scans your imports, lists every one that crosses a layer rule you wrote, and opens one HTML page so you can see them. It makes the breaks visible; whether and how to fix each one stays your call.
 
@@ -32,9 +32,7 @@ In technical terms, code-strata is a layered-architecture violation checker for 
 
 On real projects, the counts below are imports that cross the rule as written, for the maintainers to judge, not bugs.
 
-Hermes Agent's own `AGENTS.md` says core never imports a specific bundled plugin, and plugins use only the published plugin API; code-strata reads the imports and finds **260** that cross that line. PyTorch's own README says the Inductor runtime *"should not import from other files in `torch._inductor.*`"*; **31** do. PostHog's architecture doc says core may import a product only through its facade; **580** imports go around it. Ray's docs say its libraries should not depend on `ray._private`; **67** imports do.
-
-<img alt="code-strata on PyTorch Inductor: the 31 import lines from the runtime layer back into the compiler layer, drawn as red curves" src="https://rivusglobal.github.io/code-strata/img/pytorch-31.webp" width="480">
+PyTorch's own README says the Inductor runtime *"should not import from other files in `torch._inductor.*`"*; code-strata reads the imports and finds **31** that do (the figure above). Hermes Agent's own `AGENTS.md` says core never imports a specific bundled plugin, and plugins use only the published plugin API; **260** imports cross that line. PostHog's architecture doc says core may import a product only through its facade; **580** imports go around it. Ray's docs say its libraries should not depend on `ray._private`; **67** imports do.
 
 ```
 $ python3 -m code_strata build . --config examples/pytorch/layers.json --modules examples/pytorch/modules.json --out strata.html
@@ -49,7 +47,7 @@ That run uses the PyTorch graph checked into this repo, so you can repeat it fro
 
 You describe the layers in a small JSON file. code-strata reads your imports, puts every module in a layer, and writes one HTML file that shows the imports going the wrong way, so a vague "this code is tangled" becomes a list a maintainer can act on. Python 3.11+, standard library only; it reads Python, JS/TS and Go.
 
-[Live demo](https://rivusglobal.github.io/code-strata/) · [eighteen real projects, with every breaking import listed](#which-real-projects-have-layer-violations) · [why a break matters](#why-does-a-layer-violation-matter) · [FAQ](#faq)
+[Live demo](https://rivusglobal.github.io/code-strata/) · [eighteen real projects, with every breaking import listed](#which-real-projects-have-layer-violations) · [maps of 24 well-known repositories](#maps-of-well-known-repositories) · [why a break matters](#why-does-a-layer-violation-matter) · [FAQ](#faq)
 
 On django/django (739 modules, 8 layers written by hand, 63 imports that cross them) the config, the numbers and what the scan misses are in [examples/django](https://github.com/rivusglobal/code-strata/blob/main/examples/django).
 
@@ -107,6 +105,39 @@ Each example is a real open-source project, its layers written down, and the lis
 | [Apache Superset](https://github.com/rivusglobal/code-strata/blob/main/examples/superset) | Python | `api > commands > daos > models > utils` | 3,086 | **34**: DAOs import their exceptions from `commands`, models import DAOs |
 | [Django](https://github.com/rivusglobal/code-strata/blob/main/examples/django) | Python | eight layers I wrote | 1,657 | **63** |
 | [Flask](https://github.com/rivusglobal/code-strata/blob/main/examples/real) | Python | five layers I wrote | 57 | **6** |
+
+## Maps of well-known repositories
+
+For 24 well-known and trending repositories the gallery has an [import map](https://rivusglobal.github.io/code-strata/): the same figure, showing which top-level folders or packages import which. A map is not a check; nothing on it counts against the project. Stars were read on 2026-12-07.
+
+| map | what it is | stars | import lines between parts | modules |
+|---|---|---|---|---|
+| [OpenClaw](https://github.com/rivusglobal/code-strata/blob/main/examples/openclaw) | A personal AI assistant that runs on your own devices. | 396k | 73,771 | 18,954 |
+| [DeepSeek Harness](https://github.com/rivusglobal/code-strata/blob/main/examples/deepseek-harness) | DeepSeek's AI agent harness, built from plugins. | 292k | 4,061 | 3,860 |
+| [React](https://github.com/rivusglobal/code-strata/blob/main/examples/react) | A library for building web and native user interfaces. | 253k | 1,246 | 1,240 |
+| [opencode](https://github.com/rivusglobal/code-strata/blob/main/examples/opencode) | An open-source AI coding agent. | 232k | 4,146 | 5,393 |
+| [Firecrawl](https://github.com/rivusglobal/code-strata/blob/main/examples/firecrawl) | A service that turns websites into data for AI agents. | 218k | 775 | 219 |
+| [yt-dlp](https://github.com/rivusglobal/code-strata/blob/main/examples/yt-dlp) | A command-line audio and video downloader. | 214k | 1,447 | 1,042 |
+| [n8n](https://github.com/rivusglobal/code-strata/blob/main/examples/n8n) | A workflow automation tool with a visual editor. | 213k | 14,978 | 13,836 |
+| [Ollama](https://github.com/rivusglobal/code-strata/blob/main/examples/ollama) | A tool to run large language models on your own computer. | 189k | 198 | 116 |
+| [AutoGPT](https://github.com/rivusglobal/code-strata/blob/main/examples/autogpt) | A platform for building and running AI agents. | 188k | 3,819 | 1,906 |
+| [Transformers](https://github.com/rivusglobal/code-strata/blob/main/examples/transformers) | Hugging Face's library of AI models for text, images and audio. | 170k | 18,206 | 3,326 |
+| [Dify](https://github.com/rivusglobal/code-strata/blob/main/examples/dify) | A platform for building AI agents and workflows. | 163k | 9,847 | 2,929 |
+| [LangChain](https://github.com/rivusglobal/code-strata/blob/main/examples/langchain) | A framework for building apps and agents on language models. | 150k | 1,322 | 1,717 |
+| [ComfyUI](https://github.com/rivusglobal/code-strata/blob/main/examples/comfyui) | A node-based app for generating images and video with AI models. | 150k | 814 | 763 |
+| [Next.js](https://github.com/rivusglobal/code-strata/blob/main/examples/next-js) | A framework for building web apps with React. | 144k | 2,694 | 1,566 |
+| [Kubernetes](https://github.com/rivusglobal/code-strata/blob/main/examples/kubernetes) | The system that runs and scales containers across many machines. | 129k | 8,294 | 2,574 |
+| [Node.js](https://github.com/rivusglobal/code-strata/blob/main/examples/node) | The runtime that runs JavaScript outside the browser. | 124k | 1,707 | 435 |
+| [Browser Use](https://github.com/rivusglobal/code-strata/blob/main/examples/browser-use) | A library that lets AI agents use a web browser. | 123k | 104 | 47 |
+| [Immich](https://github.com/rivusglobal/code-strata/blob/main/examples/immich) | A self-hosted photo and video library. | 121k | 1,682 | 488 |
+| [Supabase](https://github.com/rivusglobal/code-strata/blob/main/examples/supabase) | A hosted backend built on the Postgres database. | 116k | 9,302 | 4,112 |
+| [Gemini CLI](https://github.com/rivusglobal/code-strata/blob/main/examples/gemini-cli) | Google's open-source AI agent for the terminal. | 110k | 327 | 1,100 |
+| [FastAPI](https://github.com/rivusglobal/code-strata/blob/main/examples/fastapi) | A Python framework for building web APIs. | 105k | 63 | 54 |
+| [Playwright](https://github.com/rivusglobal/code-strata/blob/main/examples/playwright) | A library that drives web browsers for testing and automation. | 102k | 1,047 | 741 |
+| [Tailwind CSS](https://github.com/rivusglobal/code-strata/blob/main/examples/tailwindcss) | A CSS framework built from small utility classes. | 99k | 148 | 179 |
+| [Grafana](https://github.com/rivusglobal/code-strata/blob/main/examples/grafana) | Dashboards for metrics, logs and traces. | 79k | 3,881 | 992 |
+
+To draw one of your own repo, add `"map": true` to `layers.json` ([config](https://github.com/rivusglobal/code-strata/blob/main/docs/config.md)).
 
 ## Why does a layer violation matter?
 

@@ -1,0 +1,139 @@
+{
+ "name": "Immich",
+ "map": true,
+ "language": "js",
+ "roots": [
+  "server/src"
+ ],
+ "bands": [
+  {
+   "name": "schema",
+   "color": "#EDEDEA"
+  },
+  {
+   "name": "repositories",
+   "color": "#D6D8D9"
+  },
+  {
+   "name": "services",
+   "color": "#C0C2C5"
+  },
+  {
+   "name": "dtos",
+   "color": "#A9ACB0"
+  },
+  {
+   "name": "controllers",
+   "color": "#93979C"
+  },
+  {
+   "name": "utils",
+   "color": "#7E8288"
+  },
+  {
+   "name": "commands",
+   "color": "#6A6E74"
+  },
+  {
+   "name": "emails",
+   "color": "#575B61"
+  },
+  {
+   "name": "other folders",
+   "color": "#EDEDEA"
+  },
+  {
+   "name": "top-level files",
+   "color": "#D6D8D9"
+  }
+ ],
+ "place": [
+  {
+   "prefix": "schema",
+   "band": "schema"
+  },
+  {
+   "prefix": "repositories",
+   "band": "repositories"
+  },
+  {
+   "prefix": "services",
+   "band": "services"
+  },
+  {
+   "prefix": "dtos",
+   "band": "dtos"
+  },
+  {
+   "prefix": "controllers",
+   "band": "controllers"
+  },
+  {
+   "prefix": "utils",
+   "band": "utils"
+  },
+  {
+   "prefix": "commands",
+   "band": "commands"
+  },
+  {
+   "prefix": "emails",
+   "band": "emails"
+  },
+  {
+   "prefix": "bin",
+   "band": "other folders"
+  },
+  {
+   "prefix": "cores",
+   "band": "other folders"
+  },
+  {
+   "prefix": "maintenance",
+   "band": "other folders"
+  },
+  {
+   "prefix": "middleware",
+   "band": "other folders"
+  },
+  {
+   "prefix": "workers",
+   "band": "other folders"
+  },
+  {
+   "prefix": "*",
+   "band": "top-level files"
+  }
+ ],
+ "component_depth": 2,
+ "fold_below": 4,
+ "exclude": [
+  ".git",
+  "node_modules",
+  "__pycache__",
+  ".venv",
+  "venv",
+  "build",
+  "dist",
+  "vendor",
+  "tests",
+  "test",
+  "__tests__",
+  "*.test.*",
+  "*.spec.*",
+  "*_test.go",
+  "__mocks__",
+  "fixtures",
+  "__fixtures__",
+  "*.d.ts",
+  "testdata",
+  "test_*.py",
+  "*_test.py",
+  "conftest.py",
+  "testing",
+  "*.stories.*"
+ ],
+ "aliases": {
+  "src/": "server/src/"
+ }
+}

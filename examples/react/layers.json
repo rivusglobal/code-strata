@@ -1,0 +1,278 @@
+{
+ "name": "React",
+ "map": true,
+ "language": "js",
+ "roots": [
+  "packages"
+ ],
+ "bands": [
+  {
+   "name": "react-devtools-shared",
+   "color": "#EDEDEA"
+  },
+  {
+   "name": "react-reconciler",
+   "color": "#D6D8D9"
+  },
+  {
+   "name": "react-dom-bindings",
+   "color": "#C0C2C5"
+  },
+  {
+   "name": "react-server",
+   "color": "#A9ACB0"
+  },
+  {
+   "name": "react-dom",
+   "color": "#93979C"
+  },
+  {
+   "name": "react-server-dom-webpack",
+   "color": "#7E8288"
+  },
+  {
+   "name": "react",
+   "color": "#6A6E74"
+  },
+  {
+   "name": "react-devtools-shell",
+   "color": "#575B61"
+  },
+  {
+   "name": "other folders",
+   "color": "#EDEDEA"
+  }
+ ],
+ "place": [
+  {
+   "prefix": "react-devtools-shared",
+   "band": "react-devtools-shared"
+  },
+  {
+   "prefix": "react-reconciler",
+   "band": "react-reconciler"
+  },
+  {
+   "prefix": "react-dom-bindings",
+   "band": "react-dom-bindings"
+  },
+  {
+   "prefix": "react-server",
+   "band": "react-server"
+  },
+  {
+   "prefix": "react-dom",
+   "band": "react-dom"
+  },
+  {
+   "prefix": "react-server-dom-webpack",
+   "band": "react-server-dom-webpack"
+  },
+  {
+   "prefix": "react",
+   "band": "react"
+  },
+  {
+   "prefix": "react-devtools-shell",
+   "band": "react-devtools-shell"
+  },
+  {
+   "prefix": "dom-event-testing-library",
+   "band": "other folders"
+  },
+  {
+   "prefix": "eslint-plugin-react-hooks",
+   "band": "other folders"
+  },
+  {
+   "prefix": "internal-test-utils",
+   "band": "other folders"
+  },
+  {
+   "prefix": "jest-react",
+   "band": "other folders"
+  },
+  {
+   "prefix": "react-art",
+   "band": "other folders"
+  },
+  {
+   "prefix": "react-cache",
+   "band": "other folders"
+  },
+  {
+   "prefix": "react-client",
+   "band": "other folders"
+  },
+  {
+   "prefix": "react-debug-tools",
+   "band": "other folders"
+  },
+  {
+   "prefix": "react-devtools",
+   "band": "other folders"
+  },
+  {
+   "prefix": "react-devtools-cdt-mcp",
+   "band": "other folders"
+  },
+  {
+   "prefix": "react-devtools-core",
+   "band": "other folders"
+  },
+  {
+   "prefix": "react-devtools-extensions",
+   "band": "other folders"
+  },
+  {
+   "prefix": "react-devtools-facade",
+   "band": "other folders"
+  },
+  {
+   "prefix": "react-devtools-fusebox",
+   "band": "other folders"
+  },
+  {
+   "prefix": "react-devtools-inline",
+   "band": "other folders"
+  },
+  {
+   "prefix": "react-flight-server-fb",
+   "band": "other folders"
+  },
+  {
+   "prefix": "react-is",
+   "band": "other folders"
+  },
+  {
+   "prefix": "react-markup",
+   "band": "other folders"
+  },
+  {
+   "prefix": "react-native-renderer",
+   "band": "other folders"
+  },
+  {
+   "prefix": "react-noop-renderer",
+   "band": "other folders"
+  },
+  {
+   "prefix": "react-refresh",
+   "band": "other folders"
+  },
+  {
+   "prefix": "react-server-dom-esm",
+   "band": "other folders"
+  },
+  {
+   "prefix": "react-server-dom-fb",
+   "band": "other folders"
+  },
+  {
+   "prefix": "react-server-dom-parcel",
+   "band": "other folders"
+  },
+  {
+   "prefix": "react-server-dom-turbopack",
+   "band": "other folders"
+  },
+  {
+   "prefix": "react-server-dom-unbundled",
+   "band": "other folders"
+  },
+  {
+   "prefix": "react-suspense-test-utils",
+   "band": "other folders"
+  },
+  {
+   "prefix": "react-test-renderer",
+   "band": "other folders"
+  },
+  {
+   "prefix": "scheduler",
+   "band": "other folders"
+  },
+  {
+   "prefix": "shared",
+   "band": "other folders"
+  },
+  {
+   "prefix": "use-subscription",
+   "band": "other folders"
+  },
+  {
+   "prefix": "use-sync-external-store",
+   "band": "other folders"
+  }
+ ],
+ "component_depth": 2,
+ "fold_below": 4,
+ "exclude": [
+  ".git",
+  "node_modules",
+  "__pycache__",
+  ".venv",
+  "venv",
+  "build",
+  "dist",
+  "vendor",
+  "tests",
+  "test",
+  "__tests__",
+  "*.test.*",
+  "*.spec.*",
+  "*_test.go",
+  "__mocks__",
+  "fixtures",
+  "__fixtures__",
+  "*.d.ts",
+  "testdata",
+  "test_*.py",
+  "*_test.py",
+  "conftest.py",
+  "testing",
+  "*.stories.*"
+ ],
+ "aliases": {
+  "dom-event-testing-library": "packages/dom-event-testing-library",
+  "eslint-plugin-react-hooks": "packages/eslint-plugin-react-hooks",
+  "internal-test-utils": "packages/internal-test-utils",
+  "jest-react": "packages/jest-react",
+  "react": "packages/react",
+  "react-art": "packages/react-art",
+  "react-cache": "packages/react-cache",
+  "react-client": "packages/react-client",
+  "react-debug-tools": "packages/react-debug-tools",
+  "react-devtools": "packages/react-devtools",
+  "react-devtools-cdt-mcp": "packages/react-devtools-cdt-mcp",
+  "react-devtools-core": "packages/react-devtools-core",
+  "react-devtools-extensions": "packages/react-devtools-extensions",
+  "react-devtools-facade": "packages/react-devtools-facade",
+  "react-devtools-fusebox": "packages/react-devtools-fusebox",
+  "react-devtools-inline": "packages/react-devtools-inline",
+  "react-devtools-shared": "packages/react-devtools-shared",
+  "react-devtools-shell": "packages/react-devtools-shell",
+  "react-dom": "packages/react-dom",
+  "react-dom-bindings": "packages/react-dom-bindings",
+  "react-flight-server-fb": "packages/react-flight-server-fb",
+  "react-is": "packages/react-is",
+  "react-markup": "packages/react-markup",
+  "react-native-renderer": "packages/react-native-renderer",
+  "react-noop-renderer": "packages/react-noop-renderer",
+  "react-reconciler": "packages/react-reconciler",
+  "react-refresh": "packages/react-refresh",
+  "react-server": "packages/react-server",
+  "react-server-dom-esm": "packages/react-server-dom-esm",
+  "react-server-dom-fb": "packages/react-server-dom-fb",
+  "react-server-dom-parcel": "packages/react-server-dom-parcel",
+  "react-server-dom-turbopack": "packages/react-server-dom-turbopack",
+  "react-server-dom-unbundled": "packages/react-server-dom-unbundled",
+  "react-server-dom-webpack": "packages/react-server-dom-webpack",
+  "react-suspense-test-utils": "packages/react-suspense-test-utils",
+  "react-test-renderer": "packages/react-test-renderer",
+  "scheduler": "packages/scheduler",
+  "shared": "packages/shared",
+  "use-subscription": "packages/use-subscription",
+  "use-sync-external-store": "packages/use-sync-external-store"
+ }
+}
