@@ -15,7 +15,9 @@ a{color:var(--link);text-underline-offset:2px}
 button{font:inherit;color:inherit}
 .page{padding:0 16px 64px}
 .doc,#app>noscript{max-width:66rem;margin:0 auto}
-#figcap{max-width:44rem;margin-top:12px}
+#figcap{max-width:44rem;margin-top:24px}
+.cue{order:1;align-self:center;font-size:13px;color:var(--mute);padding:3px 0}
+.row#below{margin-top:8px;scroll-margin-top:8px}
 .top{display:flex;gap:20px;align-items:baseline;padding:10px 0 8px;border-bottom:1px solid var(--rule);font-size:13px}
 .top b{font-weight:600;margin-right:auto}
 .top b .mk{display:inline-block;width:10px;height:10px;background:var(--accent);margin-right:8px}
@@ -47,7 +49,7 @@ td.same,td.zero{color:#8a9097}
 .edit .cell{padding:2px 0}
 .lnk{all:unset;color:var(--link);text-decoration:underline;text-underline-offset:2px;cursor:pointer;font-size:14px}
 .acts{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0 0}
-.hero:has(#figbox:not([hidden])){display:flex;flex-direction:column;height:100vh;height:100svh;min-height:480px;max-height:calc(125vw + 170px)}
+.hero:has(#figbox:not([hidden])){display:flex;flex-direction:column;height:80vh;height:80svh;min-height:480px;max-height:calc(125vw + 170px)}
 #figsec,#figsec figure,#figbox{display:flex;flex-direction:column;flex:1;min-height:0;margin:0}
 #figbox[hidden]{display:none}
 #figbox.full{position:fixed;inset:0;z-index:1;background:var(--paper);padding:8px 16px;touch-action:none;overscroll-behavior:contain}
@@ -96,7 +98,7 @@ noscript p{max-width:40rem}
  .two td:first-child{white-space:normal;overflow-wrap:anywhere}
  .top{gap:14px;flex-wrap:wrap}
 }
-@media print{.acts,.bar-tools,.zoom,.read{display:none}.hero:has(#figbox:not([hidden])){height:auto;max-height:none}.fig{flex:none;height:90vw}}
+@media print{.cue,.acts,.bar-tools,.zoom,.read{display:none}.hero:has(#figbox:not([hidden])){height:auto;max-height:none}.fig{flex:none;height:90vw}}
 </style>
 </head>
 <body>
@@ -280,7 +282,7 @@ function figure() {
   const inv = w.map((v, i) => v ? i : -1).filter(i => i >= 0);
   const svg = $("fig");
   labels = fit = () => {};
-  $("figbox").hidden = !inv.length;
+  $("figbox").hidden = $("cue").hidden = !inv.length;
   if (!inv.length) { svg.innerHTML = ""; $("figcap").innerHTML = "<p>No import line breaks the rule, so there is nothing to draw.</p>"; return; }
   const nei = new Map(inv.map(i => [i, []]));
   st.pairs.forEach((n, key) => { const a = (key / NN) | 0, b = key % NN; nei.get(a).push([b, n]); nei.get(b).push([a, n]); });
@@ -506,15 +508,16 @@ function build() {
   $("app").innerHTML = `
 <div class="hero"><h1 id="h1"></h1>
 <section id="figsec"><h2 class="sr">1 Figure</h2>
+<a class="cue" id="cue" href="#below">The ${G.rule ? "rule" : "layers"}, the count and every import line ↓</a>
 <figure><div id="figbox"><div class="zoom" role="group" aria-label="Figure zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button><button type="button" id="zreset" aria-label="Reset zoom">Reset</button><button type="button" id="zfull">Full screen</button></div>
 <svg id="fig" class="fig" tabindex="-1" role="group" aria-label="Chord figure of the break lines"></svg><p class="read" id="read"></p></div></figure></section></div>
 <div class="doc">
-<div class="side" id="figcap"></div>
-${M.synthetic ? `<p class="synth"><b>Synthetic.</b> A made-up repo with hand-written layers, not a real project.</p>` : ""}
-<section class="row"><h2><span>2</span>${G.rule ? "The rule" : "The layers"}</h2><div>${ruleBlock()}</div>
+<section class="row" id="below"><h2><span>2</span>${G.rule ? "The rule" : "The layers"}</h2><div>${ruleBlock()}</div>
 <div class="side"><p>${M.tag === "stated" ? "A rule the project states itself." : M.tag === "reading" ? "Our reading of the project's folders, not a rule it states." : ""}</p></div></section>
+${M.synthetic ? `<p class="synth"><b>Synthetic.</b> A made-up repo with hand-written layers, not a real project.</p>` : ""}
 <p class="sub">${M.repo ? `Scan of <a href="https://github.com/${esc(M.repo)}${M.sha ? "/commit/" + esc(M.sha) : ""}">${esc(M.repo)}${M.sha ? " at <span class='mono'>" + esc(M.sha) + "</span>" : ""}</a>: ` : "Scan: "}${fmt(G.modules)} ${esc(lang)} modules in ${NB} layers. Each break is one import line that crosses the layer rule as written. They are for the maintainers to judge: many are deliberate, and none is a verdict on the code or its authors.</p>
 <p class="sub" id="edited" hidden><b>Rules edited.</b> The counts below follow your edits, not <code>layers.json</code>.</p>
+<div class="side" id="figcap"></div>
 <section class="row"><h2><span>3</span>Result</h2>
 <table class="facts"><tbody>
 <tr><td>Imports that cross between layers</td><td class="n" id="f-tot"></td></tr>

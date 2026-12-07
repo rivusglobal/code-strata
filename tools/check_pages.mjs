@@ -1,5 +1,6 @@
-// Opens the gallery, the sample and every demo page at 1280x800, 390x844 and 1920x1080; fails on a console error, horizontal scroll,
-// a wrong count, a figure below the first screen, or a broken interaction.
+// Opens the gallery, the sample, a CLI-built page and every demo page at 1280x800, 1440x900, 1920x1080 and 390x844; fails on a console error, horizontal scroll,
+// a wrong count, a figure below the first screen,
+// a first screen that hides the next section, or a broken interaction.
 // usage: node tools/check_pages.mjs        (needs Chrome; counts come from docs/real-project-candidates.md, else from the "expected" field in docs/site.json)
 import { readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -18,7 +19,7 @@ const recorded = Object.fromEntries(site.map(p => [p.dir, p.expected]));
 let failed = 0;
 const rows = [];
 
-for (const [width, height] of [[1280, 800], [390, 844], [1920, 1080]]) {
+for (const [width, height] of [[1280, 800], [1440, 900], [1920, 1080], [390, 844]]) {
   const c = await launch({ width, height });
   const errors = [];
   c.on(m => {
@@ -27,7 +28,7 @@ for (const [width, height] of [[1280, 800], [390, 844], [1920, 1080]]) {
     if (m.method === "Log.entryAdded" && m.params.entry.level === "error") errors.push(m.params.entry.text + " " + (m.params.entry.url || ""));
   });
   await c.send("Runtime.enable"); await c.send("Log.enable");
-  const pages = [["gallery", "docs/index.html"], ["sample", "docs/sample/index.html"], ...site.map(p => [p.dir, `docs/demo/${p.dir}/index.html`])];
+  const pages = [["gallery", "docs/index.html"], ["sample", "docs/sample/index.html"], ["cli", "examples/posthog/strata.html"], ...site.map(p => [p.dir, `docs/demo/${p.dir}/index.html`])];
   for (const [name, file] of pages) {
     errors.length = 0;
     await c.send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: width < 600 });
@@ -36,7 +37,7 @@ for (const [width, height] of [[1280, 800], [390, 844], [1920, 1080]]) {
     const sw = await c.ev("document.documentElement.scrollWidth");
     const shown = name === "gallery" ? await c.ev("document.querySelectorAll('tbody tr').length") : await c.ev("+document.getElementById('f-brk').textContent.replace(/,/g,'')");
     const h1 = await c.ev("document.querySelector('h1').textContent");
-    const want = name === "gallery" ? site.length : name === "sample" ? 14 : (expected[name] ?? recorded[name]);
+    const want = name === "gallery" ? site.length : name === "sample" ? 14 : name === "cli" ? expected.posthog ?? recorded.posthog : (expected[name] ?? recorded[name]);
     const problems = [];
     if (sw > width) problems.push(`horizontal scroll ${sw}>${width}`);
     if (shown !== want) problems.push(`count ${shown} != ${want}`);
@@ -71,9 +72,22 @@ for (const [width, height] of [[1280, 800], [390, 844], [1920, 1080]]) {
     if (first.bottom > height) problems.push(`first figure ends at ${first.bottom}, below the first screen`);
     if (name !== "gallery" && first.width < width - 40) problems.push(`figure is ${first.width} wide`);
     if (name === "gallery") {
+      const cut = await c.ev("[...document.querySelectorAll('.shot')].some(a => { const r = a.getBoundingClientRect(); return r.top < innerHeight && r.bottom > innerHeight; })");
+      if (!cut) problems.push("nothing is cut by the first screen, so it can look like the whole page");
       const broken = await c.ev(`(async () => { const all = [...document.querySelectorAll('.shots img')]; all.forEach(i => i.loading = 'eager'); await Promise.all(all.map(i => i.decode().catch(() => {}))); return all.filter(i => !i.naturalWidth).length + Math.abs(all.length - ${site.length}); })()`);
       if (broken) problems.push(`${broken} gallery figures missing`);
     } else {
+      const next = await c.ev(`(() => {
+        scrollTo(0, 0);
+        const box = s => document.querySelector(s).getBoundingClientRect(), cue = document.getElementById('cue');
+        return { hero: box('.hero').bottom, h2: box('#below h2').bottom, text: box('#below h2 + div').top, hidden: cue.hidden, cueEnd: cue.getBoundingClientRect().bottom, href: cue.getAttribute('href'), tab: cue.tabIndex, early: !!(cue.compareDocumentPosition(document.getElementById('figbox')) & 4) }; })()`);
+      if (!next.hidden) {
+        if (next.hero > height * .82) problems.push(`first screen ends at ${next.hero}, over 80% of ${height}`);
+        if (next.h2 > height || next.text + 55 > height) problems.push(`next section not visible: heading ends ${next.h2}, text starts ${next.text}`);
+        if (next.cueEnd > next.hero + 1 || next.href !== '#below' || next.tab !== 0 || !next.early) problems.push("scroll cue missing, outside the first screen or not a link");
+        const at = await c.ev("(async () => { document.getElementById('cue').click(); await new Promise(r => setTimeout(r, 100)); const t = document.getElementById('below').getBoundingClientRect().top; history.replaceState(null, '', location.pathname); scrollTo(0, 0); return t; })()");
+        if (Math.abs(at - 8) > 2) problems.push(`scroll cue left the next section at ${at}`);
+      }
       const full = await c.ev(`(async () => {
         const s = () => new Promise(r => setTimeout(r, 200));
         const $ = id => document.getElementById(id), box = $('figbox'), btn = $('zfull');

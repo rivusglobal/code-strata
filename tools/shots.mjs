@@ -14,7 +14,7 @@ const tmp = mkdtempSync(join(tmpdir(), "shots-"));
 const what = process.argv[2] || "all";
 const page = dir => join(root, "docs/demo", dir, "index.html");
 
-const FREE = `.hero{height:auto!important;max-height:none!important;min-height:0!important}.fig{flex:none!important}`;
+const FREE = `.hero{height:auto!important;max-height:none!important;min-height:0!important}.fig{flex:none!important}.cue{display:none!important}`;
 // the 1280x720 still: title and rule on the left, the figure on the right
 const WIDE = FREE + `.top,.doc>*:not(section):not(.sub),.doc>section~section,#edited,.zoom,.read{display:none!important}
 .page{padding:28px 40px}.hero,.doc{display:contents!important}#app{display:grid;grid-template-columns:480px 1fr;gap:0 40px;align-items:start;align-content:start}
@@ -25,7 +25,7 @@ const WIDE = FREE + `.top,.doc>*:not(section):not(.sub),.doc>section~section,#ed
 const square = h => FREE + `.top,.doc,.zoom,.read{display:none!important}
 .page{padding:16px 20px}h1{margin:0 0 8px;font-size:26px}.fig{height:${h}px}`;
 // the figure alone, for the gallery and the social card
-const BARE = `.top,h1,.doc,.zoom,.read{display:none!important}.page{padding:0}.hero{height:100vh!important;max-height:none!important;min-height:0!important}`;
+const BARE = `.top,h1,.doc,.cue,.zoom,.read{display:none!important}.page{padding:0}.hero{height:100vh!important;max-height:none!important;min-height:0!important}`;
 
 const c = await launch({ width: 1280, height: 720 });
 async function open(file, width, height, dsf, css = "") {
