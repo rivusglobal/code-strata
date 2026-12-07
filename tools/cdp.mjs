@@ -21,7 +21,7 @@ export async function launch({ width = 1280, height = 720 } = {}) {
   await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: false });
   return {
     send, on: l => listeners.push(l),
-    ev: async expr => (await send("Runtime.evaluate", { expression: expr, returnByValue: true, awaitPromise: true })).result.result.value,
+    ev: async expr => (await send("Runtime.evaluate", { expression: expr, returnByValue: true, awaitPromise: true, userGesture: true })).result.result.value,
     close: () => { ws.close(); proc.kill(); },
   };
 }

@@ -1,5 +1,5 @@
-// Stills of the built pages: README images, the per-example figure.png, the launch PNGs and the social card art.
-// usage: node tools/shots.mjs [readme|stills|launch|social|all]   (needs Chrome, cwebp, pngquant; run tools/build_site.py first)
+// Stills of the built pages: README images, the gallery figures, the per-example figure.png, the launch PNGs and the social card art.
+// usage: node tools/shots.mjs [readme|stills|launch|gallery|social|all]   (needs Chrome, cwebp, pngquant; run tools/build_site.py first)
 // LAUNCH_DIR overrides where the launch PNGs go (default ~/.orca/bots/opensource-manager/launch-images).
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, mkdirSync, readFileSync, statSync, writeFileSync, renameSync } from "node:fs";
@@ -14,15 +14,18 @@ const tmp = mkdtempSync(join(tmpdir(), "shots-"));
 const what = process.argv[2] || "all";
 const page = dir => join(root, "docs/demo", dir, "index.html");
 
+const FREE = `.hero{height:auto!important;max-height:none!important;min-height:0!important}.fig{flex:none!important}`;
 // the 1280x720 still: title and rule on the left, the figure on the right
-const WIDE = `.top,footer,#app>section:not(:first-of-type):not(#figsec),#figcap,#figsec>h2,#edited,.zoom,.read{display:none!important}
-.page{max-width:none;padding:28px 40px}#app{display:grid;grid-template-columns:480px 1fr;gap:0 40px;align-items:start}
-#app>h1{grid-column:1;margin:0 0 12px;font-size:34px}#app>.sub{grid-column:1}
-#app>section:first-of-type{display:block;grid-column:1;margin-top:8px;border:0;padding:0}#app>section:first-of-type .side{display:none}
-#app>#figsec{display:block;grid-column:2;grid-row:1/span 6;border:0;margin:0;padding:0}.row{display:block}`;
+const WIDE = FREE + `.top,.doc>*:not(section):not(.sub),.doc>section~section,#edited,.zoom,.read{display:none!important}
+.page{padding:28px 40px}.hero,.doc{display:contents!important}#app{display:grid;grid-template-columns:480px 1fr;gap:0 40px;align-items:start;align-content:start}
+#app h1{grid-column:1;margin:0 0 12px;font-size:34px}.doc>.sub{grid-column:1;order:1}
+.doc>section{grid-column:1;order:2;display:block;margin-top:8px;border:0;padding:0}.doc>section .side{display:none}
+#figsec{grid-column:2;grid-row:1/span 6}.fig{height:650px}`;
 // the square still for the README: title above the figure
-const SQUARE = `.top,#app>*:not(h1):not(#figsec),#figcap,#figsec>h2,.zoom,.read{display:none!important}
-.page{padding:16px 20px}#app>h1{margin:0 0 8px;font-size:26px}#app>#figsec{display:block;border:0;margin:0;padding:0}.row{display:block}`;
+const square = h => FREE + `.top,.doc,.zoom,.read{display:none!important}
+.page{padding:16px 20px}h1{margin:0 0 8px;font-size:26px}.fig{height:${h}px}`;
+// the figure alone, for the gallery and the social card
+const BARE = `.top,h1,.doc,.zoom,.read{display:none!important}.page{padding:0}.hero{height:100vh!important;max-height:none!important;min-height:0!important}`;
 
 const c = await launch({ width: 1280, height: 720 });
 async function open(file, width, height, dsf, css = "") {
@@ -53,10 +56,10 @@ function png(from, to, limit) {
 }
 
 if (what === "readme" || what === "all") {
-  await open(page("posthog"), 640, 640, 2, SQUARE);
+  await open(page("posthog"), 640, 640, 2, square(510));
   const b = await box("#figsec");
   webp(await shot("posthog-580", { x: 0, y: 0, width: 640, height: Math.ceil(b.y + b.height + 16) }), join(img, "posthog-580.webp"));
-  await open(page("pytorch"), 640, 640, 2, SQUARE);
+  await open(page("pytorch"), 640, 640, 2, square(400));
   const p = await box("#figsec");
   webp(await shot("pytorch-31", { x: 0, y: 0, width: 640, height: Math.ceil(p.y + p.height + 16) }), join(img, "pytorch-31.webp"));
   await open(page("posthog"), 390, 800, 2);
@@ -81,10 +84,16 @@ if (what === "launch" || what === "all") {
     png(await shot(`${d}-launch`), join(out, `${d}-figure-1280x720.png`), 300);
   }
 }
+if (what === "gallery" || what === "all") {
+  mkdirSync(join(img, "fig"), { recursive: true });
+  for (const p of site) {
+    await open(page(p.dir), 720, 540, 1.75, BARE);
+    webp(await shot(`${p.dir}-gallery`), join(img, "fig", `${p.dir}.webp`), 72);
+  }
+}
 if (what === "social" || what === "all") {
-  await open(page("posthog"), 700, 640, 1, `.top,#app>*:not(#figsec),#figcap,#figsec>h2,.zoom,.read{display:none!important}.page{padding:0}#app>#figsec{display:block;border:0;margin:0;padding:0}.row{display:block}`);
-  const b = await box("#figsec");
-  renameSync(await shot("social-figure", { x: 0, y: 0, width: 700, height: Math.ceil(b.height) }), join(root, "tools/social-posthog.png"));
+  await open(page("posthog"), 700, 500, 1, BARE);
+  renameSync(await shot("social-figure"), join(root, "tools/social-posthog.png"));
   console.log("tools/social-posthog.png");
 }
 c.close();

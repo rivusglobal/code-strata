@@ -29,11 +29,15 @@
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif}
 a{color:var(--link);text-underline-offset:2px}
-.page{max-width:66rem;margin:0 auto;padding:0 16px 64px}
-.top{display:flex;gap:20px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.page{padding:0 16px 64px}.doc{max-width:66rem;margin:0 auto}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,34rem),1fr));gap:20px 24px;margin-top:12px}
+.shots a{display:block;color:var(--ink);text-decoration:none;font-size:14px}.shots a:hover span{text-decoration:underline}
+.shots img{display:block;width:100%;height:auto;border:1px solid var(--rule);margin-bottom:6px}
+.shots em{font-style:normal;color:var(--break);font-weight:500}
+.top{display:flex;gap:20px;align-items:baseline;padding:10px 0 8px;border-bottom:1px solid var(--rule);font-size:13px}
 .top b{font-weight:600;margin-right:auto}.top b .mk{display:inline-block;width:10px;height:10px;background:var(--accent);margin-right:8px}
 .top a{color:var(--mute)}
-h1{font-size:clamp(24px,3.4vw,32px);line-height:1.2;font-weight:600;margin:40px 0 8px;max-width:30em;letter-spacing:-.01em}
+h1{font-size:clamp(20px,2.4vw,28px);line-height:1.2;font-weight:600;margin:10px 0 6px;letter-spacing:-.01em}
 .sub{color:var(--mute);margin:0 0 8px;max-width:40rem;font-size:15px}
 code,.n,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}code{font-size:.85em}
 .cmd{font:13px/1.5 "IBM Plex Mono",monospace;background:#f4f5f6;padding:10px 12px;overflow-x:auto;margin:14px 0;white-space:pre}
@@ -58,6 +62,8 @@ footer p{margin:0 0 .8em}
 <div class="page">
 <div class="top"><b><span class="mk"></span>code-strata</b><a href="https://github.com/rivusglobal/code-strata">Source</a><a href="https://github.com/rivusglobal/code-strata/tree/main/examples">layers.json for each project</a></div>
 <h1>18 real codebases: the import lines that break their layer rules</h1>
+<div class="shots"><a href="demo/posthog/index.html" class="shot"><img src="img/fig/posthog.webp" width="1260" height="945" alt=""><span><b>PostHog</b>: <em>580</em> import lines break the layer rule</span></a><a href="demo/hermes-agent/index.html" class="shot"><img src="img/fig/hermes-agent.webp" width="1260" height="945" alt=""><span><b>Hermes Agent</b>: <em>260</em> import lines break the layer rule</span></a><a href="demo/airflow/index.html" class="shot"><img src="img/fig/airflow.webp" width="1260" height="945" alt=""><span><b>Apache Airflow</b>: <em>149</em> import lines break the layer rule</span></a><a href="demo/univer/index.html" class="shot"><img src="img/fig/univer.webp" width="1260" height="945" alt=""><span><b>Univer</b>: <em>116</em> import lines break the layer rule</span></a><a href="demo/saleor/index.html" class="shot"><img src="img/fig/saleor.webp" width="1260" height="945" alt="" loading="lazy"><span><b>Saleor</b>: <em>73</em> import lines break the layer rule</span></a><a href="demo/ray/index.html" class="shot"><img src="img/fig/ray.webp" width="1260" height="945" alt="" loading="lazy"><span><b>Ray</b>: <em>67</em> import lines break the layer rule</span></a><a href="demo/django/index.html" class="shot"><img src="img/fig/django.webp" width="1260" height="945" alt="" loading="lazy"><span><b>Django</b>: <em>63</em> import lines break the layer rule</span></a><a href="demo/excalidraw/index.html" class="shot"><img src="img/fig/excalidraw.webp" width="1260" height="945" alt="" loading="lazy"><span><b>Excalidraw</b>: <em>52</em> import lines break the layer rule</span></a><a href="demo/gitea/index.html" class="shot"><img src="img/fig/gitea.webp" width="1260" height="945" alt="" loading="lazy"><span><b>Gitea</b>: <em>50</em> import lines break the layer rule</span></a><a href="demo/langflow/index.html" class="shot"><img src="img/fig/langflow.webp" width="1260" height="945" alt="" loading="lazy"><span><b>Langflow</b>: <em>49</em> import lines break the layer rule</span></a><a href="demo/home-assistant/index.html" class="shot"><img src="img/fig/home-assistant.webp" width="1260" height="945" alt="" loading="lazy"><span><b>Home Assistant</b>: <em>48</em> import lines break the layer rule</span></a><a href="demo/ragflow/index.html" class="shot"><img src="img/fig/ragflow.webp" width="1260" height="945" alt="" loading="lazy"><span><b>RAGFlow</b>: <em>40</em> import lines break the layer rule</span></a><a href="demo/superset/index.html" class="shot"><img src="img/fig/superset.webp" width="1260" height="945" alt="" loading="lazy"><span><b>Apache Superset</b>: <em>34</em> import lines break the layer rule</span></a><a href="demo/pytorch/index.html" class="shot"><img src="img/fig/pytorch.webp" width="1260" height="945" alt="" loading="lazy"><span><b>PyTorch</b>: <em>31</em> import lines break the layer rule</span></a><a href="demo/diffusers/index.html" class="shot"><img src="img/fig/diffusers.webp" width="1260" height="945" alt="" loading="lazy"><span><b>Diffusers</b>: <em>25</em> import lines break the layer rule</span></a><a href="demo/opensre/index.html" class="shot"><img src="img/fig/opensre.webp" width="1260" height="945" alt="" loading="lazy"><span><b>OpenSRE</b>: <em>23</em> import lines break the layer rule</span></a><a href="demo/scikit-learn/index.html" class="shot"><img src="img/fig/scikit-learn.webp" width="1260" height="945" alt="" loading="lazy"><span><b>scikit-learn</b>: <em>14</em> import lines break the layer rule</span></a><a href="demo/flask/index.html" class="shot"><img src="img/fig/flask.webp" width="1260" height="945" alt="" loading="lazy"><span><b>Flask</b>: <em>6</em> import lines break the layer rule</span></a></div>
+<div class="doc">
 <p class="sub">code-strata is a skill for your AI coding agent. It checks a codebase against the layers you write down in <code>layers.json</code>, scans the imports (Python, JavaScript/TypeScript, Go) and lists each import line that crosses a rule, with the rule, the commit and a page you can filter. The pages below are projects scanned at a fixed commit.</p>
 <div class="cmd">/plugin marketplace add rivusglobal/code-strata
 /plugin install code-strata@rivusglobal</div>
@@ -68,6 +74,7 @@ footer p{margin:0 0 .8em}
 <p>Synthetic, not a real project: <a href="sample/index.html">the synthetic sample</a>, a made-up monorepo with hand-written layers (14 breaking imports), useful for trying the tool before pointing it at yours.</p>
 <p>Rebuild any page from its committed graph: <code>code-strata build . --config examples/&lt;project&gt;/layers.json --modules examples/&lt;project&gt;/modules.json --out strata.html</code>. Python 3.11+, standard library only. Until the first PyPI release, install from a clone: <code>pip install git+https://github.com/rivusglobal/code-strata</code></p>
 </footer>
+</div>
 </div>
 </body>
 </html>

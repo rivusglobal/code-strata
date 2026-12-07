@@ -29,12 +29,14 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif}
 a{color:var(--link);text-underline-offset:2px}
 button{font:inherit;color:inherit}
-.page{max-width:66rem;margin:0 auto;padding:0 16px 64px}
-.top{display:flex;gap:20px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.page{padding:0 16px 64px}
+.doc,#app>noscript{max-width:66rem;margin:0 auto}
+#figcap{max-width:44rem;margin-top:12px}
+.top{display:flex;gap:20px;align-items:baseline;padding:10px 0 8px;border-bottom:1px solid var(--rule);font-size:13px}
 .top b{font-weight:600;margin-right:auto}
 .top b .mk{display:inline-block;width:10px;height:10px;background:var(--accent);margin-right:8px}
 .top a{color:var(--mute)}
-h1{font-size:clamp(24px,3.4vw,32px);line-height:1.2;font-weight:600;margin:40px 0 8px;max-width:30em;letter-spacing:-.01em}
+h1{font-size:clamp(20px,2.4vw,28px);line-height:1.2;font-weight:600;margin:10px 0 6px;letter-spacing:-.01em}
 .sub{color:var(--mute);margin:0 0 8px;max-width:40rem;font-size:15px}
 .synth{border:1px solid var(--ink);padding:8px 12px;margin:20px 0 0;max-width:40rem;font-size:14px}
 .num,td.n,.mono,code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
@@ -61,12 +63,19 @@ td.same,td.zero{color:#8a9097}
 .edit .cell{padding:2px 0}
 .lnk{all:unset;color:var(--link);text-decoration:underline;text-underline-offset:2px;cursor:pointer;font-size:14px}
 .acts{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0 0}
-.fig{display:block;width:100%;height:auto;font-family:"Instrument Sans",sans-serif;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;--t:1;--k:1}
+.hero:has(#figbox:not([hidden])){display:flex;flex-direction:column;height:100vh;height:100svh;min-height:480px;max-height:calc(125vw + 170px)}
+#figsec,#figsec figure,#figbox{display:flex;flex-direction:column;flex:1;min-height:0;margin:0}
+#figbox[hidden]{display:none}
+#figbox.full{position:fixed;inset:0;z-index:1;background:var(--paper);padding:8px 16px;touch-action:none;overscroll-behavior:contain}
+#figbox.full .fig{touch-action:none}
+.nofs{overflow:hidden}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.fig{display:block;width:100%;flex:1 1 0;min-height:0;font-family:"Instrument Sans",sans-serif;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;--u:1;--k:1}
 .fig:focus{outline:none}
 .fig.z{touch-action:none;cursor:grab;outline:1px solid var(--rule);outline-offset:-1px}
-.fig .lab{font-size:calc(15.5px*var(--t));fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:calc(4px*var(--t));pointer-events:none}
-.fig .lab .num{fill:var(--mute);font-size:calc(13px*var(--t))}
-.fig .lay{font-size:calc(13.5px*var(--t));fill:var(--mute);paint-order:stroke;stroke:#fff;stroke-width:calc(4px*var(--t));pointer-events:none}
+.fig .lab{font-size:calc(14px*var(--u));fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:calc(4px*var(--u));pointer-events:none}
+.fig .lab .num{fill:var(--mute);font-size:calc(12px*var(--u))}
+.fig .lay{font-size:calc(12px*var(--u));fill:var(--mute);paint-order:stroke;stroke:#fff;stroke-width:calc(4px*var(--u));pointer-events:none}
 .lead{fill:none;stroke:#8a9097;stroke-width:1px;vector-effect:non-scaling-stroke;pointer-events:none}
 .ring{fill:none;stroke:var(--ring);stroke-width:calc(1px*var(--k))}
 .arc{cursor:pointer;stroke:var(--ink);stroke-width:calc(6px*var(--k));outline:none}
@@ -78,7 +87,7 @@ td.same,td.zero{color:#8a9097}
 .fig .chord:focus-visible{stroke:var(--link);stroke-opacity:1;stroke-width:calc((var(--w) + 4px)*var(--k))}
 .zoom{display:flex;justify-content:flex-end}
 .zoom button{background:none;border:1px solid var(--rule);margin-left:-1px;min-width:34px;height:32px;padding:0 9px;cursor:pointer;font-size:14px}
-.read{font-size:13px;color:var(--mute);margin:8px 0 0;min-height:3.2em;overflow-wrap:anywhere}.read b{color:var(--ink);font-weight:600}
+.read{font-size:13px;color:var(--mute);margin:6px 0;height:3.2em;flex:none;overflow:auto;overflow-wrap:anywhere}.read b{color:var(--ink);font-weight:600}
 .bar{display:inline-block;height:6px;background:var(--break);vertical-align:middle;margin-right:8px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:0 2rem}
 .two td:first-child{white-space:nowrap}
@@ -97,12 +106,13 @@ footer{margin-top:48px;padding-top:12px;border-top:1px solid var(--rule);font-si
 noscript p{max-width:40rem}
 @media(max-width:900px){.row{grid-template-columns:minmax(0,1fr);gap:0}.side{margin-top:12px}.two{grid-template-columns:1fr}}
 @media(max-width:640px){
- .fig .lab{font-size:calc(22px*var(--t))}.fig .lab .num{font-size:calc(18px*var(--t))}.fig .lay{font-size:calc(19px*var(--t))}
+ .fig .lab{font-size:calc(12px*var(--u))}.fig .lab .num{font-size:calc(11px*var(--u))}.fig .lay{font-size:calc(11px*var(--u))}
+ .read{height:4.8em}
  .imp div{grid-template-columns:1fr}
  .two td:first-child{white-space:normal;overflow-wrap:anywhere}
  .top{gap:14px;flex-wrap:wrap}
 }
-@media print{.acts,.bar-tools,.zoom,.read{display:none}}
+@media print{.acts,.bar-tools,.zoom,.read{display:none}.hero:has(#figbox:not([hidden])){height:auto;max-height:none}.fig{flex:none;height:90vw}}
 </style>
 </head>
 <body>
@@ -176,7 +186,7 @@ function zoomAt(v, base, fx, fy, factor) { // the point at fraction (fx, fy) of 
 /* end zoom math */
 const NARROW = matchMedia("(max-width:640px)");
 let BASE = { x: -100, y: 0, w: 760, h: 610 }; // refitted to the rings and names of each figure
-let view = BASE, labels = () => {}, queued = false;
+let view = BASE, labels = () => {}, fit = () => {}, queued = false;
 const zoomed = () => view.w < BASE.w - .01;
 function setView(v) {
   view = clampView(v, BASE);
@@ -187,7 +197,7 @@ function setView(v) {
 function paint() {
   const svg = $("fig"), t = view.w / BASE.w;
   svg.setAttribute("viewBox", `${view.x} ${view.y} ${view.w} ${view.h}`);
-  svg.style.setProperty("--t", t); // text keeps its size on screen
+  svg.style.setProperty("--u", view.w / svg.clientWidth); // figure units per screen pixel: text keeps its size on screen
   svg.style.setProperty("--k", t ** .75); // strokes thicken a little while the gaps between them open
   svg.classList.toggle("z", zoomed());
   labels();
@@ -195,13 +205,24 @@ function paint() {
 const zoomBy = (factor, fx = .5, fy = .5) => setView(zoomAt(view, BASE, fx, fy, factor));
 const panBy = (dx, dy) => setView({ ...view, x: view.x + dx, y: view.y + dy });
 
+const isFull = () => $("figbox").classList.contains("full");
+function setFull(on) { // a fixed overlay, plus the browser's own full screen where there is one
+  const box = $("figbox"), btn = $("zfull");
+  box.classList.toggle("full", on);
+  document.documentElement.classList.toggle("nofs", on);
+  for (let el = box; el !== document.body; el = el.parentElement) [...el.parentElement.children].forEach(o => { if (o !== el) o.inert = on; });
+  btn.textContent = on ? "Exit full screen" : "Full screen";
+  if (on) box.requestFullscreen?.().catch(() => {});
+  else if (document.fullscreenElement) document.exitFullscreen();
+}
+
 function zoomInput() {
   const svg = $("fig"), ptrs = new Map();
   let dragged = false, gesture = 1;
   const frac = (x, y) => { const r = svg.getBoundingClientRect(); return [(x - r.left) / r.width, (y - r.top) / r.height]; };
   const units = () => view.w / svg.getBoundingClientRect().width;
   svg.addEventListener("wheel", e => {
-    if (!e.ctrlKey && !e.metaKey) return; // a plain wheel scrolls the page
+    if (!e.ctrlKey && !e.metaKey && !isFull()) return; // a plain wheel scrolls the page
     e.preventDefault();
     const d = Math.max(-25, Math.min(25, e.deltaY * (e.deltaMode ? 16 : 1)));
     zoomBy(Math.exp(-d * .01), ...frac(e.clientX, e.clientY));
@@ -237,6 +258,17 @@ function zoomInput() {
   $("zin").onclick = () => zoomBy(1.6);
   $("zout").onclick = () => zoomBy(1 / 1.6);
   $("zreset").onclick = () => setView(BASE);
+  $("zfull").onclick = () => setFull(!isFull());
+  document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && isFull()) setFull(false); });
+  let size = "";
+  new ResizeObserver(() => { // a new box shape: refit, keeping the zoom and its centre
+    const now = `${svg.clientWidth}x${svg.clientHeight}`;
+    if (now === size || !svg.clientHeight) return;
+    size = now;
+    const z = view.w / BASE.w, x = view.x + view.w / 2, y = view.y + view.h / 2;
+    fit();
+    if (z < .999) setView({ w: BASE.w * z, x: x - BASE.w * z / 2, y: y - BASE.h * z / 2 });
+  }).observe(svg);
   $("figbox").addEventListener("keydown", e => {
     dragged = false;
     if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -263,7 +295,7 @@ function figure() {
   const w = st.src.map((v, i) => v + st.dst[i]);
   const inv = w.map((v, i) => v ? i : -1).filter(i => i >= 0);
   const svg = $("fig");
-  labels = () => {};
+  labels = fit = () => {};
   $("figbox").hidden = !inv.length;
   if (!inv.length) { svg.innerHTML = ""; $("figcap").innerHTML = "<p>No import line breaks the rule, so there is nothing to draw.</p>"; return; }
   const nei = new Map(inv.map(i => [i, []]));
@@ -321,12 +353,7 @@ function figure() {
     arcHits.push(`<path class="hit" data-n="${i}" d="${arcPath(R[nodeB[i]], ang.get(i) - half1, ang.get(i) + half1)}"/>`);
   });
   const arcs = inv.map(i => `<path class="arc" tabindex="0" role="button" data-n="${i}" aria-label="${esc(nodeName(i))} in ${esc(B[nodeB[i]])}: ${brkTxt(w[i])}. Press to list them." d="${arcPath(R[nodeB[i]], ang.get(i) - len.get(i) / 2, ang.get(i) + len.get(i) / 2)}" fill="none"/>`);
-  const total = sum(inv), picked = [], bySize = inv.slice().sort((x, y) => w[y] - w[x]);
-  bySize.forEach(i => {
-    if (picked.length >= 10 || w[i] < total * 0.025) return;
-    if (picked.some(j => Math.abs(diff(ang.get(i), ang.get(j))) < 11)) return;
-    picked.push(i);
-  });
+  const bySize = inv.slice().sort((x, y) => w[y] - w[x]);
   svg.innerHTML = `<title>Chord figure of the import lines that break the layer rule</title>` + out.slice(0, NB).join("") + hits.join("") + out.slice(NB).join("") + arcHits.join("") + arcs.join("") + `<g id="labs"></g>`;
   const g = svg.querySelector("#labs");
   const hit = (a, o) => a.x < o.x + o.width && o.x < a.x + a.width && a.y < o.y + o.height && o.y < a.y + a.height;
@@ -350,8 +377,9 @@ function figure() {
     }
     el.remove();
   };
+  let fitting = false;
   labels = () => {
-    const t = view.w / BASE.w;
+    const t = view.w / svg.clientWidth * .9; // text scale, in figure units
     g.innerHTML = B.map((b, i) => `<text class="lay" x="${cx}" y="${(cy + R[i] + 20 * t).toFixed(1)}" text-anchor="middle">${esc(b)}</text>`).join("");
     const boxes = [...g.children].map(e => e.getBBox());
     if (zoomed()) { // name every segment in view that has room, largest first, next to its own ring
@@ -361,19 +389,33 @@ function figure() {
       });
       return;
     }
-    picked.slice(0, NARROW.matches ? 4 : 10).forEach(i => { // whole figure: names outside the outer ring, with a leader to inner segments
-      const at = name(i, R[0] + 14, 1, boxes);
+    // whole figure: names outside the outer ring, with a leader to inner segments; a wider box takes more of them
+    let left = NARROW.matches ? (fitting ? 4 : 10) : (fitting ? 10 : Math.round(svg.clientWidth / 45));
+    bySize.forEach(i => {
+      const at = left > 0 && name(i, R[0] + 14, t, boxes, fitting ? null : view);
       if (!at) return;
+      left--;
       const [x, y, right] = at, [px, py] = pt(R[nodeB[i]] + 4, ang.get(i));
-      if (Math.hypot(x - px, y - py) > 18) g.insertAdjacentHTML("afterbegin", `<path class="lead" d="M${px.toFixed(1)},${py.toFixed(1)}L${(x + (right ? -3 : 3)).toFixed(1)},${y.toFixed(1)}"/>`);
+      if (Math.hypot(x - px, y - py) > 18 * t) g.insertAdjacentHTML("afterbegin", `<path class="lead" d="M${px.toFixed(1)},${py.toFixed(1)}L${(x + (right ? -3 : 3)).toFixed(1)},${y.toFixed(1)}"/>`);
     });
   };
-  BASE = view = { x: -100, y: 0, w: 760, h: 610 };
-  paint();
-  const all = [...g.querySelectorAll("text")].map(e => e.getBBox()).concat({ x: cx - R[0], y: cy - R[0], width: 2 * R[0], height: 2 * R[0] });
-  const x = Math.min(...all.map(a => a.x)) - 8, y = Math.min(...all.map(a => a.y)) - 8;
-  BASE = view = { x, y, w: Math.max(...all.map(a => a.x + a.width)) + 8 - x, h: Math.max(...all.map(a => a.y + a.height)) + 8 - y };
-  paint();
+  // the viewBox takes the shape of the box: first the rings and the largest names, then the spare side or height
+  fit = () => {
+    const shape = svg.clientWidth / svg.clientHeight;
+    const around = (x, y, bw, bh) => { const W = Math.max(bw, bh * shape); return { x: x + (bw - W) / 2, y: y + (bh - W / shape) / 2, w: W, h: W / shape }; };
+    BASE = view = around(cx - 380, cy - 305, 760, 610);
+    fitting = true;
+    for (let pass = 0; pass < 2; pass++) {
+      paint();
+      const all = [...g.querySelectorAll("text")].map(e => e.getBBox()).concat({ x: cx - R[0], y: cy - R[0], width: 2 * R[0], height: 2 * R[0] });
+      const x = Math.min(...all.map(a => a.x)) - 8, y = Math.min(...all.map(a => a.y)) - 8;
+      BASE = view = around(x, y, Math.max(...all.map(a => a.x + a.width)) + 8 - x, Math.max(...all.map(a => a.y + a.height)) + 8 - y);
+    }
+    fitting = false;
+    BASE = view = clampView(BASE, BASE); // the same rounding as Reset gives
+    paint();
+  };
+  fit();
   $("figcap").innerHTML = `<p><b>Figure 1.</b> The ${fmt(st.brk.length)} import lines that break the layer rule. Each ring is a layer, outer ring first: ${B.map(esc).join(", ")}. Each arc is a box of modules, sized by the break lines it sends or receives; each curve is the break lines between two boxes, as wide as their count.</p><p>Hover or focus an arc or curve to light its lines; press it to list them below. Numbers after names are import lines.</p>`;
 }
 
@@ -478,13 +520,18 @@ function build() {
   if (M.home) { const h = $("home"); h.insertAdjacentHTML("beforebegin", `<a href="${esc(M.home)}">All projects</a>`); }
   const cmd = M.example ? `python3 -m code_strata build . --config examples/${M.example}/layers.json --modules examples/${M.example}/modules.json --out strata.html` : `python3 -m code_strata build . --config layers.json --out strata.html`;
   $("app").innerHTML = `
+<div class="hero"><h1 id="h1"></h1>
+<section id="figsec"><h2 class="sr">1 Figure</h2>
+<figure><div id="figbox"><div class="zoom" role="group" aria-label="Figure zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button><button type="button" id="zreset" aria-label="Reset zoom">Reset</button><button type="button" id="zfull">Full screen</button></div>
+<svg id="fig" class="fig" tabindex="-1" role="group" aria-label="Chord figure of the break lines"></svg><p class="read" id="read"></p></div></figure></section></div>
+<div class="doc">
+<div class="side" id="figcap"></div>
 ${M.synthetic ? `<p class="synth"><b>Synthetic.</b> A made-up repo with hand-written layers, not a real project.</p>` : ""}
-<h1 id="h1"></h1>
+<section class="row"><h2><span>2</span>${G.rule ? "The rule" : "The layers"}</h2><div>${ruleBlock()}</div>
+<div class="side"><p>${M.tag === "stated" ? "A rule the project states itself." : M.tag === "reading" ? "Our reading of the project's folders, not a rule it states." : ""}</p></div></section>
 <p class="sub">${M.repo ? `Scan of <a href="https://github.com/${esc(M.repo)}${M.sha ? "/commit/" + esc(M.sha) : ""}">${esc(M.repo)}${M.sha ? " at <span class='mono'>" + esc(M.sha) + "</span>" : ""}</a>: ` : "Scan: "}${fmt(G.modules)} ${esc(lang)} modules in ${NB} layers. Each break is one import line that crosses the layer rule as written. They are for the maintainers to judge: many are deliberate, and none is a verdict on the code or its authors.</p>
 <p class="sub" id="edited" hidden><b>Rules edited.</b> The counts below follow your edits, not <code>layers.json</code>.</p>
-<section class="row"><h2><span>1</span>${G.rule ? "The rule" : "The layers"}</h2><div>${ruleBlock()}</div>
-<div class="side"><p>${M.tag === "stated" ? "A rule the project states itself." : M.tag === "reading" ? "Our reading of the project's folders, not a rule it states." : ""}</p></div></section>
-<section class="row"><h2><span>2</span>Result</h2>
+<section class="row"><h2><span>3</span>Result</h2>
 <table class="facts"><tbody>
 <tr><td>Imports that cross between layers</td><td class="n" id="f-tot"></td></tr>
 <tr><td>Import lines that break the layer rule</td><td class="n b" id="f-brk"></td></tr>
@@ -494,10 +541,6 @@ ${M.synthetic ? `<p class="synth"><b>Synthetic.</b> A made-up repo with hand-wri
 <tr><td>Imports the scan could not resolve</td><td class="n">${fmt(G.unresolved)}</td></tr>
 </tbody></table>
 <div class="side"><p>The count is import lines, not components. A box can hold several.</p></div></section>
-<section class="row" id="figsec"><h2><span>3</span>Figure</h2>
-<figure style="margin:0"><div id="figbox"><div class="zoom" role="group" aria-label="Figure zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button><button type="button" id="zreset" aria-label="Reset zoom">Reset</button></div>
-<svg id="fig" class="fig" tabindex="-1" role="group" aria-label="Chord figure of the break lines"></svg><p class="read" id="read"></p></div></figure>
-<div class="side" id="figcap"></div></section>
 <section class="row"><h2><span>4</span>Imports between layers</h2>
 <div><div class="scroll" tabindex="0" role="region" aria-label="Layer matrix"><table id="mx"></table></div>
 <div class="acts"><button class="lnk" id="edit">Edit rules</button><button class="lnk" id="copy" hidden>Copy rules as JSON</button><button class="lnk" id="reset" hidden>Reset to layers.json</button></div>
@@ -517,7 +560,10 @@ ${M.synthetic ? `<p class="synth"><b>Synthetic.</b> A made-up repo with hand-wri
 <section class="row"><h2><span>7</span>What this scan misses</h2>
 <div><ul class="plain">${miss()}</ul>
 <p class="sub" style="margin-top:14px">Rebuild this page from the committed graph:</p><div class="cmd">${esc(cmd)}</div></div></section>
-<footer>code-strata is MIT licensed. ${M.home ? `<a href="${esc(M.home)}">All projects</a> · ` : ""}<a href="https://github.com/rivusglobal/code-strata">Source and install</a>.</footer>`;
+<footer>code-strata is MIT licensed. ${M.home ? `<a href="${esc(M.home)}">All projects</a> · ` : ""}<a href="https://github.com/rivusglobal/code-strata">Source and install</a>.</footer></div>`;
+  const top = document.querySelector(".top");
+  if (M.repo) top.querySelector("b").insertAdjacentHTML("afterend", M.repo ? `<a href="https://github.com/${esc(M.repo)}${M.sha ? "/commit/" + esc(M.sha) : ""}">${esc(M.repo)}${M.sha ? " at <span class='mono'>" + esc(M.sha) + "</span>" : ""}</a>` : "");
+  document.querySelector(".hero").prepend(top);
   $("q").addEventListener("input", e => { query = e.target.value.trim().toLowerCase(); shown = 10; list(); });
   $("more").onclick = () => { shown = shown === 10 ? 200 : shown + 200; list(); };
   $("collapse").onclick = () => { shown = 10; list(); };
@@ -543,7 +589,10 @@ ${M.synthetic ? `<p class="synth"><b>Synthetic.</b> A made-up repo with hand-wri
   ["tsrc", "tdst"].forEach(id => $(id).addEventListener("click", pickNode));
   $("imps").addEventListener("mouseover", e => { const r = e.target.closest("div[data-a]"); if (r && !filter) lit({ kind: "pair", a: +r.dataset.a, b: +r.dataset.b }); });
   $("imps").addEventListener("mouseout", () => lit());
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && filter) setFilter(null); });
+  document.addEventListener("keydown", e => { // one Esc does one thing: leave full screen first, then clear
+    if (e.key !== "Escape") return;
+    if (isFull()) setFull(false); else if (filter) setFilter(null);
+  });
   all();
   const redraw = () => { figure(); lit(); };
   document.fonts.ready.then(redraw);
