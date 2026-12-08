@@ -143,7 +143,15 @@ function compute() {
 }
 
 const nodeName = i => G.nodes[i].c.startsWith("~small ") ? G.nodes[i].c.slice(7) + ".* (small folders)" : G.nodes[i].c;
-const nodeShort = i => G.nodes[i].c.startsWith("~small ") ? "other folders" : G.nodes[i].c.split(".").pop();
+// figure names for the drawn boxes: the last folder, or "other <parent>"; names that repeat get the path, then the layer
+function shortNames(ids) {
+  const c = i => G.nodes[i].c, small = i => c(i).startsWith("~small ");
+  const names = new Map(ids.map(i => [i, small(i) ? `other ${c(i).slice(7)}` : c(i).split(".").pop()]));
+  const same = i => ids.filter(j => names.get(j) === names.get(i));
+  ids.filter(i => !small(i) && same(i).some(j => c(j) !== c(i))).forEach(i => names.set(i, c(i)));
+  ids.filter(i => same(i).length > 1).forEach(i => names.set(i, `${names.get(i)} (${B[nodeB[i]]})`));
+  return names;
+}
 const brkTxt = n => `${fmt(n)} import line${n === 1 ? "" : "s"}`;
 const lang = { python: "Python", js: "JavaScript/TypeScript", go: "Go" }[G.language] || G.language;
 
@@ -357,7 +365,7 @@ function figure() {
     arcHits.push(`<path class="hit" data-n="${i}" d="${arcPath(R[nodeB[i]], ang.get(i) - half1, ang.get(i) + half1)}"/>`);
   });
   const arcs = inv.map(i => `<path class="arc" tabindex="0" role="button" data-n="${i}" aria-label="${esc(nodeName(i))} in ${esc(B[nodeB[i]])}: ${brkTxt(w[i])}. Press to list them." d="${arcPath(R[nodeB[i]], ang.get(i) - len.get(i) / 2, ang.get(i) + len.get(i) / 2)}" fill="none"/>`);
-  const bySize = inv.slice().sort((x, y) => w[y] - w[x]), rings = MAP ? 1 : NB;
+  const short = shortNames(inv), bySize = inv.slice().sort((x, y) => w[y] - w[x]), rings = MAP ? 1 : NB;
   svg.innerHTML = `<title>Chord figure of the import lines ${MAP ? "between parts" : "that break the layer rule"}</title>` + out.slice(0, rings).join("") + hits.join("") + out.slice(rings).join("") + arcHits.join("") + arcs.join("") + `<g id="labs"></g>`;
   const g = svg.querySelector("#labs");
   const hit = (a, o) => a.x < o.x + o.width && o.x < a.x + a.width && a.y < o.y + o.height && o.y < a.y + a.height;
@@ -367,12 +375,15 @@ function figure() {
     return near < r + 3 && far > r - 3;
   });
   // names a segment at radius r, nudged up or down until it clears the rings, the other names and the frame
-  const name = (i, r, t, boxes, frame, deg = ang.get(i), text = nodeShort(i), num = w[i]) => {
+  const name = (i, r, t, boxes, frame, deg = ang.get(i), text = short.get(i), num = w[i]) => {
     const [x, y] = pt(r, deg), right = x >= cx;
-    g.insertAdjacentHTML("beforeend", `<text class="lab" x="${x.toFixed(1)}" text-anchor="${right ? "start" : "end"}">${esc(text)} <tspan class="num">${num}</tspan></text>`);
-    const el = g.lastChild;
+    // on a narrow screen a path or layer goes on a second line, so a long name does not shrink the figure
+    const at = `x="${x.toFixed(1)}"`, lines = NARROW.matches ? text.split(/ (?=\()|(?<=\.)|(?<=^other) /) : [text];
+    const body = lines.map((l, n) => n ? `<tspan ${at} dy="1.15em">${esc(l)}</tspan>` : esc(l)).join("");
+    g.insertAdjacentHTML("beforeend", `<text class="lab" ${at} text-anchor="${right ? "start" : "end"}">${body} <tspan class="num">${num}</tspan></text>`);
+    const el = g.lastChild, up = y < cy ? (lines.length - 1) * 15 * t : 0; // above the middle it grows upward, off the ring
     for (const dy of [0, -18, 18, -36, 36, -54, 54, -72, 72]) {
-      el.setAttribute("y", (y + (5 + dy) * t).toFixed(1));
+      el.setAttribute("y", (y - up + (5 + dy) * t).toFixed(1));
       const a = el.getBBox();
       if (onRing(a) || boxes.some(o => hit(a, o))) continue;
       if (frame && (a.x < frame.x || a.y < frame.y || a.x + a.width > frame.x + frame.w || a.y + a.height > frame.y + frame.h)) continue;
@@ -414,7 +425,7 @@ function figure() {
     const around = (x, y, bw, bh) => { const W = Math.max(bw, bh * shape); return { x: x + (bw - W) / 2, y: y + (bh - W / shape) / 2, w: W, h: W / shape }; };
     BASE = view = around(cx - 380, cy - 305, 760, 610);
     fitting = true;
-    for (let pass = 0; pass < 2; pass++) {
+    for (let pass = 0; pass < 8; pass++) { // text scales with the view, so the fit settles over a few rounds
       paint();
       const all = [...g.querySelectorAll("text")].map(e => e.getBBox()).concat({ x: cx - R[0], y: cy - R[0], width: 2 * R[0], height: 2 * R[0] });
       const x = Math.min(...all.map(a => a.x)) - 8, y = Math.min(...all.map(a => a.y)) - 8;
@@ -572,9 +583,11 @@ ${M.synthetic ? `<p class="synth"><b>Synthetic.</b> A made-up repo with hand-wri
 <section class="row"><h2><span>7</span>What this scan misses</h2>
 <div><ul class="plain">${miss()}</ul>
 <p class="sub" style="margin-top:14px">Rebuild this page from the committed graph:</p><div class="cmd">${esc(cmd)}</div></div></section>
+${M.own ? `<section class="row"><div>${M.own}</div></section>` : ""}
 <footer>code-strata is MIT licensed. ${M.home ? `<a href="${esc(M.home)}">All projects</a> · ` : ""}<a href="https://github.com/rivusglobal/code-strata">Source and install</a>.</footer></div>`;
   const top = document.querySelector(".top");
   if (M.repo) top.querySelector("b").insertAdjacentHTML("afterend", M.repo ? `<a href="https://github.com/${esc(M.repo)}${M.sha ? "/commit/" + esc(M.sha) : ""}">${esc(M.repo)}${M.sha ? " at <span class='mono'>" + esc(M.sha) + "</span>" : ""}</a>` : "");
+  if (M.own) { top.insertAdjacentHTML("beforeend", M.ownButton); document.querySelector(".page").insertAdjacentHTML("beforeend", `<div id="own" popover>${M.own}</div>`); }
   document.querySelector(".hero").prepend(top);
   $("q").addEventListener("input", e => { query = e.target.value.trim().toLowerCase(); shown = 10; list(); });
   $("more").onclick = () => { shown = shown === 10 ? 200 : shown + 200; list(); };
@@ -602,7 +615,7 @@ ${M.synthetic ? `<p class="synth"><b>Synthetic.</b> A made-up repo with hand-wri
   $("imps").addEventListener("mouseover", e => { const r = e.target.closest("div[data-a]"); if (r && !filter) lit({ kind: "pair", a: +r.dataset.a, b: +r.dataset.b }); });
   $("imps").addEventListener("mouseout", () => lit());
   document.addEventListener("keydown", e => { // one Esc does one thing: leave full screen first, then clear
-    if (e.key !== "Escape") return;
+    if (e.key !== "Escape" || $("own")?.matches(":popover-open")) return;
     if (isFull()) setFull(false); else if (filter) setFilter(null);
   });
   all();

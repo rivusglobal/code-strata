@@ -27,6 +27,27 @@ SITE = json.loads((ROOT / "docs/site.json").read_text())
 STARS_READ = "2026-12-07"  # the day the "stars" numbers in docs/site.json were read from GitHub
 
 
+# The three lines the README gives; tests/test_docs_demo.py holds the two together.
+OWN_LINES = ["/plugin marketplace add rivusglobal/code-strata", "/plugin install code-strata@rivusglobal",
+             "Use the code-strata skill to check the layers of this repo. Show me the layers.json before you build."]
+# inline handler: the block is inserted with innerHTML on project pages, where a <script> would not run
+OWN_COPY = ("const b=this,t=b.previousElementSibling;(navigator.clipboard?navigator.clipboard.writeText(t.textContent):Promise.reject())"
+            ".then(()=>b.textContent='Copied',()=>{getSelection().selectAllChildren(t);b.textContent='Selected'})")
+OWN_BUTTON = '<button type="button" class="own-btn" popovertarget="own">Check your own repo</button>'
+OWN_CSS = """<style>
+.own-btn{font:600 13px/1.4 "Instrument Sans",system-ui,sans-serif;background:var(--ink);color:#fff;border:1px solid var(--ink);padding:3px 10px;cursor:pointer}
+#own{width:min(38rem,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;padding:16px;border:1px solid var(--ink);background:#fff;color:var(--ink)}
+.own h2{font-size:18px;font-weight:600;margin:0 0 6px}.own p{margin:0 0 8px;font-size:14px;max-width:40rem}
+.own .line{display:flex;gap:8px;align-items:stretch;margin:0 0 6px}
+.own code{flex:1;min-width:0;background:#f4f5f6;padding:8px 10px;font-size:13px;overflow-wrap:anywhere}
+.own .line button{flex:none;min-width:5.5em;background:#fff;color:var(--ink);border:1px solid var(--ink);cursor:pointer;font-size:13px}
+</style>"""
+OWN = (OWN_CSS + '<div class="own"><h2>Check your own repo</h2><p>In Claude Code, type the first two lines one at a time, then paste the prompt.</p>'
+       + "".join(f'<div class="line"><code>{E(t)}</code><button type="button" aria-label="Copy line {i}" onclick="{E(OWN_COPY)}">Copy</button></div>'
+                 for i, t in enumerate(OWN_LINES, 1))
+       + f'<p>Needs Python 3.11+. <a href="{GH}#can-an-ai-coding-agent-run-it">Other agents and the command line: see the README</a>.</p></div>')
+
+
 def stars(p: dict) -> str:
     return f"{round(p['stars'] / 1000)}k ★"
 
@@ -81,7 +102,7 @@ def project_page(p: dict) -> tuple[dict, str]:
           "codeSampleType": "full solution", "isBasedOn": f"https://github.com/{p['repo']}/commit/{p['sha']}",
           "isPartOf": {"@type": "SoftwareApplication", "name": "code-strata", "url": f"{PAGES}/"}, "url": f"{PAGES}/{path}"}
     meta = {"title": p["name"], "pageTitle": title, "head": head(title, desc, path, ld), "repo": p["repo"], "sha": p["sha"],
-            "src": p["src"], "srcLabel": p["srcLabel"], "tag": p["tag"], "example": p["example"], "home": "../../index.html",
+            "src": p["src"], "srcLabel": p["srcLabel"], "tag": p["tag"], "example": p["example"], "home": "../../index.html", "ownButton": OWN_BUTTON, "own": OWN,
             "about": f"{p['about']} {stars(p)[:-2]} stars on GitHub (read {STARS_READ})."}
     return data, core.render(data, cfg, meta)
 
@@ -95,7 +116,7 @@ def sample_page() -> tuple[dict, str]:
           "programmingLanguage": "Python", "codeRepository": GH,
           "isPartOf": {"@type": "SoftwareApplication", "name": "code-strata", "url": f"{PAGES}/"}}
     meta = {"title": "Crumb Wholesale (sample)", "pageTitle": title, "head": head(title, desc, "sample/index.html", ld),
-            "example": "sample", "home": "../index.html", "synthetic": True}
+            "example": "sample", "home": "../index.html", "synthetic": True, "ownButton": OWN_BUTTON, "own": OWN}
     return data, core.render(data, cfg, meta)
 
 
@@ -116,7 +137,6 @@ a{color:var(--link);text-underline-offset:2px}
 h1{font-size:clamp(20px,2.4vw,28px);line-height:1.2;font-weight:600;margin:10px 0 6px;letter-spacing:-.01em}
 .sub{color:var(--mute);margin:0 0 8px;max-width:40rem;font-size:15px}
 code,.n,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}code{font-size:.85em}
-.cmd{font:13px/1.5 "IBM Plex Mono",monospace;background:#f4f5f6;padding:10px 12px;overflow-x:auto;margin:14px 0;white-space:pre}
 table{border-collapse:collapse;width:100%;font-size:14px;margin-top:28px}
 th{font-weight:400;color:var(--mute);text-align:right;padding:4px 8px;border-bottom:1px solid var(--ink);font-size:13px}
 th.l{text-align:left}th:first-child,td:first-child{padding-left:0}
@@ -183,14 +203,14 @@ def gallery(rows: list[tuple[dict, dict]], sample_n: int) -> str:
 </head>
 <body>
 <div class="page">
-<div class="top"><b><span class="mk"></span>code-strata</b><a href="{GH}">Source</a><a href="{GH}/tree/main/examples">layers.json for each project</a></div>
+<div class="top"><b><span class="mk"></span>code-strata</b><a href="{GH}">Source</a><a href="{GH}/tree/main/examples">layers.json for each project</a>{OWN_BUTTON}</div>
+<div id="own" popover>{OWN}</div>
 <h1>{len(rows)} well-known codebases: how their parts import each other</h1>
 <p class="sub">Ordered by GitHub stars (read {STARS_READ}). A <b>rule check</b> counts the import lines that break a layer rule the project wrote down. An <b>import map</b> only shows which parts import which: nothing on it is checked or marked right or wrong.</p>
 <div class="shots">{shots}</div>
 <div class="doc">
 <p class="sub">code-strata is a skill for your AI coding agent. It checks a codebase against the layers you write down in <code>layers.json</code>, scans the imports (Python, JavaScript/TypeScript, Go) and lists each import line that crosses a rule, with the rule, the commit and a page you can filter. The pages below are projects scanned at a fixed commit.</p>
-<div class="cmd">/plugin marketplace add rivusglobal/code-strata
-/plugin install code-strata@rivusglobal</div>
+{OWN}
 <p class="sub"><b>{len(rows)}</b> real projects, <b>{mods:,}</b> modules scanned: {len(checks)} rule checks with <b>{breaks:,}</b> import lines that cross a rule, and {maps} import maps.</p>
 <table><thead><tr><th class="l">Project</th><th>Stars</th><th class="l">What it is</th><th>Import lines</th><th>Modules</th><th>Commit</th></tr></thead><tbody>{body}</tbody></table>
 <footer>

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Every gallery and demo page has a "Check your own repo" button on the first screen, with copy buttons for the two plugin install lines and the prompt, and the same block near the end. Pages the CLI builds do not have it.
+- Figure names no longer repeat: small folders are named after their parent ("other agent"), and folders that share a name get their path or layer.
 - Six pages whose layers were our own reading, not a rule the project states (Django, Home Assistant, Excalidraw, Apache Superset, scikit-learn, Flask), are now import maps. The gallery has 12 rule checks (1,463 breaking import lines, was 1,680) and 30 maps. The Gitea page now quotes the rule it checks.
 - The Home Assistant graph now includes the `script` and `brands` integrations and `generated/`, which its excludes had dropped.
 - 24 import maps of well-known repositories (which top-level folders or packages import which, with no rule checked). `layers.json` takes `"map": true` to draw one.
