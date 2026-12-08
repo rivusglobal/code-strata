@@ -17,7 +17,7 @@ Then ask your agent (copy and paste):
 Use the code-strata skill to check the layers of this repo. Show me the layers.json before you build.
 ```
 
-<a href="https://rivusglobal.github.io/code-strata/demo/pytorch/index.html"><img alt="code-strata on PyTorch Inductor: the 31 import lines from the runtime layer back into the compiler layer, drawn as red curves" src="https://rivusglobal.github.io/code-strata/img/pytorch-31.webp" width="480"></a>
+<a href="https://rivusglobal.github.io/code-strata/demo/hermes-agent/index.html"><img alt="code-strata on Hermes Agent: the 260 import lines between core and the bundled plugins that cross the rule in its AGENTS.md, drawn as red curves" src="https://rivusglobal.github.io/code-strata/img/hermes-260.webp" width="480"></a>
 
 Coding agents add code fast, and nothing checks the structure as the codebase grows: imports pile up across layers until nobody can say what depends on what. code-strata is the check. You give the agent a layer map, a small `layers.json`; it scans your imports, lists every one that crosses a layer rule you wrote, and opens one HTML page so you can see them. It makes the breaks visible; whether and how to fix each one stays your call.
 
@@ -32,22 +32,27 @@ In technical terms, code-strata is a layered-architecture violation checker for 
 
 On real projects, the counts below are imports that cross the rule as written, for the maintainers to judge, not bugs.
 
-PyTorch's own README says the Inductor runtime *"should not import from other files in `torch._inductor.*`"*; code-strata reads the imports and finds **31** that do (the figure above). Hermes Agent's own `AGENTS.md` says core never imports a specific bundled plugin, and plugins use only the published plugin API; **260** imports cross that line. PostHog's architecture doc says core may import a product only through its facade; **580** imports go around it. Ray's docs say its libraries should not depend on `ray._private`; **67** imports do.
+Hermes Agent's own `AGENTS.md` says *"core never imports a specific bundled plugin, and plugins use only the published plugin API"*; code-strata reads the imports and finds **260** that cross that line (the figure above), the existing ones Hermes' CI keeps in a baseline. PostHog's architecture doc says core may import a product only through its facade; **449** imports go around it. Ray's docs say its libraries should not depend on `ray._private`; **67** imports do.
 
 ```
-$ python3 -m code_strata build . --config examples/pytorch/layers.json --modules examples/pytorch/modules.json --out strata.html
-build: 36 boxes, 1521 cross-layer imports, 31 break the rules -> strata.html
-  runtime -> inductor: 31
-    e.g. torch._inductor.runtime.autotune_cache -> torch._inductor.cache_key  (x28 between torch._inductor.runtime and ~small torch)
+$ python3 -m code_strata build . --config examples/hermes-agent/layers.json --modules examples/hermes-agent/modules.json --out strata.html
+build: 114 boxes, 5980 cross-layer imports, 260 break the rules -> strata.html
+  plugin modules -> core: 245
+  core -> plugin modules: 15
+    e.g. plugins.platforms.a2a.adapter -> hermes_cli.profiles  (x50 between plugins.platforms and ~small hermes_cli)
+    e.g. plugins.platforms.a2a.adapter -> gateway.session_a2a  (x33 between plugins.platforms and ~small gateway)
+    e.g. plugins.platforms.a2a.security -> agent.proxy_bypass  (x27 between plugins.platforms and ~small agent)
+    e.g. plugins.platforms.bluebubbles.adapter -> gateway.platforms.media_cache  (x23 between plugins.platforms and gateway.platforms)
+    e.g. plugins.disk-cleanup.disk_cleanup -> hermes_cli.source_check  (x16 between ~small plugins and ~small hermes_cli)
 ```
 
-That run uses the PyTorch graph checked into this repo, so you can repeat it from a clone without PyTorch.
+That run uses the Hermes Agent graph checked into this repo, so you can repeat it from a clone without Hermes Agent.
 
 ## What does code-strata do?
 
 You describe the layers in a small JSON file. code-strata reads your imports, puts every module in a layer, and writes one HTML file that shows the imports going the wrong way, so a vague "this code is tangled" becomes a list a maintainer can act on. Python 3.11+, standard library only; it reads Python, JS/TS and Go.
 
-[Live demo](https://rivusglobal.github.io/code-strata/) · [twelve real projects checked against their own rules](#which-real-projects-have-layer-violations) · [maps of 30 well-known repositories](#maps-of-well-known-repositories) · [why a break matters](#why-does-a-layer-violation-matter) · [FAQ](#faq)
+[Live demo](https://rivusglobal.github.io/code-strata/) · [ten real projects checked against their own rules](#which-real-projects-have-layer-violations) · [maps of 32 well-known repositories](#maps-of-well-known-repositories) · [why a break matters](#why-does-a-layer-violation-matter) · [FAQ](#faq)
 
 ## How do I find imports that break my layers?
 
@@ -71,13 +76,13 @@ To use it as a CI check, add `--max-breaks N`: the page is still written, and th
 
 ## What does the layer-violation page show?
 
-One page, top to bottom: the rule quoted with its source file and commit, the count, a figure, the layer matrix, the boxes where the breaks start and land, and every breaking import. In the figure each ring is a layer, each arc is a box of modules and each red curve is the import lines between two boxes. Hover or focus an arc or curve to light its lines, press it to list them; the list starts at 10 lines, has a filter box and a "Show all" button, and stays quick on large graphs (PostHog: 580 lines). This is the list after pressing the curve from `posthog.temporal` to `products.ai_observability` on PostHog:
+One page, top to bottom: the rule quoted with its source file and commit, the count, a figure, the layer matrix, the boxes where the breaks start and land, and every breaking import. In the figure each ring is a layer, each arc is a box of modules and each red curve is the import lines between two boxes. Hover or focus an arc or curve to light its lines, press it to list them; the list starts at 10 lines, has a filter box and a "Show all" button, and stays quick on large graphs (PostHog: 449 lines). This is the list after pressing the curve from `posthog.management` to `products.cdp` on PostHog:
 
-<img alt="Import list on PostHog filtered to posthog.temporal importing products.ai_observability: 64 import lines, with the first rows" src="https://rivusglobal.github.io/code-strata/img/posthog-list.webp" width="480">
+<img alt="Import list on PostHog filtered to posthog.management importing products.cdp: 22 import lines, with the first rows" src="https://rivusglobal.github.io/code-strata/img/posthog-list.webp" width="480">
 
 The matrix is the allow matrix. "Edit rules" lets you press a cell to allow or forbid that layer pair, and every count updates, so you can see what a rule change would do before you change it. "Copy rules as JSON" gives you the edited matrix to paste back into `layers.json`; a red number in the matrix lists the lines behind it.
 
-<img alt="Layer matrix on PostHog: core, facade, internals and other, with core importing internals forbidden and 580 import lines breaking the rule" src="https://rivusglobal.github.io/code-strata/img/posthog-rules.webp" width="480">
+<img alt="Layer matrix on PostHog: core, registration, facade, wiring, internals and other, with core importing wiring or internals forbidden and 449 import lines breaking the rule" src="https://rivusglobal.github.io/code-strata/img/posthog-rules.webp" width="480">
 
 ## Which real projects have layer violations?
 
@@ -86,21 +91,19 @@ Each example is a real open-source project, a layer rule it wrote down itself, a
 | project | language | the rule | imports across layers | break it |
 |---|---|---|---|---|
 | [Hermes Agent](https://github.com/rivusglobal/code-strata/blob/main/examples/hermes-agent) | Python | core never imports a specific bundled plugin, and plugins use only the published plugin API, as Hermes' `AGENTS.md` states and a CI baseline ratchets | 5,980 | **260**: 245 plugins into core internals, 15 core into plugins |
-| [PostHog](https://github.com/rivusglobal/code-strata/blob/main/examples/posthog) | Python | core imports a product only through its `backend/facade/`, as PostHog's architecture doc states | 23,735 | **580**: core into product internals, 286 of them into `backend.models` |
-| [Apache Airflow](https://github.com/rivusglobal/code-strata/blob/main/examples/airflow) | Python | core and the Task SDK do not import each other, as Airflow's own pre-commit hooks check | 149 | **149**: 103 core to SDK, 46 SDK to core |
+| [PostHog](https://github.com/rivusglobal/code-strata/blob/main/examples/posthog) | Python | core imports a product only through its `backend/facade/`, as PostHog's architecture doc states | 27,171 | **449**: core past what a product exports, 251 of them into `backend.models` |
 | [Saleor](https://github.com/rivusglobal/code-strata/blob/main/examples/saleor) | Python | non-GraphQL code never imports the `graphql` layer, as Saleor's AGENTS.md states | 2,657 | **73**, from 54 domain modules |
 | [Univer](https://github.com/rivusglobal/code-strata/blob/main/examples/univer) | TypeScript | inside each plugin, `commands > services > models > common`, as Univer's CONTRIBUTING.md states | 3,950 | **116**: 87 of them services importing commands |
 | [Ray](https://github.com/rivusglobal/code-strata/blob/main/examples/ray) | Python | the five libraries do not depend on `ray._private`, as Ray's `_common/README.md` states | 1,964 | **67**: `ray.train` 34, `ray.data` 21 |
-| [PyTorch](https://github.com/rivusglobal/code-strata/blob/main/examples/pytorch) | Python | `torch._inductor.runtime` must not import the rest of `torch._inductor`, as PyTorch's own README states | 1,521 | **31** imports back into the compiler, in 12 modules |
-| [Diffusers](https://github.com/rivusglobal/code-strata/blob/main/examples/diffusers) | Python | modular pipeline blocks do not import `diffusers.pipelines.*`, as Diffusers' own modular-pipelines reference states | 3,705 | **25** from 19 modules; `ltx2` 8, `cosmos` 4 |
+| [Diffusers](https://github.com/rivusglobal/code-strata/blob/main/examples/diffusers) | Python | modular pipeline blocks do not import `diffusers.pipelines.*`, as Diffusers' own modular-pipelines reference states | 3,780 | **21** from 16 modules; `ltx2` 8 |
 | [Langflow](https://github.com/rivusglobal/code-strata/blob/main/examples/langflow) | Python | `lfx` must not import `langflow.*`, as Langflow's architecture guide states (it calls the existing ones known violations) | 2,214 | **49** from 20 `lfx` modules; `lfx.components` 16, `lfx.mcp` 11 |
-| [RAGFlow](https://github.com/rivusglobal/code-strata/blob/main/examples/ragflow) | TypeScript | the shared web layers (`components`, `hooks`, `services`, `utils`) do not import `src/pages`, as RAGFlow's `web/AGENTS.md` states | 3,736 | **40**: 28 into `pages/agent`; 12 from the legacy exception the guide names |
-| [OpenSRE](https://github.com/rivusglobal/code-strata/blob/main/examples/opensre) | Python | a lower package tier never imports a higher one, as OpenSRE's `docs/ARCHITECTURE.md` states and import-linter checks against a debt list | 3,248 | **23**, the debt list one for one: 16 `tools` into `integrations` |
+| [RAGFlow](https://github.com/rivusglobal/code-strata/blob/main/examples/ragflow) | TypeScript | the shared web layers (`components`, `hooks`, `services`, `utils`) do not import `src/pages`, as RAGFlow's `web/AGENTS.md` states, legacy exceptions apart | 3,736 | **27**: 15 into `pages/agent`; the 13 from the legacy folder the guide names are not counted |
+| [OpenSRE](https://github.com/rivusglobal/code-strata/blob/main/examples/opensre) | Python | a lower package tier never imports a higher one, as OpenSRE's `docs/ARCHITECTURE.md` states and import-linter checks against a debt list | 3,258 | **19**, all on its debt list: 16 `tools` into `integrations` |
 | [Gitea](https://github.com/rivusglobal/code-strata/blob/main/examples/gitea) | Go | `cmd > routers > services > models > modules`, as Gitea's own guide states it | 2,562 | **50**: the bottom layer (`modules`) imports `models` 47 times |
 
 ## Maps of well-known repositories
 
-For 30 well-known and trending repositories the gallery has an [import map](https://rivusglobal.github.io/code-strata/): the same figure, showing which top-level folders or packages import which. A map is not a check; nothing on it counts against the project. Stars were read on 2026-12-07.
+For 32 well-known and trending repositories the gallery has an [import map](https://rivusglobal.github.io/code-strata/): the same figure, showing which top-level folders or packages import which. A map is not a check; nothing on it counts against the project. Stars were read on 2026-12-07.
 
 | map | what it is | stars | import lines between parts | modules |
 |---|---|---|---|---|
@@ -125,6 +128,7 @@ For 30 well-known and trending repositories the gallery has an [import map](http
 | [Immich](https://github.com/rivusglobal/code-strata/blob/main/examples/immich) | A self-hosted photo and video library. | 121k | 1,682 | 488 |
 | [Supabase](https://github.com/rivusglobal/code-strata/blob/main/examples/supabase) | A hosted backend built on the Postgres database. | 116k | 9,302 | 4,112 |
 | [Gemini CLI](https://github.com/rivusglobal/code-strata/blob/main/examples/gemini-cli) | Google's open-source AI agent for the terminal. | 110k | 327 | 1,100 |
+| [PyTorch](https://github.com/rivusglobal/code-strata/blob/main/examples/pytorch) | A deep learning framework used to build and train AI models. | 106k | 5,294 | 2,606 |
 | [FastAPI](https://github.com/rivusglobal/code-strata/blob/main/examples/fastapi) | A Python framework for building web APIs. | 105k | 63 | 54 |
 | [Playwright](https://github.com/rivusglobal/code-strata/blob/main/examples/playwright) | A library that drives web browsers for testing and automation. | 102k | 1,047 | 741 |
 | [Tailwind CSS](https://github.com/rivusglobal/code-strata/blob/main/examples/tailwindcss) | A CSS framework built from small utility classes. | 99k | 148 | 179 |
@@ -134,6 +138,7 @@ For 30 well-known and trending repositories the gallery has an [import map](http
 | [Apache Superset](https://github.com/rivusglobal/code-strata/blob/main/examples/superset) | A web app for data dashboards and charts. | 76k | 3,850 | 1,286 |
 | [Flask](https://github.com/rivusglobal/code-strata/blob/main/examples/real) | A small Python web framework. | 75k | 19 | 24 |
 | [scikit-learn](https://github.com/rivusglobal/code-strata/blob/main/examples/scikit-learn) | A Python machine learning library. | 69k | 1,129 | 344 |
+| [Apache Airflow](https://github.com/rivusglobal/code-strata/blob/main/examples/airflow) | A platform that schedules and monitors data pipelines. | 48k | 1,609 | 881 |
 
 To draw one of your own repo, add `"map": true` to `layers.json` ([config](https://github.com/rivusglobal/code-strata/blob/main/docs/config.md)).
 
@@ -141,12 +146,12 @@ To draw one of your own repo, add `"map": true` to `layers.json` ([config](https
 
 A break is not a bug: the code runs. It is a cost on later changes.
 
-- **Circular imports.** Apache Airflow's core and Task SDK are meant not to import each other, yet 103 import lines go one way and 46 the other. Cycles cause import-order bugs and stop you splitting a package out.
+- **Circular imports.** Saleor's `graphql` layer sits on top of the domain code, yet 73 import lines go from domain code back into it. Cycles cause import-order bugs and stop you splitting or testing either side alone.
 - **A lower layer you cannot use alone.** Gitea's `modules` is meant to be the foundation, but 12 of its packages import `models`, so they cannot be used or tested without the database layer.
 - **Changes ripple the wrong way.** When the base depends on a higher layer, editing the higher one can break the base.
 - **Rules erode.** Gitea writes its rule down and still has 50 breaks. A rule nobody checks drifts one import at a time until the docs no longer describe the code. Run `build --max-breaks N` in CI with N set to today's count and the number can only go down.
 
-Not every break should be fixed. Some are deliberate: 12 of RAGFlow's 40 come from a legacy exception its own guide names, and OpenSRE's 23 are the debt list its checker already allows.
+Not every break should be fixed. Some are deliberate: RAGFlow's own guide says legacy exceptions exist, and OpenSRE's 19 are on the debt list its checker already allows.
 
 ## How does the import rule check work?
 

@@ -4,7 +4,7 @@
 `804081b3dd58c423b07299e0cf43d6f6096f53fb` (2,307 Python modules in its seven first-party packages, tests excluded). OpenSRE is
 Apache-2.0 licensed; nothing of its source is copied here, only module names and the import graph between them.
 
-![Figure for OpenSRE: the 23 import lines that break the layer rule, drawn as red curves between the layers](figure.png)
+![Figure for OpenSRE: the 19 import lines that break the layer rule, drawn as red curves between the layers](figure.png)
 
 ## The rule
 
@@ -15,19 +15,22 @@ peers"*, with a table of what each package may and must never import: `surfaces`
 `.importlinter`"*; `core` and `infrastructure`, which may import each other, below those; `config`, which imports nothing first-party, at
 the bottom.
 
+The table excepts *"three tracked CLI/REPL gateway-command edges listed in `.importlinter`"*, so those three modules are their own layer,
+`gateway commands`, which may import `gateway`.
+
 The layers here are that table, one layer per package. The rule is checked: `make check-imports` runs import-linter with the contract in
 [`.importlinter`](https://github.com/Tracer-Cloud/opensre/blob/804081b3dd58c423b07299e0cf43d6f6096f53fb/.importlinter#L17-L55), whose
 `ignore_imports` list carries the known edges as debt (*"Remove ignore_imports entries as refactors land"*).
 
 ## What it finds
 
-3,248 imports cross between the seven layers; **23 cross a tier rule**. They match the `ignore_imports` list one for one: the list has
-24 entries, and the 24th (`tools.cross_vendor.resolve_merge_conflicts.errors -> integrations.git`) is under `if TYPE_CHECKING:`, which
-code-strata skips. So these are known, baselined imports, for the OpenSRE maintainers to judge; they are not bugs, and no blame is meant.
+3,258 imports cross between the eight layers; **19 cross a tier rule**. `.importlinter`'s `ignore_imports` lists them as debt, along with the
+four gateway-command imports the doc excepts and one under `if TYPE_CHECKING:`
+(`tools.cross_vendor.resolve_merge_conflicts.errors -> integrations.git`), which code-strata skips. So these are known, baselined imports, for
+the OpenSRE maintainers to judge; they are not bugs, and no blame is meant.
 
 - `tools` into `integrations`: 16, 13 of them from the two cross-vendor workflows (`fix_sentry_issue`, `resolve_merge_conflicts`)
   reaching `integrations.git`, `.github`, `.coding_agent` and `.sentry`.
-- `surfaces` into `gateway`: 4, from the three CLI/REPL gateway-command modules the doc names as tracked.
 - `infrastructure` into `integrations`: 3 (GitHub identity for analytics, Sentry error reporting, scheduler credentials).
 
 ## Reproduce
@@ -42,23 +45,15 @@ To rescan, check out the commit above and run `python3 -m code_strata scan <chec
 - `main.py` at the repo root, `tests/`, `docs/` and `scripts/` are not scanned. The import-linter contract is transitive; this count is
   direct imports only, which is what the `ignore_imports` list records.
 
-## The 23 imports
+## The 19 imports
 
-
-### infrastructure imports integrations
+### infrastructure imports integrations (3)
 
 - `infrastructure.analytics.github_identity` -> `integrations.github`
 - `infrastructure.observability.errors.sentry` -> `integrations.llm_cli`
 - `infrastructure.scheduling.scheduler.credentials` -> `integrations.catalog`
 
-### surfaces imports gateway
-
-- `surfaces.cli.commands.gateway` -> `gateway.core.process`
-- `surfaces.gateway_entry` -> `gateway.core.lifecycle.controller`
-- `surfaces.gateway_entry` -> `gateway.web.web_server`
-- `surfaces.interactive_shell.command_registry.gateway_cmds` -> `gateway.core.process`
-
-### tools imports integrations
+### tools imports integrations (16)
 
 - `tools.cross_vendor.fix_sentry_issue.context` -> `integrations.sentry`
 - `tools.cross_vendor.fix_sentry_issue.context` -> `integrations.sentry.issue_url`

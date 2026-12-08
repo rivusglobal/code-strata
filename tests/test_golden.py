@@ -115,8 +115,8 @@ class RealExample(unittest.TestCase):
         self.assertEqual((modules, tot, viol), (364, 2562, 50))
         self.assertEqual(pairs[("modules", "models")], 47)
 
-    def test_pytorch_example_numbers(self):
-        self.assertEqual(self.numbers("pytorch")[:3], (2606, 1521, 31))
+    def test_hermes_example_numbers(self):
+        self.assertEqual(self.numbers("hermes-agent")[:3], (3139, 5980, 260))
 
 
 class Generator(unittest.TestCase):

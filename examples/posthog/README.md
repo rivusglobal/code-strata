@@ -1,11 +1,11 @@
-# PostHog: core imports product internals 580 times
+# PostHog: core imports product internals 449 times
 
 `layers.json` here is for [PostHog/posthog](https://github.com/PostHog/posthog) at commit
 `f03d255db2d5325d513c4e7c433459032edce6bd` (17,657 Python modules of `posthog`, `common` and `products`; tests, migrations and `ee/` excluded).
 PostHog is MIT licensed outside its `ee/` directory, which has its own license and is not scanned; nothing of the source is copied here, only module
 names and the import graph between them.
 
-![Figure for PostHog: the 580 import lines that break the layer rule, drawn as red curves between the layers](figure.png)
+![Figure for PostHog: the 449 import lines that break the layer rule, drawn as red curves between the layers](figure.png)
 
 ## The rule
 
@@ -13,37 +13,41 @@ PostHog's [`products/architecture.md`](https://github.com/PostHog/posthog/blob/f
 the only place core and other products may import from (Hoglint's `public-surface` rule reports any other import)."* The same file adds that
 [*"Core reaches a product's views only through `routes.py`"*](https://github.com/PostHog/posthog/blob/f03d255db2d5325d513c4e7c433459032edce6bd/products/architecture.md#L348).
 
-The layers here are the core half of that rule:
+The layers here are the core half of that rule, with the allowances Hoglint's `public-surface` rule gives it in
+[`tools/hoglint/presets/posthog.toml`](https://github.com/PostHog/posthog/blob/f03d255db2d5325d513c4e7c433459032edce6bd/tools/hoglint/presets/posthog.toml):
 
 - `core`: `posthog` and `common`.
-- `facade`: each product's `backend/facade` and `backend/routes.py` (160 placement rules: 83 facades and 77 `routes.py` files, generated from the checkout).
+- `facade`: what a product exports to core (`backend/facade`, `routes.py`, `webhook_consumers.py`, `data_freshness.py`, `scopes.py`, the access
+  control mixin modules) and the interfaces the preset declares permanent (the `warehouse_sources` models and database sources, among others).
+- `registration`: the core registration points the preset names. They alone may also import `wiring`.
+- `wiring`: each product's `temporal`, `hogql_queries`, `max_tools` and `tasks`, and `posthog.temporal.ai_observability`, which the preset
+  assigns to a product.
 - `internals`: everything else under `products/`.
 - `other`: the rest (`tools`, `services`, `packages` and root files), which the rule does not mention, so nothing about it is judged.
 
-Core may import facades but not internals. Imports between two products are not judged: both sides sit in the same layer here, and code-strata
-always allows imports inside one layer.
+Imports between two products are not judged: both sides sit in the same layer here, and code-strata always allows imports inside one layer.
 
 ## What it finds
 
-23,735 imports cross between layers; **580 go from core into product internals**, from 254 core modules into 263 product modules. These are imports
-that cross the rule as written, for PostHog's maintainers to judge; they are not bugs, and no blame is meant.
+27,171 imports cross between layers; **449 go from core past what a product exports**, from 208 core modules into 189 product modules. These are
+imports that cross the rule as written, for PostHog's maintainers to judge; they are not bugs, and no blame is meant.
 
-- What core reaches for: `backend.models` (286), `backend.presentation` (37), `backend.hogql_queries` (34), `backend.tasks` (20), `backend.temporal` (14).
-- Which core packages: `posthog.api` (124), `posthog.temporal` (120), `posthog.tasks` (66), `posthog.management` (51), `posthog.models` (49),
-  `posthog.hogql` (36), `posthog.hogql_queries` (34).
-- Which products: `ai_observability` (80), `cohorts` (57), `event_definitions` (54), `feature_flags` (49), `cdp` (46), `web_analytics` (46),
-  `access_control` (43).
+- What core reaches for: `backend.models` (251), `backend.presentation` (24), `backend.api` (13), `backend.hogql_queries` (10),
+  `backend.property_access_control` (10).
+- Which core packages: `posthog.api` (112), `posthog.tasks` (56), `posthog.temporal` (51), `posthog.models` (49), `posthog.management` (44),
+  `posthog.hogql` (33), `posthog.dags` (28).
+- Which products: `cohorts` (56), `event_definitions` (53), `feature_flags` (48), `cdp` (45), `access_control` (28), `exports` (25), `alerts` (25).
 
-## Why CI does not report all of them
+## Why CI does not block them
 
-PostHog enforces the rule with its own linter, Hoglint, and says where it holds and where it does not yet:
+PostHog says the boundary is still being migrated to:
 
+- The same file: *"During migration, existing cross-product model imports stay, and `public-surface` reports them."* `public-surface` only
+  reports; it does not block.
 - [`products/isolation_baseline.txt`](https://github.com/PostHog/posthog/blob/f03d255db2d5325d513c4e7c433459032edce6bd/products/isolation_baseline.txt) lists the 48 backend products that do not yet pass Hoglint's
-  "Isolated" level. **498 of the 580** imports go into one of those 48.
-- The other 82 go into products that pass. Hoglint's `public-surface` rule has allowances this scan does not model (wiring registrations such as
-  `hogql_queries` and `temporal`, surfaces marked permanent for core, history), so some of these are allowed by PostHog's own config. I did not
-  run Hoglint to split them.
-- `hoglint.ledger`, generated by `hoglint check --write-ledger`, records about 3,700 existing findings across all Hoglint rules.
+  "Isolated" level. **373 of the 449** imports go into one of those 48.
+- I did not run Hoglint, so the 449 are not checked against its own output. This scan places whole modules, so it allows an import of any name
+  from an allowed module.
 
 ## Reproduce
 
@@ -60,9 +64,9 @@ To rescan, check out the commit above and run `python3 -m code_strata scan <chec
 - `ee/` is not scanned, so imports from `ee` into products are not counted.
 - The frontend (TypeScript) is not scanned; the rule here is the Python one.
 
-## The 580 imports
+## The 449 imports
 
-### core imports internals (580)
+### core imports internals (423)
 
 - `posthog.admin.admins.cohort_admin` -> `products.cohorts.backend.models.cohort`
 - `posthog.admin.admins.conversation_admin` -> `products.posthog_ai.backend.models.assistant`
@@ -85,61 +89,54 @@ To rescan, check out the commit above and run `python3 -m code_strata scan <chec
 - `posthog.api.cohort` -> `products.surveys.backend.models`
 - `posthog.api.comments` -> `products.conversations.backend.models.ticket`
 - `posthog.api.comments` -> `products.conversations.backend.reply_dedupe`
-- `posthog.api.data_color_theme` -> `products.access_control.backend.presentation.access_control`
 - `posthog.api.debug_ch_queries` -> `products.analytics_platform.backend.models`
-- `posthog.api.debug_ch_queries` -> `products.web_analytics.backend.hogql_queries.web_lazy_precompute_common`
 - `posthog.api.documentation` -> `products.feature_flags.backend.types`
-- `posthog.api.embedding_worker` -> `products.error_tracking.backend.indexed_embedding`
-- `posthog.api.event_definition_generators.base` -> `products.event_definitions.backend.models.property_definition`
+- `posthog.api.event` -> `products.access_control.backend.property_access_control`
+- `posthog.api.event` -> `products.event_definitions.backend.models`
+- `posthog.api.event` -> `products.event_definitions.backend.models.property_definition`
+- `posthog.api.event_definition` -> `products.event_definitions.backend.models`
+- `posthog.api.event_definition` -> `products.event_definitions.backend.models.property_definition`
 - `posthog.api.event_definition_generators.base` -> `products.event_definitions.backend.models`
+- `posthog.api.event_definition_generators.base` -> `products.event_definitions.backend.models.property_definition`
 - `posthog.api.event_definition_generators.golang` -> `products.event_definitions.backend.models`
 - `posthog.api.event_definition_generators.python` -> `products.event_definitions.backend.models`
 - `posthog.api.event_definition_generators.typescript` -> `products.event_definitions.backend.models`
-- `posthog.api.event_definition` -> `products.event_definitions.backend.models.property_definition`
-- `posthog.api.event_definition` -> `products.event_definitions.backend.models`
 - `posthog.api.event_schema` -> `products.event_definitions.backend.models`
-- `posthog.api.event` -> `products.access_control.backend.property_access_control`
-- `posthog.api.event` -> `products.event_definitions.backend.models.property_definition`
-- `posthog.api.event` -> `products.event_definitions.backend.models`
 - `posthog.api.file_system.deletion` -> `products.cdp.backend.models.hog_functions.hog_function`
 - `posthog.api.file_system.registrations` -> `products.cdp.backend.internal_events`
 - `posthog.api.file_system.registrations` -> `products.cdp.backend.models.hog_functions.utils`
 - `posthog.api.integration` -> `products.slack_app.backend.services.slack_auth`
 - `posthog.api.livestream` -> `products.access_control.backend.property_access_control`
 - `posthog.api.livestream` -> `products.event_definitions.backend.models`
-- `posthog.api.llm_prompt_serializers` -> `products.ai_observability.backend.activity_logging`
-- `posthog.api.llm_prompt_serializers` -> `products.ai_observability.backend.models.llm_prompt`
-- `posthog.api.llm_prompt_serializers` -> `products.ai_observability.backend.prompt_references`
 - `posthog.api.llm_prompt` -> `products.ai_observability.backend.activity_logging`
 - `posthog.api.llm_prompt` -> `products.ai_observability.backend.api.metrics`
 - `posthog.api.llm_prompt` -> `products.ai_observability.backend.models.llm_prompt`
 - `posthog.api.llm_prompt` -> `products.ai_observability.backend.prompt_references`
+- `posthog.api.llm_prompt_serializers` -> `products.ai_observability.backend.activity_logging`
+- `posthog.api.llm_prompt_serializers` -> `products.ai_observability.backend.models.llm_prompt`
+- `posthog.api.llm_prompt_serializers` -> `products.ai_observability.backend.prompt_references`
 - `posthog.api.materialized_column_slot` -> `products.event_definitions.backend.models`
 - `posthog.api.metalytics` -> `products.cdp.backend.models.plugin`
 - `posthog.api.my_notifications` -> `products.cdp.backend.models.hog_functions.hog_function`
 - `posthog.api.my_notifications` -> `products.cohorts.backend.models.cohort`
 - `posthog.api.my_notifications` -> `products.feature_flags.backend.models.feature_flag`
 - `posthog.api.object_media_preview` -> `products.event_definitions.backend.models`
-- `posthog.api.organization_member` -> `products.access_control.backend.presentation.access_control_organization_members`
 - `posthog.api.organization` -> `products.access_control.backend.models.role`
-- `posthog.api.organization` -> `products.access_control.backend.presentation.access_control`
 - `posthog.api.organization` -> `products.authorization.backend.presentation.querysets`
 - `posthog.api.person` -> `products.access_control.backend.property_access_control`
 - `posthog.api.person` -> `products.cohorts.backend.models.cohort`
 - `posthog.api.person` -> `products.cohorts.backend.models.util`
 - `posthog.api.person` -> `products.event_definitions.backend.models`
 - `posthog.api.person` -> `products.workflows.backend.presentation.views.message_assets`
-- `posthog.api.project_secret_api_key` -> `products.conversations.backend.services.signing_secrets`
-- `posthog.api.project` -> `products.access_control.backend.presentation.access_control_settings`
-- `posthog.api.project` -> `products.access_control.backend.presentation.access_control`
 - `posthog.api.project` -> `products.authorization.backend.presentation.querysets`
-- `posthog.api.project` -> `products.feature_flags.backend.models.evaluation_context`
 - `posthog.api.project` -> `products.feature_flags.backend.models`
+- `posthog.api.project` -> `products.feature_flags.backend.models.evaluation_context`
 - `posthog.api.project` -> `products.feature_flags.backend.session_recording_links`
+- `posthog.api.project_secret_api_key` -> `products.conversations.backend.services.signing_secrets`
 - `posthog.api.resource_transfer` -> `products.authorization.backend.presentation.querysets`
 - `posthog.api.resource_transfer` -> `products.authorization.backend.presentation.resources`
-- `posthog.api.role_external_reference` -> `products.access_control.backend.models.role_external_reference`
 - `posthog.api.role_external_reference` -> `products.access_control.backend.models.role`
+- `posthog.api.role_external_reference` -> `products.access_control.backend.models.role_external_reference`
 - `posthog.api.routing` -> `products.authorization.backend.presentation.querysets`
 - `posthog.api.schema_property_group` -> `products.event_definitions.backend.models`
 - `posthog.api.scim.group` -> `products.access_control.backend.models.role`
@@ -150,8 +147,8 @@ To rescan, check out the commit above and run `python3 -m code_strata scan <chec
 - `posthog.api.sdk_health` -> `products.growth.backend.team_sdk_versions`
 - `posthog.api.search` -> `products.cohorts.backend.models.cohort`
 - `posthog.api.search` -> `products.early_access_features.backend.models`
-- `posthog.api.search` -> `products.event_definitions.backend.models.property_definition`
 - `posthog.api.search` -> `products.event_definitions.backend.models`
+- `posthog.api.search` -> `products.event_definitions.backend.models.property_definition`
 - `posthog.api.search` -> `products.experiments.backend.models.experiment`
 - `posthog.api.search` -> `products.feature_flags.backend.models.feature_flag`
 - `posthog.api.search` -> `products.notebooks.backend.models`
@@ -160,8 +157,6 @@ To rescan, check out the commit above and run `python3 -m code_strata scan <chec
 - `posthog.api.services.llm_prompt` -> `products.ai_observability.backend.models.llm_prompt`
 - `posthog.api.services.llm_prompt` -> `products.ai_observability.backend.prompt_references`
 - `posthog.api.services.query` -> `products.data_tools.backend.models.join`
-- `posthog.api.sharing_publish_gate` -> `products.notebooks.backend.models`
-- `posthog.api.sharing` -> `products.access_control.backend.presentation.access_control`
 - `posthog.api.sharing` -> `products.cohorts.backend.models.cohort`
 - `posthog.api.sharing` -> `products.dashboards.backend.presentation.views.dashboard`
 - `posthog.api.sharing` -> `products.exports.backend.api.exports`
@@ -170,34 +165,24 @@ To rescan, check out the commit above and run `python3 -m code_strata scan <chec
 - `posthog.api.sharing` -> `products.notebooks.backend.models`
 - `posthog.api.sharing` -> `products.notebooks.backend.presentation.views.notebook`
 - `posthog.api.sharing` -> `products.product_analytics.backend.presentation.insight`
-- `posthog.api.signup` -> `products.growth.backend.temporal.signup_enrichment.trigger`
+- `posthog.api.sharing_publish_gate` -> `products.notebooks.backend.models`
 - `posthog.api.team.conversations_settings` -> `products.conversations.backend.api.ai_context`
 - `posthog.api.team.conversations_settings` -> `products.conversations.backend.api.ai_reply_playbook`
 - `posthog.api.team.conversations_settings` -> `products.conversations.backend.models.constants`
 - `posthog.api.team.integration_config` -> `products.feature_flags.backend.models.evaluation_context`
 - `posthog.api.team.integration_config` -> `products.logs.backend.models`
-- `posthog.api.team.marketing_config` -> `products.access_control.backend.presentation.access_control`
-- `posthog.api.team.query_modifiers` -> `products.web_analytics.backend.hogql_queries.custom_bot_definitions`
 - `posthog.api.team.session_recording_settings` -> `products.feature_flags.backend.session_recording_links`
-- `posthog.api.team.team_config` -> `products.access_control.backend.presentation.access_control`
 - `posthog.api.team.team_config` -> `products.feature_flags.backend.models.team_feature_flag_policy_config`
-- `posthog.api.team.team_serializer` -> `products.access_control.backend.presentation.access_control`
 - `posthog.api.team.team_serializer` -> `products.cohorts.backend.realtime_limits`
 - `posthog.api.team.team_serializer` -> `products.feature_flags.backend.realtime_targeting`
 - `posthog.api.team.team_serializer` -> `products.feature_flags.backend.session_recording_links`
-- `posthog.api.team.viewsets` -> `products.access_control.backend.presentation.access_control_settings`
-- `posthog.api.team.viewsets` -> `products.access_control.backend.presentation.access_control`
 - `posthog.api.team.viewsets` -> `products.authorization.backend.presentation.querysets`
 - `posthog.api.user_integration` -> `products.slack_app.backend.feature_flags`
 - `posthog.api.user_integration` -> `products.slack_app.backend.services.slack_user_oauth`
 - `posthog.api.welcome` -> `products.authorization.backend.presentation.querysets`
-- `posthog.apps` -> `products.cdp.backend.tasks.hog_functions`
 - `posthog.caching.organization_serializer_cache` -> `products.access_control.backend.models.access_control`
 - `posthog.caching.organization_serializer_cache` -> `products.access_control.backend.models.role`
 - `posthog.clickhouse.schema` -> `products.cohorts.backend.models.sql`
-- `posthog.clickhouse.schema` -> `products.error_tracking.backend.embedding`
-- `posthog.clickhouse.schema` -> `products.error_tracking.backend.indexed_embedding`
-- `posthog.clickhouse.schema` -> `products.error_tracking.backend.sql`
 - `posthog.clickhouse.schema` -> `products.event_definitions.backend.sql`
 - `posthog.cohort_resave` -> `products.cohorts.backend.models.cohort`
 - `posthog.cohort_resave` -> `products.cohorts.backend.models.util`
@@ -224,9 +209,9 @@ To rescan, check out the commit above and run `python3 -m code_strata scan <chec
 - `posthog.dags.locations.web_analytics` -> `products.web_analytics.dags.web_analytics_watchdog`
 - `posthog.dags.locations.web_analytics` -> `products.web_analytics.dags.web_dimensional_precompute`
 - `posthog.dags.locations.web_analytics` -> `products.web_analytics.dags.web_pre_aggregated_accuracy`
+- `posthog.dags.locations.web_analytics` -> `products.web_analytics.dags.web_preaggregated`
 - `posthog.dags.locations.web_analytics` -> `products.web_analytics.dags.web_preaggregated_asset_checks`
 - `posthog.dags.locations.web_analytics` -> `products.web_analytics.dags.web_preaggregated_team_selection`
-- `posthog.dags.locations.web_analytics` -> `products.web_analytics.dags.web_preaggregated`
 - `posthog.dags.postgres_to_clickhouse_etl` -> `products.feature_flags.backend.encrypted_flag_payloads`
 - `posthog.dags.property_definitions` -> `products.event_definitions.backend.models.property_definition`
 - `posthog.dags.warehouse_object_reads_daily` -> `products.web_analytics.dags.web_preaggregated_utils`
@@ -234,10 +219,9 @@ To rescan, check out the commit above and run `python3 -m code_strata scan <chec
 - `posthog.hogql.autocomplete` -> `products.event_definitions.backend.models.property_definition`
 - `posthog.hogql.database.database` -> `products.data_tools.backend.models.expression`
 - `posthog.hogql.database.database` -> `products.data_tools.backend.models.join`
-- `posthog.hogql.database.database` -> `products.revenue_analytics.backend.views.orchestrator`
 - `posthog.hogql.database.database` -> `products.revenue_analytics.backend.views`
+- `posthog.hogql.database.database` -> `products.revenue_analytics.backend.views.orchestrator`
 - `posthog.hogql.database.schema.cohort_people` -> `products.cohorts.backend.models.cohort`
-- `posthog.hogql.database.schema.document_embeddings` -> `products.error_tracking.backend.indexed_embedding`
 - `posthog.hogql.database.schema.groups_revenue_analytics` -> `products.revenue_analytics.backend.views`
 - `posthog.hogql.database.schema.persons_revenue_analytics` -> `products.revenue_analytics.backend.views`
 - `posthog.hogql.database.schema.sessions_v1` -> `products.event_definitions.backend.models.property_definition`
@@ -246,71 +230,33 @@ To rescan, check out the commit above and run `python3 -m code_strata scan <chec
 - `posthog.hogql.database.schema.system` -> `products.event_definitions.backend.models`
 - `posthog.hogql.database.schema.util.revenue_analytics` -> `products.revenue_analytics.backend.views.schemas`
 - `posthog.hogql.database.schema.util.where_clause_extractor` -> `products.event_definitions.backend.models.event_definition`
-- `posthog.hogql.direct_sql.motherduck_adapter` -> `products.warehouse_sources.backend.models.util`
 - `posthog.hogql.functions.cohort` -> `products.cohorts.backend.models.calculation_history`
 - `posthog.hogql.functions.cohort` -> `products.cohorts.backend.models.cohort`
-- `posthog.hogql.functions.embed_text` -> `products.error_tracking.backend.indexed_embedding`
-- `posthog.hogql.functions.traffic_type` -> `products.web_analytics.backend.hogql_queries.bot_definitions`
-- `posthog.hogql.functions.traffic_type` -> `products.web_analytics.backend.hogql_queries.bot_ip_definitions`
-- `posthog.hogql.functions.traffic_type` -> `products.web_analytics.backend.hogql_queries.custom_bot_definitions`
-- `posthog.hogql.modifiers` -> `products.web_analytics.backend.hogql_queries.cookieless_flag`
-- `posthog.hogql.modifiers` -> `products.web_analytics.backend.hogql_queries.custom_bot_definitions`
 - `posthog.hogql.printer.utils` -> `products.access_control.backend.property_access_control`
-- `posthog.hogql.property_metadata` -> `products.event_definitions.backend.models`
 - `posthog.hogql.property` -> `products.cohorts.backend.models.cohort`
 - `posthog.hogql.property` -> `products.data_tools.backend.models.join`
-- `posthog.hogql.property` -> `products.event_definitions.backend.models.property_definition`
 - `posthog.hogql.property` -> `products.event_definitions.backend.models`
+- `posthog.hogql.property` -> `products.event_definitions.backend.models.property_definition`
+- `posthog.hogql.property_metadata` -> `products.event_definitions.backend.models`
 - `posthog.hogql.query` -> `products.analytics_platform.backend.lazy_computation.lazy_computation_transformer`
 - `posthog.hogql.restricted_properties` -> `products.event_definitions.backend.models.property_definition`
-- `posthog.hogql.taxonomy_validation` -> `products.event_definitions.backend.models.property_definition`
 - `posthog.hogql.taxonomy_validation` -> `products.event_definitions.backend.models`
+- `posthog.hogql.taxonomy_validation` -> `products.event_definitions.backend.models.property_definition`
 - `posthog.hogql.transforms.in_cohort` -> `products.cohorts.backend.models.cohort`
-- `posthog.hogql.transforms.preaggregated_table_transformation` -> `products.web_analytics.backend.hogql_queries.pre_aggregated.properties`
-- `posthog.hogql_queries.actor_strategies` -> `products.event_definitions.backend.models.property_definition`
 - `posthog.hogql_queries.actor_strategies` -> `products.event_definitions.backend.models`
+- `posthog.hogql_queries.actor_strategies` -> `products.event_definitions.backend.models.property_definition`
 - `posthog.hogql_queries.ai.suggested_questions_query_runner` -> `products.posthog_ai.backend.models.assistant`
 - `posthog.hogql_queries.events_query_runner` -> `products.access_control.backend.property_access_control`
 - `posthog.hogql_queries.events_query_runner` -> `products.event_definitions.backend.models`
 - `posthog.hogql_queries.hogql_cohort_query` -> `products.cohorts.backend.models.cohort`
 - `posthog.hogql_queries.property_values_query_runner` -> `products.access_control.backend.property_access_control`
 - `posthog.hogql_queries.property_values_query_runner` -> `products.event_definitions.backend.models`
-- `posthog.hogql_queries.query_runner` -> `products.access_control.backend.property_access_control`
-- `posthog.hogql_queries.query_runner` -> `products.marketing_analytics.backend.hogql_queries.attribution_paths_query_runner`
-- `posthog.hogql_queries.query_runner` -> `products.marketing_analytics.backend.hogql_queries.attribution_table_query_runner`
-- `posthog.hogql_queries.query_runner` -> `products.marketing_analytics.backend.hogql_queries.marketing_analytics_aggregated_query_runner`
-- `posthog.hogql_queries.query_runner` -> `products.marketing_analytics.backend.hogql_queries.marketing_analytics_table_query_runner`
-- `posthog.hogql_queries.query_runner` -> `products.marketing_analytics.backend.hogql_queries.marketing_recommendations_query_runner`
-- `posthog.hogql_queries.query_runner` -> `products.marketing_analytics.backend.hogql_queries.marketing_retention_query_runner`
-- `posthog.hogql_queries.query_runner` -> `products.marketing_analytics.backend.hogql_queries.marketing_search_query_runner`
-- `posthog.hogql_queries.query_runner` -> `products.tracing.backend.logic`
-- `posthog.hogql_queries.query_runner` -> `products.web_analytics.backend.hogql_queries.external_clicks`
-- `posthog.hogql_queries.query_runner` -> `products.web_analytics.backend.hogql_queries.first_pageview_flag`
-- `posthog.hogql_queries.query_runner` -> `products.web_analytics.backend.hogql_queries.notable_changes`
-- `posthog.hogql_queries.query_runner` -> `products.web_analytics.backend.hogql_queries.page_url_search_query_runner`
-- `posthog.hogql_queries.query_runner` -> `products.web_analytics.backend.hogql_queries.session_attribution_explorer_query_runner`
-- `posthog.hogql_queries.query_runner` -> `products.web_analytics.backend.hogql_queries.stats_table`
-- `posthog.hogql_queries.query_runner` -> `products.web_analytics.backend.hogql_queries.web_agent_analytics`
-- `posthog.hogql_queries.query_runner` -> `products.web_analytics.backend.hogql_queries.web_bots`
-- `posthog.hogql_queries.query_runner` -> `products.web_analytics.backend.hogql_queries.web_calendar_heatmap`
-- `posthog.hogql_queries.query_runner` -> `products.web_analytics.backend.hogql_queries.web_goals`
-- `posthog.hogql_queries.query_runner` -> `products.web_analytics.backend.hogql_queries.web_overview`
-- `posthog.hogql_queries.query_runner` -> `products.web_analytics.backend.hogql_queries.web_page_directory`
-- `posthog.hogql_queries.query_runner` -> `products.web_analytics.backend.hogql_queries.web_trends_lazy_precompute`
-- `posthog.hogql_queries.query_runner` -> `products.web_analytics.backend.hogql_queries.web_trends`
-- `posthog.hogql_queries.query_runner` -> `products.web_analytics.backend.hogql_queries.web_vitals_path_breakdown`
-- `posthog.hogql_queries.query_runner` -> `products.web_analytics.backend.hogql_queries.web_vitals_timeseries_lazy_precompute`
-- `posthog.hogql_queries.query_runner` -> `products.web_analytics.backend.hogql_queries.web_vitals_timeseries`
 - `posthog.llm.semantic_enrichment` -> `products.posthog_ai.backend.models.assistant`
 - `posthog.management.commands.analyze_flags_cache_sizes` -> `products.feature_flags.backend.flags_cache`
 - `posthog.management.commands.calculate_cohort` -> `products.cohorts.backend.models.cohort`
 - `posthog.management.commands.change_plugin_config_referenced_plugin` -> `products.cdp.backend.models.plugin`
 - `posthog.management.commands.change_plugin_private_access` -> `products.cdp.backend.models.plugin`
 - `posthog.management.commands.ensure_migration_defaults` -> `products.growth.backend.models`
-- `posthog.management.commands.execute_temporal_workflow` -> `products.logs.backend.temporal.retention_entitlements`
-- `posthog.management.commands.execute_temporal_workflow` -> `products.posthog_ai.backend.temporal.backfill`
-- `posthog.management.commands.execute_temporal_workflow` -> `products.web_analytics.backend.temporal`
-- `posthog.management.commands.generate_bot_demo_data` -> `products.web_analytics.backend.hogql_queries.bot_ua_fixtures`
 - `posthog.management.commands.generate_random_product_tours` -> `products.feature_flags.backend.models.feature_flag`
 - `posthog.management.commands.generate_random_product_tours` -> `products.product_tours.backend.models`
 - `posthog.management.commands.generate_random_surveys` -> `products.surveys.backend.models`
@@ -333,20 +279,16 @@ To rescan, check out the commit above and run `python3 -m code_strata scan <chec
 - `posthog.management.commands.run_rbac_migrations` -> `products.access_control.backend.models.organization_resource_access`
 - `posthog.management.commands.run_rbac_migrations` -> `products.access_control.backend.models.role`
 - `posthog.management.commands.setup_dev` -> `products.cdp.backend.models.plugin`
+- `posthog.management.commands.setup_dev` -> `products.event_definitions.backend.models`
 - `posthog.management.commands.setup_dev` -> `products.event_definitions.backend.models.event_definition`
 - `posthog.management.commands.setup_dev` -> `products.event_definitions.backend.models.property_definition`
-- `posthog.management.commands.setup_dev` -> `products.event_definitions.backend.models`
-- `posthog.management.commands.start_temporal_worker` -> `products.replay_vision.backend.temporal.logs`
-- `posthog.management.commands.start_temporal_workflow` -> `products.logs.backend.temporal.retention_entitlements`
-- `posthog.management.commands.start_temporal_workflow` -> `products.posthog_ai.backend.temporal.backfill`
-- `posthog.management.commands.start_temporal_workflow` -> `products.web_analytics.backend.temporal`
 - `posthog.management.commands.survey_cohort_bytecode_stl` -> `products.cohorts.backend.models.cohort`
-- `posthog.management.commands.sync_feature_flags_from_api` -> `products.feature_flags.backend.models.feature_flag`
 - `posthog.management.commands.sync_feature_flags` -> `products.feature_flags.backend.models.feature_flag`
+- `posthog.management.commands.sync_feature_flags_from_api` -> `products.feature_flags.backend.models.feature_flag`
 - `posthog.management.commands.sync_hog_function_templates` -> `products.cdp.backend.models.hog_function_template`
 - `posthog.management.commands.sync_hog_function_templates` -> `products.cdp.backend.models.hog_functions.hog_function`
-- `posthog.management.commands.sync_hog_function_templates` -> `products.cdp.backend.templates.hog_function_template`
 - `posthog.management.commands.sync_hog_function_templates` -> `products.cdp.backend.templates`
+- `posthog.management.commands.sync_hog_function_templates` -> `products.cdp.backend.templates.hog_function_template`
 - `posthog.management.commands.update_hog_function_code` -> `products.cdp.backend.models.hog_functions.hog_function`
 - `posthog.management.commands.update_hog_function_code` -> `products.cdp.backend.validation`
 - `posthog.management.commands.verify_flag_definitions_cache` -> `products.feature_flags.backend.local_evaluation`
@@ -357,9 +299,8 @@ To rescan, check out the commit above and run `python3 -m code_strata scan <chec
 - `posthog.middleware` -> `products.feature_flags.backend.models.feature_flag`
 - `posthog.middleware` -> `products.notebooks.backend.models`
 - `posthog.models.activity_logging.activity_log` -> `products.cdp.backend.internal_events`
-- `posthog.models.activity_logging.activity_log` -> `products.dashboards.backend.models.dashboard_tile`
 - `posthog.models.activity_logging.activity_log` -> `products.dashboards.backend.models.dashboard`
-- `posthog.models.bot_definition.sql` -> `products.web_analytics.backend.hogql_queries.bot_definitions`
+- `posthog.models.activity_logging.activity_log` -> `products.dashboards.backend.models.dashboard_tile`
 - `posthog.models.comment.utils` -> `products.cdp.backend.internal_events`
 - `posthog.models.file_system.unfiled_file_saver` -> `products.cdp.backend.models.hog_functions.hog_function`
 - `posthog.models.file_system.unfiled_file_saver` -> `products.cohorts.backend.models.cohort`
@@ -386,9 +327,9 @@ To rescan, check out the commit above and run `python3 -m code_strata scan <chec
 - `posthog.models.remote_config` -> `products.web_analytics.backend.remote_config`
 - `posthog.models.resource_transfer.visitors.cohort` -> `products.cohorts.backend.models.cohort`
 - `posthog.models.resource_transfer.visitors.early_access_feature` -> `products.early_access_features.backend.models`
+- `posthog.models.resource_transfer.visitors.experiment` -> `products.cohorts.backend.models.cohort`
 - `posthog.models.resource_transfer.visitors.experiment_holdout` -> `products.cohorts.backend.models.cohort`
 - `posthog.models.resource_transfer.visitors.experiment_saved_metric` -> `products.cohorts.backend.models.cohort`
-- `posthog.models.resource_transfer.visitors.experiment` -> `products.cohorts.backend.models.cohort`
 - `posthog.models.resource_transfer.visitors.feature_flag` -> `products.cohorts.backend.models.cohort`
 - `posthog.models.resource_transfer.visitors.feature_flag` -> `products.feature_flags.backend.models.feature_flag`
 - `posthog.models.resource_transfer.visitors.feature_flag` -> `products.feature_flags.backend.reserved_variant_keys`
@@ -413,13 +354,11 @@ To rescan, check out the commit above and run `python3 -m code_strata scan <chec
 - `posthog.session_recordings.queries.session_replay_events` -> `products.event_definitions.backend.models.property_definition`
 - `posthog.session_recordings.queries.sub_queries.cohort_subquery` -> `products.cohorts.backend.models.cohort`
 - `posthog.session_recordings.queries.sub_queries.events_subquery` -> `products.event_definitions.backend.models`
-- `posthog.session_recordings.session_recording_api` -> `products.access_control.backend.presentation.access_control`
-- `posthog.session_recordings.session_recording_playlist_api` -> `products.access_control.backend.presentation.access_control`
 - `posthog.session_recordings.synthetic_playlists` -> `products.exports.backend.models.exported_asset`
 - `posthog.storage.gateway_credential_signal_handlers` -> `products.access_control.backend.models.access_control`
 - `posthog.storage.gateway_credential_signal_handlers` -> `products.access_control.backend.models.role`
-- `posthog.storage.llm_prompt_cache_payloads` -> `products.ai_observability.backend.models.llm_prompt`
 - `posthog.storage.llm_prompt_cache` -> `products.ai_observability.backend.models.llm_prompt`
+- `posthog.storage.llm_prompt_cache_payloads` -> `products.ai_observability.backend.models.llm_prompt`
 - `posthog.storage.team_metadata_cache` -> `products.cohorts.backend.models.team_access`
 - `posthog.storage.team_metadata_cache` -> `products.feature_flags.backend.models.team_feature_flag_policy_config`
 - `posthog.storage.team_metadata_cache` -> `products.feature_flags.backend.models.team_feature_flags_config`
@@ -450,9 +389,6 @@ To rescan, check out the commit above and run `python3 -m code_strata scan <chec
 - `posthog.tasks.email` -> `products.conversations.backend.models`
 - `posthog.tasks.exporter` -> `products.exports.backend.models.exported_asset`
 - `posthog.tasks.exporter` -> `products.exports.backend.source_authentication`
-- `posthog.tasks.exporter` -> `products.exports.backend.tasks.csv_exporter`
-- `posthog.tasks.exporter` -> `products.exports.backend.tasks.failure_handler`
-- `posthog.tasks.exporter` -> `products.exports.backend.tasks.image_exporter`
 - `posthog.tasks.hypercache_verification` -> `products.feature_flags.backend.flags_cache`
 - `posthog.tasks.hypercache_verification` -> `products.feature_flags.backend.local_evaluation`
 - `posthog.tasks.plugin_server` -> `products.cdp.backend.models.plugin`
@@ -460,16 +396,6 @@ To rescan, check out the commit above and run `python3 -m code_strata scan <chec
 - `posthog.tasks.process_scheduled_changes` -> `products.approvals.backend.scheduled_changes`
 - `posthog.tasks.process_scheduled_changes` -> `products.feature_flags.backend.models.feature_flag`
 - `posthog.tasks.process_scheduled_changes` -> `products.feature_flags.backend.models.scheduled_change`
-- `posthog.tasks.scheduled` -> `products.approvals.backend.tasks`
-- `posthog.tasks.scheduled` -> `products.conversations.backend.tasks.email`
-- `posthog.tasks.scheduled` -> `products.conversations.backend.tasks.maintenance`
-- `posthog.tasks.scheduled` -> `products.conversations.backend.tasks.slack`
-- `posthog.tasks.scheduled` -> `products.conversations.backend.tasks.teams`
-- `posthog.tasks.scheduled` -> `products.feature_flags.backend.tasks`
-- `posthog.tasks.scheduled` -> `products.pulse.backend.tasks`
-- `posthog.tasks.scheduled` -> `products.reminders.backend.tasks`
-- `posthog.tasks.scheduled` -> `products.skills.backend.tasks`
-- `posthog.tasks.scheduled` -> `products.web_analytics.backend.tasks.heatmap_screenshot`
 - `posthog.tasks.stop_surveys_reached_target` -> `products.surveys.backend.models`
 - `posthog.tasks.survey_system_stop` -> `products.surveys.backend.models`
 - `posthog.tasks.surveys` -> `products.surveys.backend.models`
@@ -494,8 +420,8 @@ To rescan, check out the commit above and run `python3 -m code_strata scan <chec
 - `posthog.taxonomy.property_access` -> `products.access_control.backend.property_access_control`
 - `posthog.taxonomy.property_access` -> `products.event_definitions.backend.models`
 - `posthog.taxonomy.property_definition_api` -> `products.access_control.backend.property_access_control`
-- `posthog.taxonomy.property_definition_api` -> `products.event_definitions.backend.models.property_definition`
 - `posthog.taxonomy.property_definition_api` -> `products.event_definitions.backend.models`
+- `posthog.taxonomy.property_definition_api` -> `products.event_definitions.backend.models.property_definition`
 - `posthog.temporal.ai.anomaly_investigation.evaluated` -> `products.alerts.backend.models.alert`
 - `posthog.temporal.ai.anomaly_investigation.evaluated` -> `products.alerts.backend.models.investigation`
 - `posthog.temporal.ai.anomaly_investigation.notebook` -> `products.alerts.backend.models.alert`
@@ -506,107 +432,28 @@ To rescan, check out the commit above and run `python3 -m code_strata scan <chec
 - `posthog.temporal.ai.anomaly_investigation.workflow` -> `products.alerts.backend.models.alert`
 - `posthog.temporal.ai.anomaly_investigation.workflow` -> `products.alerts.backend.models.investigation`
 - `posthog.temporal.ai.chat_agent` -> `products.posthog_ai.backend.models.assistant`
-- `posthog.temporal.ai.chat_agent` -> `products.posthog_ai.backend.temporal.activities`
-- `posthog.temporal.ai.chat_agent` -> `products.posthog_ai.backend.temporal.workflows`
 - `posthog.temporal.ai.research_agent` -> `products.posthog_ai.backend.models.assistant`
-- `posthog.temporal.ai_observability.eval_reports.activities` -> `products.ai_observability.backend.models.evaluation_configs`
-- `posthog.temporal.ai_observability.eval_reports.activities` -> `products.ai_observability.backend.models.evaluation_outcomes`
-- `posthog.temporal.ai_observability.eval_reports.activities` -> `products.ai_observability.backend.models.evaluation_reports`
-- `posthog.temporal.ai_observability.eval_reports.activities` -> `products.ai_observability.backend.models.evaluations`
-- `posthog.temporal.ai_observability.eval_reports.auto_disable` -> `products.ai_observability.backend.models.evaluation_reports`
-- `posthog.temporal.ai_observability.eval_reports.delivery` -> `products.ai_observability.backend.models.evaluation_reports`
-- `posthog.temporal.ai_observability.eval_reports.emit_signal` -> `products.access_control.backend.models.access_control`
-- `posthog.temporal.ai_observability.eval_reports.emit_signal` -> `products.access_control.backend.models.property_access_control`
-- `posthog.temporal.ai_observability.eval_reports.emit_signal` -> `products.ai_observability.backend.models.evaluation_reports`
-- `posthog.temporal.ai_observability.eval_reports.emit_signal` -> `products.event_definitions.backend.models`
-- `posthog.temporal.ai_observability.eval_reports.report_agent.graph` -> `products.ai_observability.backend.models.evaluation_outcomes`
-- `posthog.temporal.ai_observability.eval_reports.report_agent.prompts` -> `products.ai_observability.backend.models.evaluation_outcomes`
-- `posthog.temporal.ai_observability.eval_reports.report_agent.schema` -> `products.ai_observability.backend.models.evaluation_outcomes`
-- `posthog.temporal.ai_observability.eval_reports.report_agent.tools` -> `products.ai_observability.backend.models.evaluation_backfill`
-- `posthog.temporal.ai_observability.eval_reports.report_agent.tools` -> `products.ai_observability.backend.models.evaluation_outcomes`
-- `posthog.temporal.ai_observability.eval_reports.report_agent.tools` -> `products.ai_observability.backend.models.evaluation_reports`
-- `posthog.temporal.ai_observability.eval_reports.report_agent.tools` -> `products.ai_observability.backend.text_repr.formatters`
-- `posthog.temporal.ai_observability.evaluation_backfill` -> `products.ai_observability.backend.backfill_candidates`
-- `posthog.temporal.ai_observability.evaluation_backfill` -> `products.ai_observability.backend.models.evaluation_backfill`
-- `posthog.temporal.ai_observability.evaluation_clustering.data` -> `products.ai_observability.backend.models.evaluations`
-- `posthog.temporal.ai_observability.evaluation_clustering.sampling` -> `products.ai_observability.backend.models.evaluations`
-- `posthog.temporal.ai_observability.evaluation_errors` -> `products.ai_observability.backend.models.evaluations`
-- `posthog.temporal.ai_observability.evaluation_errors` -> `products.ai_observability.backend.models.provider_keys`
-- `posthog.temporal.ai_observability.evaluation_event_io` -> `products.ai_observability.backend.ai_event_lookup`
-- `posthog.temporal.ai_observability.evaluation_hog` -> `products.ai_observability.backend.models.evaluation_configs`
-- `posthog.temporal.ai_observability.evaluation_llm_judge` -> `products.ai_observability.backend.llm.attachments`
-- `posthog.temporal.ai_observability.evaluation_llm_judge` -> `products.ai_observability.backend.llm.decisions`
-- `posthog.temporal.ai_observability.evaluation_llm_judge` -> `products.ai_observability.backend.llm.errors`
-- `posthog.temporal.ai_observability.evaluation_llm_judge` -> `products.ai_observability.backend.llm.providers.openai_decisions`
-- `posthog.temporal.ai_observability.evaluation_llm_judge` -> `products.ai_observability.backend.llm.providers.openai`
-- `posthog.temporal.ai_observability.evaluation_llm_judge` -> `products.ai_observability.backend.llm.providers.openrouter`
-- `posthog.temporal.ai_observability.evaluation_llm_judge` -> `products.ai_observability.backend.llm.types`
-- `posthog.temporal.ai_observability.evaluation_llm_judge` -> `products.ai_observability.backend.llm`
-- `posthog.temporal.ai_observability.evaluation_llm_judge` -> `products.ai_observability.backend.models.evaluation_configs`
-- `posthog.temporal.ai_observability.evaluation_workflow_activities` -> `products.ai_observability.backend.models.evaluations`
-- `posthog.temporal.ai_observability.evaluation_workflow_activities` -> `products.ai_observability.backend.models.provider_keys`
-- `posthog.temporal.ai_observability.judge_attachments` -> `products.ai_observability.backend.llm.attachments`
-- `posthog.temporal.ai_observability.judge_attachments` -> `products.ai_observability.backend.text_repr.formatters.media_blocks`
-- `posthog.temporal.ai_observability.model_resolution` -> `products.ai_observability.backend.llm`
-- `posthog.temporal.ai_observability.model_resolution` -> `products.ai_observability.backend.models.evaluation_config`
-- `posthog.temporal.ai_observability.model_resolution` -> `products.ai_observability.backend.models.provider_keys`
-- `posthog.temporal.ai_observability.run_aggregate_evaluation` -> `products.ai_observability.backend.models.evaluation_configs`
-- `posthog.temporal.ai_observability.run_evaluation` -> `products.ai_observability.backend.models.provider_keys`
-- `posthog.temporal.ai_observability.run_session_evaluation` -> `products.ai_observability.backend.models.evaluation_configs`
-- `posthog.temporal.ai_observability.run_session_evaluation` -> `products.ai_observability.backend.text_repr.formatters.media_blocks`
-- `posthog.temporal.ai_observability.run_session_evaluation` -> `products.ai_observability.backend.text_repr.formatters.repeated_input`
-- `posthog.temporal.ai_observability.run_session_evaluation` -> `products.ai_observability.backend.text_repr.formatters`
-- `posthog.temporal.ai_observability.run_trace_evaluation` -> `products.ai_observability.backend.models.evaluation_configs`
-- `posthog.temporal.ai_observability.run_trace_evaluation` -> `products.ai_observability.backend.text_repr.formatters.media_blocks`
-- `posthog.temporal.ai_observability.run_trace_evaluation` -> `products.ai_observability.backend.text_repr.formatters.message_formatter`
-- `posthog.temporal.ai_observability.run_trace_evaluation` -> `products.ai_observability.backend.text_repr.formatters.repeated_input`
-- `posthog.temporal.ai_observability.run_trace_evaluation` -> `products.ai_observability.backend.text_repr.formatters`
-- `posthog.temporal.ai_observability.sentiment.extraction` -> `products.ai_observability.backend.text_repr.formatters.otel_parts`
-- `posthog.temporal.ai_observability.shared_activities` -> `products.ai_observability.backend.models.clustering_config`
-- `posthog.temporal.ai_observability.shared_activities` -> `products.ai_observability.backend.models.clustering_job`
-- `posthog.temporal.ai_observability.trace_clustering.data` -> `products.ai_observability.backend.summarization.models`
-- `posthog.temporal.ai_observability.trace_summarization.constants` -> `products.ai_observability.backend.summarization.models`
-- `posthog.temporal.ai_observability.trace_summarization.coordinator` -> `products.ai_observability.backend.summarization.models`
-- `posthog.temporal.ai_observability.trace_summarization.fetch_and_format` -> `products.ai_observability.backend.text_repr.formatters`
-- `posthog.temporal.ai_observability.trace_summarization.models` -> `products.ai_observability.backend.summarization.llm.schema`
-- `posthog.temporal.ai_observability.trace_summarization.models` -> `products.ai_observability.backend.summarization.models`
-- `posthog.temporal.ai_observability.trace_summarization.sampling` -> `products.cohorts.backend.models.cohort`
-- `posthog.temporal.ai_observability.trace_summarization.summarize_and_save` -> `products.ai_observability.backend.summarization.llm.schema`
-- `posthog.temporal.ai_observability.trace_summarization.summarize_and_save` -> `products.ai_observability.backend.summarization.llm`
-- `posthog.temporal.ai_observability.trace_summarization.summarize_and_save` -> `products.ai_observability.backend.summarization.models`
-- `posthog.temporal.ai_observability.trace_summarization.workflow` -> `products.ai_observability.backend.summarization.budget`
-- `posthog.temporal.ai_observability.trace_summarization.workflow` -> `products.ai_observability.backend.summarization.models`
-- `posthog.temporal.ai` -> `products.posthog_ai.backend.temporal.activities`
-- `posthog.temporal.ai` -> `products.posthog_ai.backend.temporal.workflows`
+- `posthog.temporal.alerts.activities` -> `products.alerts.backend.evaluation`
 - `posthog.temporal.alerts.activities` -> `products.alerts.backend.evaluation.contract`
 - `posthog.temporal.alerts.activities` -> `products.alerts.backend.evaluation.validation`
-- `posthog.temporal.alerts.activities` -> `products.alerts.backend.evaluation`
 - `posthog.temporal.alerts.activities` -> `products.alerts.backend.insight_alert_state_machine`
 - `posthog.temporal.alerts.activities` -> `products.alerts.backend.models.alert`
 - `posthog.temporal.alerts.activities` -> `products.alerts.backend.models.investigation`
 - `posthog.temporal.alerts.alert_firing_signal` -> `products.alerts.backend.models.alert`
 - `posthog.temporal.alerts.investigation` -> `products.alerts.backend.investigation_episode`
 - `posthog.temporal.alerts.investigation` -> `products.alerts.backend.models.alert`
-- `posthog.temporal.alerts.retry_policy` -> `products.exports.backend.tasks.failure_handler`
-- `posthog.temporal.cleanup_property_definitions.activities` -> `products.event_definitions.backend.models.event_property`
 - `posthog.temporal.cleanup_property_definitions.activities` -> `products.event_definitions.backend.models`
+- `posthog.temporal.cleanup_property_definitions.activities` -> `products.event_definitions.backend.models.event_property`
 - `posthog.temporal.cleanup_property_definitions.types` -> `products.event_definitions.backend.models.property_definition`
 - `posthog.temporal.event_screenshots.activities` -> `products.exports.backend.models.exported_asset`
 - `posthog.temporal.exports.activities` -> `products.exports.backend.models.exported_asset`
-- `posthog.temporal.exports.activities` -> `products.exports.backend.tasks.failure_handler`
-- `posthog.temporal.exports.retry_policy` -> `products.exports.backend.tasks.failure_handler`
-- `posthog.temporal.exports.types` -> `products.exports.backend.tasks.failure_handler`
-- `posthog.temporal.exports.workflows` -> `products.exports.backend.tasks.failure_handler`
 - `posthog.temporal.health_checks.alerts` -> `products.cdp.backend.internal_events`
 - `posthog.temporal.mcp_analytics.intent_clustering.activities` -> `products.mcp_analytics.backend.intent_clustering`
 - `posthog.temporal.mcp_analytics.intent_clustering.activities` -> `products.mcp_analytics.backend.models`
-- `posthog.temporal.schedule` -> `products.web_analytics.backend.temporal.digest_notification.types`
-- `posthog.temporal.schedule` -> `products.web_analytics.backend.temporal.weekly_digest.types`
 - `posthog.temporal.session_replay.rasterize_recording.activities.rasterize` -> `products.exports.backend.analytics`
 - `posthog.temporal.session_replay.rasterize_recording.activities.rasterize` -> `products.exports.backend.models.exported_asset`
 - `posthog.temporal.session_replay.rasterize_recording.activities.rasterize` -> `products.exports.backend.source_authentication`
 - `posthog.temporal.session_replay.rasterize_recording.activities.record_failure` -> `products.exports.backend.models.exported_asset`
-- `posthog.temporal.session_replay.rasterize_recording.activities.record_failure` -> `products.exports.backend.tasks.failure_handler`
 - `posthog.temporal.usage_report.aggregator` -> `products.ai_observability.backend.offline_evaluation_billing`
 - `posthog.temporal.usage_report.queries` -> `products.feature_flags.backend.models.feature_flag`
 - `posthog.temporal.usage_report.queries` -> `products.replay_vision.backend.models.replay_scanner`
@@ -627,8 +474,8 @@ To rescan, check out the commit above and run `python3 -m code_strata scan <chec
 - `posthog.urls` -> `products.product_tours.backend.api`
 - `posthog.urls` -> `products.security.backend.presentation.hub_api`
 - `posthog.urls` -> `products.slack_app.backend.api`
-- `posthog.urls` -> `products.slack_app.backend.views.slack_tool_connected`
 - `posthog.urls` -> `products.slack_app.backend.views`
+- `posthog.urls` -> `products.slack_app.backend.views.slack_tool_connected`
 - `posthog.urls` -> `products.streamlit_apps.backend.presentation.bridge_views`
 - `posthog.urls` -> `products.surveys.backend.api.survey`
 - `posthog.urls` -> `products.tasks.backend.presentation.views.agent_egress`
@@ -639,8 +486,40 @@ To rescan, check out the commit above and run `python3 -m code_strata scan <chec
 - `posthog.user_permissions` -> `products.access_control.backend.models.access_control`
 - `posthog.user_permissions` -> `products.access_control.backend.models.role`
 - `posthog.utils` -> `products.conversations.backend.services.identity`
-- `posthog.utils` -> `products.event_definitions.backend.models.property_definition`
 - `posthog.utils` -> `products.event_definitions.backend.models`
+- `posthog.utils` -> `products.event_definitions.backend.models.property_definition`
 - `posthog.utils` -> `products.feature_flags.backend.cache_keys`
 - `posthog.utils` -> `products.feature_flags.backend.persisted_flags`
 - `posthog.utils` -> `products.feature_flags.backend.sdk_cache_provider`
+
+### core imports wiring (24)
+
+- `posthog.api.debug_ch_queries` -> `products.web_analytics.backend.hogql_queries.web_lazy_precompute_common`
+- `posthog.api.signup` -> `products.growth.backend.temporal.signup_enrichment.trigger`
+- `posthog.api.team.query_modifiers` -> `products.web_analytics.backend.hogql_queries.custom_bot_definitions`
+- `posthog.hogql.functions.traffic_type` -> `products.web_analytics.backend.hogql_queries.bot_definitions`
+- `posthog.hogql.functions.traffic_type` -> `products.web_analytics.backend.hogql_queries.bot_ip_definitions`
+- `posthog.hogql.functions.traffic_type` -> `products.web_analytics.backend.hogql_queries.custom_bot_definitions`
+- `posthog.hogql.modifiers` -> `products.web_analytics.backend.hogql_queries.cookieless_flag`
+- `posthog.hogql.modifiers` -> `products.web_analytics.backend.hogql_queries.custom_bot_definitions`
+- `posthog.hogql.transforms.preaggregated_table_transformation` -> `products.web_analytics.backend.hogql_queries.pre_aggregated.properties`
+- `posthog.management.commands.generate_bot_demo_data` -> `products.web_analytics.backend.hogql_queries.bot_ua_fixtures`
+- `posthog.models.bot_definition.sql` -> `products.web_analytics.backend.hogql_queries.bot_definitions`
+- `posthog.tasks.exporter` -> `products.exports.backend.tasks.csv_exporter`
+- `posthog.tasks.exporter` -> `products.exports.backend.tasks.failure_handler`
+- `posthog.tasks.exporter` -> `products.exports.backend.tasks.image_exporter`
+- `posthog.temporal.ai.chat_agent` -> `products.posthog_ai.backend.temporal.activities`
+- `posthog.temporal.ai.chat_agent` -> `products.posthog_ai.backend.temporal.workflows`
+- `posthog.temporal.alerts.retry_policy` -> `products.exports.backend.tasks.failure_handler`
+- `posthog.temporal.common.internal_logs` -> `posthog.temporal.ai_observability.team_capture`
+- `posthog.temporal.exports.activities` -> `products.exports.backend.tasks.failure_handler`
+- `posthog.temporal.exports.retry_policy` -> `products.exports.backend.tasks.failure_handler`
+- `posthog.temporal.exports.types` -> `products.exports.backend.tasks.failure_handler`
+- `posthog.temporal.exports.workflows` -> `products.exports.backend.tasks.failure_handler`
+- `posthog.temporal.mcp_analytics.intent_clustering.metrics` -> `posthog.temporal.ai_observability.metrics`
+- `posthog.temporal.session_replay.rasterize_recording.activities.record_failure` -> `products.exports.backend.tasks.failure_handler`
+
+### registration imports internals (2)
+
+- `posthog.hogql_queries.query_runner` -> `products.access_control.backend.property_access_control`
+- `posthog.hogql_queries.query_runner` -> `products.tracing.backend.logic`

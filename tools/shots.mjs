@@ -56,12 +56,9 @@ function png(from, to, limit) {
 }
 
 if (what === "readme" || what === "all") {
-  await open(page("posthog"), 640, 640, 2, square(510));
-  const b = await box("#figsec");
-  webp(await shot("posthog-580", { x: 0, y: 0, width: 640, height: Math.ceil(b.y + b.height + 16) }), join(img, "posthog-580.webp"));
-  await open(page("pytorch"), 640, 640, 2, square(400));
+  await open(page("hermes-agent"), 640, 640, 2, square(400));
   const p = await box("#figsec");
-  webp(await shot("pytorch-31", { x: 0, y: 0, width: 640, height: Math.ceil(p.y + p.height + 16) }), join(img, "pytorch-31.webp"));
+  webp(await shot("hermes-260", { x: 0, y: 0, width: 640, height: Math.ceil(p.y + p.height + 16) }), join(img, "hermes-260.webp"));
   await open(page("posthog"), 390, 800, 2);
   const m = await box("#mx");
   webp(await shot("posthog-rules", { x: 0, y: m.y - 70, width: 390, height: m.height + 120 }), join(img, "posthog-rules.webp"));
@@ -79,7 +76,7 @@ if (what === "stills" || what === "all") {
 if (what === "launch" || what === "all") {
   const out = process.env.LAUNCH_DIR || join(homedir(), ".orca/bots/opensource-manager/launch-images");
   mkdirSync(out, { recursive: true });
-  for (const d of ["ray", "airflow", "univer", "saleor", "pytorch", "posthog"]) {
+  for (const d of ["ray", "univer", "saleor", "hermes-agent", "posthog"]) {
     await open(page(d), 1280, 720, 1, WIDE);
     png(await shot(`${d}-launch`), join(out, `${d}-figure-1280x720.png`), 300);
   }

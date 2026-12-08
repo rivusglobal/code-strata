@@ -4,7 +4,7 @@
 `dd7018cd85dcb8b04ef21fb64c6e4783f8624fd8` (1,542 TypeScript modules under `web/`, tests and stories excluded). RAGFlow is Apache-2.0
 licensed; nothing of its source is copied here, only module names and the import graph between them.
 
-![Figure for RAGFlow: the 40 import lines that break the layer rule, drawn as red curves between the layers](figure.png)
+![Figure for RAGFlow: the 27 import lines that break the layer rule, drawn as red curves between the layers](figure.png)
 
 ## The rule
 
@@ -14,19 +14,21 @@ not import from `src/pages/`**. A page may import from shared layers, never the 
 `src/components/pipeline-operator-tabs/`; do not add new ones, and prefer lifting when you touch such code.)"*
 
 The layers here are that sentence: `src/pages` is one layer, the four shared folders are another, and everything else in `src/`
-(`interfaces`, `constants`, `lib`, `layouts`, `routes`, ...) is a third that anything may import. The scan is run with `web/` as the
+(`interfaces`, `constants`, `lib`, `layouts`, `routes`, ...) is a third that anything may import. The legacy exception the guide names,
+`components/pipeline-operator-tabs`, is in that third layer, so its imports of pages are not counted. The scan is run with `web/` as the
 root so the `@/` alias in `web/tsconfig.json` resolves. I found no lint rule for it (the `no-restricted-imports` entries in
 `web/.oxlintrc.json` are about select controls), and the guide itself says legacy exceptions exist.
 
 ## What it finds
 
-3,736 imports cross between the three layers; **40 go from a shared layer into `src/pages`**, from 20 modules. These are imports that
+3,736 imports cross between the three layers; **27 go from a shared layer into `src/pages`**, from 18 modules. These are imports that
 cross the rule as written, for the RAGFlow maintainers to judge; they are not bugs, and no blame is meant.
 
-- By shared layer: `components` 31, `hooks` 7, `utils` 2, `services` 0.
-- By page: `pages/agent` 28, `pages/next-chats` 4, `pages/dataset` 3, `pages/document-viewer` 2, `pages/dataflow-result` 2,
+- By shared layer: `components` 18, `hooks` 7, `utils` 2, `services` 0.
+- By page: `pages/agent` 15, `pages/next-chats` 4, `pages/dataset` 3, `pages/document-viewer` 2, `pages/dataflow-result` 2,
   `pages/next-search` 1.
-- 12 of the 40 come from `components/pipeline-operator-tabs`, the legacy exception the guide names; the other 28 come from 18 other modules.
+- Not counted: 13 imports from `components/pipeline-operator-tabs`, the legacy exception the guide names. The guide says exceptions exist
+  *"e.g."* that folder, so some of the 27 may be exceptions it does not name.
 
 ## Reproduce
 
@@ -35,13 +37,13 @@ To rescan, check out the commit above and run `python3 -m code_strata scan <chec
 
 ## What the scan misses
 
-- JS/TS scanning is regex based. `import type` lines count as imports; none of the 40 is written as `import type`.
+- JS/TS scanning is regex based. `import type` lines count as imports; none of the 27 is written as `import type`.
 - 65 imports are unresolved; the ten the scanner prints are all stylesheet imports (`./index.less`, `./index.module.less`).
 - The Python backend, `web/src/ee-stub` aliases and anything outside `web/` are not part of this rule and are not drawn.
 
-## The 40 imports
+## The 27 imports
 
-### shared imports pages (40)
+### shared imports pages (27)
 
 - `src.components.document-preview.md` -> `src.pages.document-viewer.file-error`
 - `src.components.document-preview.pdf-preview` -> `src.pages.document-viewer.file-error`
@@ -60,19 +62,6 @@ To rescan, check out the commit above and run `python3 -m code_strata scan <chec
 - `src.components.next-message-item.group-button` -> `src.pages.agent.context`
 - `src.components.next-message-item.reference-document-list` -> `src.pages.next-search.document-preview-modal`
 - `src.components.originui.timeline` -> `src.pages.dataflow-result.constant`
-- `src.components.pipeline-operator-tabs.parser-config-validation` -> `src.pages.agent.constant.pipeline`
-- `src.components.pipeline-operator-tabs.parser-config-validation` -> `src.pages.agent.form.compilation-form`
-- `src.components.pipeline-operator-tabs.parser-config-validation` -> `src.pages.agent.form.extractor-form`
-- `src.components.pipeline-operator-tabs.parser-config-validation` -> `src.pages.agent.form.parser-form`
-- `src.components.pipeline-operator-tabs.parser-config-validation` -> `src.pages.agent.form.title-chunker-form`
-- `src.components.pipeline-operator-tabs.parser-config-validation` -> `src.pages.agent.form.token-chunker-form`
-- `src.components.pipeline-operator-tabs.parser-config-validation` -> `src.pages.agent.form.tokenizer-form`
-- `src.components.pipeline-operator-tabs.pipeline-operator-form` -> `src.pages.agent.form.compilation-form`
-- `src.components.pipeline-operator-tabs.pipeline-operator-form` -> `src.pages.agent.form.extractor-form`
-- `src.components.pipeline-operator-tabs.pipeline-operator-form` -> `src.pages.agent.form.parser-form`
-- `src.components.pipeline-operator-tabs.pipeline-operator-form` -> `src.pages.agent.form.title-chunker-form`
-- `src.components.pipeline-operator-tabs.pipeline-operator-form` -> `src.pages.agent.form.token-chunker-form`
-- `src.components.pipeline-operator-tabs.pipeline-operator-form` -> `src.pages.agent.form.tokenizer-form`
 - `src.components.web-search-form-field` -> `src.pages.next-chats.chat.web-search-api-key`
 - `src.hooks.logic-hooks.navigate-hooks` -> `src.pages.dataflow-result.interface`
 - `src.hooks.use-agent-request` -> `src.pages.agent.interface`

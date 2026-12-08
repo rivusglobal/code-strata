@@ -1,26 +1,287 @@
 {
-  "name": "PyTorch (torch._inductor.runtime)",
-  "source": "https://github.com/pytorch/pytorch/blob/dda1c907ad430a353606c7dfcd98e61c7b763f49/torch/_inductor/runtime/README.md#L4-L6",
-  "rule": "The output code of Inductor will import `torch` and `torch._inductor.runtime`, but should not import from other files in `torch._inductor.*`.",
-  "language": "python",
-  "roots": ["."],
-  "bands": [
-    {"name": "inductor", "color": "#FFAD66"},
-    {"name": "runtime", "color": "#55A6FF"},
-    {"name": "torch", "color": "#9AA0A6"}
-  ],
-  "allow": {
-    "inductor": ["runtime", "torch"],
-    "runtime": ["torch"],
-    "torch": ["inductor", "runtime"]
+ "name": "PyTorch",
+ "map": true,
+ "language": "python",
+ "roots": [
+  "."
+ ],
+ "bands": [
+  {
+   "name": "_inductor",
+   "color": "#EDEDEA"
   },
-  "place": [
-    {"prefix": "torch._inductor.runtime", "band": "runtime"},
-    {"prefix": "torch._inductor", "band": "inductor"},
-    {"prefix": "torch", "band": "torch"},
-    {"prefix": "*", "band": "torch"}
-  ],
-  "component_depth": 3,
-  "fold_below": 15,
-  "exclude": ["test", "tests", "benchmarks", "tools", "docs", "caffe2", "third_party", "build", ".*", "functorch", "android", "ios", "scripts", "binaries", "c10", "aten", "cmake", "csrc", "*.pyi"]
+  {
+   "name": "distributed",
+   "color": "#D6D8D9"
+  },
+  {
+   "name": "ao",
+   "color": "#C0C2C5"
+  },
+  {
+   "name": "utils",
+   "color": "#A9ACB0"
+  },
+  {
+   "name": "nn",
+   "color": "#93979C"
+  },
+  {
+   "name": "_dynamo",
+   "color": "#7E8288"
+  },
+  {
+   "name": "testing",
+   "color": "#6A6E74"
+  },
+  {
+   "name": "fx",
+   "color": "#575B61"
+  },
+  {
+   "name": "other folders",
+   "color": "#EDEDEA"
+  },
+  {
+   "name": "top-level files",
+   "color": "#D6D8D9"
+  }
+ ],
+ "place": [
+  {
+   "prefix": "torch._inductor",
+   "band": "_inductor"
+  },
+  {
+   "prefix": "torch.distributed",
+   "band": "distributed"
+  },
+  {
+   "prefix": "torch.ao",
+   "band": "ao"
+  },
+  {
+   "prefix": "torch.utils",
+   "band": "utils"
+  },
+  {
+   "prefix": "torch.nn",
+   "band": "nn"
+  },
+  {
+   "prefix": "torch._dynamo",
+   "band": "_dynamo"
+  },
+  {
+   "prefix": "torch.testing",
+   "band": "testing"
+  },
+  {
+   "prefix": "torch.fx",
+   "band": "fx"
+  },
+  {
+   "prefix": "torch._custom_op",
+   "band": "other folders"
+  },
+  {
+   "prefix": "torch._decomp",
+   "band": "other folders"
+  },
+  {
+   "prefix": "torch._dispatch",
+   "band": "other folders"
+  },
+  {
+   "prefix": "torch._export",
+   "band": "other folders"
+  },
+  {
+   "prefix": "torch._functorch",
+   "band": "other folders"
+  },
+  {
+   "prefix": "torch._higher_order_ops",
+   "band": "other folders"
+  },
+  {
+   "prefix": "torch._lazy",
+   "band": "other folders"
+  },
+  {
+   "prefix": "torch._library",
+   "band": "other folders"
+  },
+  {
+   "prefix": "torch._logging",
+   "band": "other folders"
+  },
+  {
+   "prefix": "torch._native",
+   "band": "other folders"
+  },
+  {
+   "prefix": "torch._numpy",
+   "band": "other folders"
+  },
+  {
+   "prefix": "torch._prims",
+   "band": "other folders"
+  },
+  {
+   "prefix": "torch._prims_common",
+   "band": "other folders"
+  },
+  {
+   "prefix": "torch._refs",
+   "band": "other folders"
+  },
+  {
+   "prefix": "torch._strobelight",
+   "band": "other folders"
+  },
+  {
+   "prefix": "torch._subclasses",
+   "band": "other folders"
+  },
+  {
+   "prefix": "torch._vendor",
+   "band": "other folders"
+  },
+  {
+   "prefix": "torch.accelerator",
+   "band": "other folders"
+  },
+  {
+   "prefix": "torch.amp",
+   "band": "other folders"
+  },
+  {
+   "prefix": "torch.autograd",
+   "band": "other folders"
+  },
+  {
+   "prefix": "torch.backends",
+   "band": "other folders"
+  },
+  {
+   "prefix": "torch.compiler",
+   "band": "other folders"
+  },
+  {
+   "prefix": "torch.contrib",
+   "band": "other folders"
+  },
+  {
+   "prefix": "torch.cpu",
+   "band": "other folders"
+  },
+  {
+   "prefix": "torch.cuda",
+   "band": "other folders"
+  },
+  {
+   "prefix": "torch.distributions",
+   "band": "other folders"
+  },
+  {
+   "prefix": "torch.export",
+   "band": "other folders"
+  },
+  {
+   "prefix": "torch.func",
+   "band": "other folders"
+  },
+  {
+   "prefix": "torch.jit",
+   "band": "other folders"
+  },
+  {
+   "prefix": "torch.masked",
+   "band": "other folders"
+  },
+  {
+   "prefix": "torch.mps",
+   "band": "other folders"
+  },
+  {
+   "prefix": "torch.mtia",
+   "band": "other folders"
+  },
+  {
+   "prefix": "torch.multiprocessing",
+   "band": "other folders"
+  },
+  {
+   "prefix": "torch.nativert",
+   "band": "other folders"
+  },
+  {
+   "prefix": "torch.nested",
+   "band": "other folders"
+  },
+  {
+   "prefix": "torch.numa",
+   "band": "other folders"
+  },
+  {
+   "prefix": "torch.onnx",
+   "band": "other folders"
+  },
+  {
+   "prefix": "torch.optim",
+   "band": "other folders"
+  },
+  {
+   "prefix": "torch.package",
+   "band": "other folders"
+  },
+  {
+   "prefix": "torch.profiler",
+   "band": "other folders"
+  },
+  {
+   "prefix": "torch.quantization",
+   "band": "other folders"
+  },
+  {
+   "prefix": "torch.signal",
+   "band": "other folders"
+  },
+  {
+   "prefix": "torch.sparse",
+   "band": "other folders"
+  },
+  {
+   "prefix": "torch.xpu",
+   "band": "other folders"
+  },
+  {
+   "prefix": "*",
+   "band": "top-level files"
+  }
+ ],
+ "component_depth": 3,
+ "fold_below": 15,
+ "exclude": [
+  "test",
+  "tests",
+  "benchmarks",
+  "tools",
+  "docs",
+  "caffe2",
+  "third_party",
+  "build",
+  ".*",
+  "functorch",
+  "android",
+  "ios",
+  "scripts",
+  "binaries",
+  "c10",
+  "aten",
+  "cmake",
+  "csrc",
+  "*.pyi"
+ ]
 }

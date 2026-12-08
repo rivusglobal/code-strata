@@ -2,13 +2,16 @@
 
 ## Unreleased
 
+- Correction: the PyTorch check was wrong. The sentence it quoted is about the code Inductor generates, not about the files in `torch/_inductor/runtime`. PyTorch is now an import map.
+- Every other rule check was re-read against its source. Apache Airflow is now an import map (its core hook forbids only new imports, and every Task SDK import counted is exempt from the SDK hook). Four counts were narrowed to honour exceptions the source states: PostHog 580 to 449, RAGFlow 40 to 27, Diffusers 25 to 21, OpenSRE 23 to 19. The gallery has 10 rule checks (1,131 breaking import lines) and 32 maps. The 0.2.0 entry below keeps the numbers as released.
+- The README opens with Hermes Agent.
 - "Copy rules as JSON", "Reset to layers.json" and "Show the first 10 only" no longer show when they have nothing to do.
 - Every gallery and demo page has a "Check your own repo" button on the first screen, with copy buttons for the two plugin install lines and the prompt, and the same block near the end. Pages the CLI builds do not have it.
 - Figure names no longer repeat: small folders are named after their parent ("other agent"), and folders that share a name get their path or layer.
-- Six pages whose layers were our own reading, not a rule the project states (Django, Home Assistant, Excalidraw, Apache Superset, scikit-learn, Flask), are now import maps. The gallery has 12 rule checks (1,463 breaking import lines, was 1,680) and 30 maps. The Gitea page now quotes the rule it checks.
+- Six pages whose layers were our own reading, not a rule the project states (Django, Home Assistant, Excalidraw, Apache Superset, scikit-learn, Flask), are now import maps. The Gitea page now quotes the rule it checks.
 - The Home Assistant graph now includes the `script` and `brands` integrations and `generated/`, which its excludes had dropped.
 - 24 import maps of well-known repositories (which top-level folders or packages import which, with no rule checked). `layers.json` takes `"map": true` to draw one.
-- The gallery is one list ordered by GitHub stars, each entry labelled as a rule check or an import map; every card and project page says what the project is, with its star count and the date it was read. The README leads with PyTorch. The PyTorch page now quotes the rule it checks.
+- The gallery is one list ordered by GitHub stars, each entry labelled as a rule check or an import map; every card and project page says what the project is, with its star count and the date it was read.
 - JS/TS: a package-name alias (`"react": "packages/react"`) now resolves `react` and `react/x` and no longer matches `react-dom`; a CSS `@import` inside a string is no longer read as an import.
 - Python: a source file that starts with a byte order mark is scanned.
 - The first screen of a page ends at about 80% of the window, so the rule below it shows, with a link to it under the figure. The figure caption and the sample's synthetic note moved below the rule.
