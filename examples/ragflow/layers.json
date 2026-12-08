@@ -1,28 +1,85 @@
 {
-  "name": "RAGFlow web (pages and shared layers)",
-  "source": "https://github.com/infiniflow/ragflow/blob/dd7018cd85dcb8b04ef21fb64c6e4783f8624fd8/web/AGENTS.md#L150",
-  "rule": "src/components/, src/hooks/, src/services/, and src/utils/ are shared layers: they must not import from src/pages/. A page may import from shared layers, never the reverse.",
-  "language": "js",
-  "roots": ["."],
-  "bands": [
-    {"name": "pages", "color": "#FFAD66"},
-    {"name": "shared", "color": "#55A6FF"},
-    {"name": "rest", "color": "#7BD88F"}
-  ],
-  "allow": {
-    "pages": ["shared", "rest"],
-    "shared": ["rest"],
-    "rest": ["pages", "shared"]
+ "name": "RAGFlow web (pages and shared layers)",
+ "source": "https://github.com/infiniflow/ragflow/blob/dd7018cd85dcb8b04ef21fb64c6e4783f8624fd8/web/AGENTS.md#L150",
+ "rule": "src/components/, src/hooks/, src/services/, and src/utils/ are shared layers: they must not import from src/pages/. A page may import from shared layers, never the reverse. (Legacy exceptions exist, e.g. src/components/pipeline-operator-tabs/; do not add new ones, and prefer lifting when you touch such code.)",
+ "language": "js",
+ "roots": [
+  "."
+ ],
+ "bands": [
+  {
+   "name": "pages",
+   "color": "#FFAD66"
   },
-  "place": [
-    {"prefix": "src.pages", "band": "pages"},
-    {"prefix": "src.components", "band": "shared"},
-    {"prefix": "src.hooks", "band": "shared"},
-    {"prefix": "src.services", "band": "shared"},
-    {"prefix": "src.utils", "band": "shared"},
-    {"prefix": "*", "band": "rest"}
+  {
+   "name": "shared",
+   "color": "#55A6FF"
+  },
+  {
+   "name": "rest",
+   "color": "#7BD88F"
+  }
+ ],
+ "allow": {
+  "pages": [
+   "shared",
+   "rest"
   ],
-  "component_depth": 3,
-  "fold_below": 6,
-  "exclude": ["tests", "test", "__tests__", "*.test.ts", "*.test.tsx", "*.spec.ts", "*.spec.tsx", "*.stories.tsx", "stories", "fixtures", "node_modules", "dist", "build", "public", ".*"]
+  "shared": [
+   "rest"
+  ],
+  "rest": [
+   "pages",
+   "shared"
+  ]
+ },
+ "place": [
+  {
+   "prefix": "src.components.pipeline-operator-tabs",
+   "band": "rest"
+  },
+  {
+   "prefix": "src.pages",
+   "band": "pages"
+  },
+  {
+   "prefix": "src.components",
+   "band": "shared"
+  },
+  {
+   "prefix": "src.hooks",
+   "band": "shared"
+  },
+  {
+   "prefix": "src.services",
+   "band": "shared"
+  },
+  {
+   "prefix": "src.utils",
+   "band": "shared"
+  },
+  {
+   "prefix": "*",
+   "band": "rest"
+  }
+ ],
+ "component_depth": 3,
+ "fold_below": 6,
+ "exclude": [
+  "tests",
+  "test",
+  "__tests__",
+  "*.test.ts",
+  "*.test.tsx",
+  "*.spec.ts",
+  "*.spec.tsx",
+  "*.stories.tsx",
+  "stories",
+  "fixtures",
+  "node_modules",
+  "dist",
+  "build",
+  "public",
+  ".*"
+ ]
 }

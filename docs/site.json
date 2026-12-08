@@ -349,14 +349,14 @@
   "example": "pytorch",
   "name": "PyTorch",
   "stars": 106038,
-  "rule": "the Inductor runtime may import torch, but not other files in torch._inductor",
-  "tag": "stated",
-  "src": "torch/_inductor/runtime/README.md",
+  "rule": "",
+  "tag": "map",
+  "src": "the folders of torch/",
   "srcLabel": "",
   "repo": "pytorch/pytorch",
   "sha": "dda1c90",
   "lang": "Python",
-  "expected": 31,
+  "expected": 5294,
   "about": "A deep learning framework used to build and train AI models."
  },
  {
@@ -409,14 +409,14 @@
   "example": "ragflow",
   "name": "RAGFlow",
   "stars": 95267,
-  "rule": "shared web layers (components, hooks, services, utils) must not import from pages",
+  "rule": "shared web layers (components, hooks, services, utils) must not import from pages, apart from legacy exceptions such as pipeline-operator-tabs",
   "tag": "stated",
   "src": "web/AGENTS.md",
   "srcLabel": "web/AGENTS.md",
   "repo": "infiniflow/ragflow",
   "sha": "dd7018c",
   "lang": "TypeScript",
-  "expected": 40,
+  "expected": 27,
   "about": "An engine that lets a language model answer from your documents (RAG)."
  },
  {
@@ -529,14 +529,14 @@
   "example": "airflow",
   "name": "Apache Airflow",
   "stars": 47860,
-  "rule": "core and the Task SDK may not import each other, in either direction",
-  "tag": "stated",
-  "src": "CI import checks",
-  "srcLabel": "scripts/ci/prek/check_sdk_imports_in_core.py",
+  "rule": "",
+  "tag": "map",
+  "src": "the folders of airflow/ in airflow-core, with the Task SDK (airflow.sdk) as one part",
+  "srcLabel": "",
   "repo": "apache/airflow",
   "sha": "732204b",
   "lang": "Python",
-  "expected": 149,
+  "expected": 1609,
   "about": "A platform that schedules and monitors data pipelines."
  },
  {
@@ -566,7 +566,7 @@
   "repo": "PostHog/posthog",
   "sha": "f03d255",
   "lang": "Python",
-  "expected": 580,
+  "expected": 449,
   "about": "A product analytics platform: events, session replay and feature flags."
  },
  {
@@ -581,7 +581,7 @@
   "repo": "huggingface/diffusers",
   "sha": "facc812",
   "lang": "Python",
-  "expected": 25,
+  "expected": 21,
   "about": "Hugging Face's library for image, video and audio generation models."
  },
  {
@@ -619,14 +619,14 @@
   "example": "opensre",
   "name": "OpenSRE",
   "stars": 18284,
-  "rule": "a lower package tier never imports a higher one; tools and integrations are peers",
+  "rule": "a lower package tier never imports a higher one; tools and integrations are peers, with the tracked gateway commands excepted",
   "tag": "stated",
   "src": "docs/ARCHITECTURE.md",
   "srcLabel": "docs/ARCHITECTURE.md",
   "repo": "Tracer-Cloud/opensre",
   "sha": "804081b",
   "lang": "Python",
-  "expected": 23,
+  "expected": 19,
   "about": "An open-source AI agent for CI/CD reliability."
  }
 ]

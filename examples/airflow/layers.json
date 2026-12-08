@@ -1,45 +1,176 @@
 {
-  "name": "Apache Airflow (core and Task SDK)",
-  "source": "https://github.com/apache/airflow/blob/732204be41f30e5de626a63e516464d89eaff49c/scripts/ci/prek/check_sdk_imports_in_core.py#L25",
-  "rule": "core should not gain new runtime dependencies on the Task SDK; task-sdk hook check-core-imports flags airflow-core imports (anything except airflow.sdk)",
-  "language": "python",
-  "roots": [
-    "airflow-core/src",
-    "task-sdk/src"
-  ],
-  "bands": [
-    {
-      "name": "core",
-      "color": "#FFAD66"
-    },
-    {
-      "name": "sdk",
-      "color": "#55A6FF"
-    }
-  ],
-  "allow": {
-    "core": [],
-    "sdk": []
+ "name": "Apache Airflow",
+ "map": true,
+ "language": "python",
+ "roots": [
+  "airflow-core/src",
+  "task-sdk/src"
+ ],
+ "bands": [
+  {
+   "name": "task sdk",
+   "color": "#EDEDEA"
   },
-  "place": [
-    {
-      "prefix": "airflow.sdk",
-      "band": "sdk"
-    },
-    {
-      "prefix": "*",
-      "band": "core"
-    }
-  ],
-  "component_depth": 3,
-  "fold_below": 6,
-  "exclude": [
-    "tests",
-    "test",
-    "example_dags",
-    "_vendor",
-    "node_modules",
-    "ui",
-    ".*"
-  ]
+  {
+   "name": "api_fastapi",
+   "color": "#D6D8D9"
+  },
+  {
+   "name": "migrations",
+   "color": "#C0C2C5"
+  },
+  {
+   "name": "utils",
+   "color": "#A9ACB0"
+  },
+  {
+   "name": "models",
+   "color": "#93979C"
+  },
+  {
+   "name": "cli",
+   "color": "#7E8288"
+  },
+  {
+   "name": "serialization",
+   "color": "#6A6E74"
+  },
+  {
+   "name": "dag_processing",
+   "color": "#575B61"
+  },
+  {
+   "name": "ti_deps",
+   "color": "#EDEDEA"
+  },
+  {
+   "name": "other folders",
+   "color": "#D6D8D9"
+  },
+  {
+   "name": "top-level files",
+   "color": "#C0C2C5"
+  }
+ ],
+ "place": [
+  {
+   "prefix": "airflow.sdk",
+   "band": "task sdk"
+  },
+  {
+   "prefix": "airflow.api_fastapi",
+   "band": "api_fastapi"
+  },
+  {
+   "prefix": "airflow.migrations",
+   "band": "migrations"
+  },
+  {
+   "prefix": "airflow.utils",
+   "band": "utils"
+  },
+  {
+   "prefix": "airflow.models",
+   "band": "models"
+  },
+  {
+   "prefix": "airflow.cli",
+   "band": "cli"
+  },
+  {
+   "prefix": "airflow.serialization",
+   "band": "serialization"
+  },
+  {
+   "prefix": "airflow.dag_processing",
+   "band": "dag_processing"
+  },
+  {
+   "prefix": "airflow.ti_deps",
+   "band": "ti_deps"
+  },
+  {
+   "prefix": "airflow.api",
+   "band": "other folders"
+  },
+  {
+   "prefix": "airflow.assets",
+   "band": "other folders"
+  },
+  {
+   "prefix": "airflow.callbacks",
+   "band": "other folders"
+  },
+  {
+   "prefix": "airflow.config_templates",
+   "band": "other folders"
+  },
+  {
+   "prefix": "airflow.executors",
+   "band": "other folders"
+  },
+  {
+   "prefix": "airflow.hooks",
+   "band": "other folders"
+  },
+  {
+   "prefix": "airflow.jobs",
+   "band": "other folders"
+  },
+  {
+   "prefix": "airflow.listeners",
+   "band": "other folders"
+  },
+  {
+   "prefix": "airflow.logging",
+   "band": "other folders"
+  },
+  {
+   "prefix": "airflow.observability",
+   "band": "other folders"
+  },
+  {
+   "prefix": "airflow.partition_mappers",
+   "band": "other folders"
+  },
+  {
+   "prefix": "airflow.secrets",
+   "band": "other folders"
+  },
+  {
+   "prefix": "airflow.security",
+   "band": "other folders"
+  },
+  {
+   "prefix": "airflow.state",
+   "band": "other folders"
+  },
+  {
+   "prefix": "airflow.task",
+   "band": "other folders"
+  },
+  {
+   "prefix": "airflow.timetables",
+   "band": "other folders"
+  },
+  {
+   "prefix": "airflow.triggers",
+   "band": "other folders"
+  },
+  {
+   "prefix": "*",
+   "band": "top-level files"
+  }
+ ],
+ "component_depth": 3,
+ "fold_below": 3,
+ "exclude": [
+  "tests",
+  "test",
+  "example_dags",
+  "_vendor",
+  "node_modules",
+  "ui",
+  ".*"
+ ]
 }

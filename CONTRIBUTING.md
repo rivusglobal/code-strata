@@ -12,6 +12,6 @@
   fails on a console error, horizontal scroll, a wrong count, a figure below the first screen, a first screen that hides the next section or a broken filter, list, figure zoom or full screen). `node tools/check_zoom.mjs` checks the figure's zoom math. `node tools/shots.mjs` writes the README images, the gallery figures (`docs/img/fig/`), each
   `examples/<project>/figure.png` and the launch PNGs (needs Chrome, cwebp, pngquant); `node tools/social.mjs` renders the social card.
   Keep README media light: every image under 150 KB. README images use the absolute `https://rivusglobal.github.io/code-strata/img/...` URL: relative paths and raw.githubusercontent.com go through a host that some networks block, and a new file only shows once Pages has deployed it. `tests/test_docs_demo.py` checks both.
-- The Pages demo comes from `examples/sample`; the README images come from `examples/posthog` and `examples/pytorch`. Third-party projects appear under `examples/` and
+- The Pages demo comes from `examples/sample`; the README images come from `examples/posthog` and `examples/hermes-agent`. Third-party projects appear under `examples/` and
   `docs/demo/` as module names and counts only, each with its repo and commit cited.
 - Releases: see [RELEASING.md](RELEASING.md).

@@ -12,8 +12,16 @@
    "color": "#FFAD66"
   },
   {
+   "name": "registration",
+   "color": "#C8A2FF"
+  },
+  {
    "name": "facade",
    "color": "#55A6FF"
+  },
+  {
+   "name": "wiring",
+   "color": "#E5C07B"
   },
   {
    "name": "internals",
@@ -26,33 +34,421 @@
  ],
  "allow": {
   "core": [
+   "registration",
    "facade",
+   "other"
+  ],
+  "registration": [
+   "core",
+   "facade",
+   "wiring",
    "other"
   ],
   "facade": [
    "core",
+   "registration",
+   "wiring",
+   "internals",
+   "other"
+  ],
+  "wiring": [
+   "core",
+   "registration",
+   "facade",
    "internals",
    "other"
   ],
   "internals": [
    "core",
+   "registration",
    "facade",
+   "wiring",
    "other"
   ],
   "other": [
    "core",
+   "registration",
    "facade",
+   "wiring",
    "internals"
   ]
  },
  "place": [
   {
-   "prefix": "posthog",
-   "band": "core"
+   "prefix": "products.warehouse_sources.backend.temporal.data_imports.sources.common.rest_source",
+   "band": "wiring"
   },
   {
-   "prefix": "common",
-   "band": "core"
+   "prefix": "products.access_control.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.actions.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.ai_observability.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.alerts.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.annotations.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.approvals.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.autoresearch.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.batch_exports.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.business_knowledge.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.canvas.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.cdp.backend.data_freshness",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.cdp.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.commands.backend.webhook_consumers",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.conversations.backend.webhook_consumers",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.conversations.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.cross_project_dashboards.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.customer_analytics.backend.webhook_consumers",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.customer_analytics.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.dashboards.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.data_catalog.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.data_warehouse.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.early_access_features.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.endpoints.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.engineering_analytics.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.error_tracking.backend.webhook_consumers",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.error_tracking.backend.data_freshness",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.error_tracking.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.experiments.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.exports.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.feature_flags.backend.data_freshness",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.feature_flags.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.field_notes.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.groups.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.knowledge_writer.backend.webhook_consumers",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.legal_documents.backend.webhook_consumers",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.legal_documents.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.llm_analytics.backend.data_freshness",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.logs.backend.data_freshness",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.logs.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.marketing_analytics.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.mcp_analytics.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.messaging.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.metrics.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.notebooks.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.product_analytics.backend.data_freshness",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.product_analytics.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.product_tours.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.replay.backend.data_freshness",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.replay_vision.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.review_hog.backend.webhook_consumers",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.review_hog.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.signals.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.skills.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.stamphog.backend.webhook_consumers",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.stamphog.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.streamlit_apps.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.subscriptions.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.surveys.backend.data_freshness",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.surveys.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.tasks.backend.webhook_consumers",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.tasks.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.today.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.tracing.backend.data_freshness",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.tracing.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.visual_review.backend.webhook_consumers",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.visual_review.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.warehouse_sources.backend.data_freshness",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.warehouse_sources.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.web_analytics.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.wizard.backend.webhook_consumers",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.wizard.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.workflows.backend.webhook_consumers",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.workflows.backend.data_freshness",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.workflows.backend.scopes",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.access_control.backend.presentation.access_control",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.access_control.backend.presentation.access_control_settings",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.access_control.backend.presentation.access_control_organization_members",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.access_control.backend.presentation.role",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.error_tracking.backend.sql",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.error_tracking.backend.embedding",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.error_tracking.backend.indexed_embedding",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.batch_exports.backend.sql",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.warehouse_sources.backend.models",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.warehouse_sources.backend.temporal.data_imports.sources.common",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.warehouse_sources.backend.temporal.data_imports.sources.generated_configs.postgres",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.warehouse_sources.backend.temporal.data_imports.sources.google_search_console",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.warehouse_sources.backend.temporal.data_imports.sources.mssql",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.warehouse_sources.backend.temporal.data_imports.sources.mysql",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.warehouse_sources.backend.temporal.data_imports.sources.postgres",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.warehouse_sources.backend.temporal.data_imports.sources.redshift",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.warehouse_sources.backend.temporal.data_imports.sources.salesforce",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.warehouse_sources.backend.temporal.data_imports.sources.snowflake",
+   "band": "facade"
+  },
+  {
+   "prefix": "products.warehouse_sources.backend.temporal.data_imports.sources.stripe",
+   "band": "facade"
   },
   {
    "prefix": "products.access_control.backend.facade",
@@ -693,6 +1089,582 @@
   {
    "prefix": "products.workflows.backend.routes",
    "band": "facade"
+  },
+  {
+   "prefix": "products.access_control.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.account_audits.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.aeo.backend.temporal",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.aeo.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.ai_gateway.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.ai_observability.backend.temporal",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.ai_observability.backend.max_tools",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.ai_observability.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.ai_training.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.alerts.backend.temporal",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.alerts.backend.max_tools",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.alerts.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.alerts_platform.backend.temporal",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.apm.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.approvals.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.autoresearch.backend.temporal",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.batch_exports.backend.temporal",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.billing_alerts.backend.temporal",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.business_knowledge.backend.temporal",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.business_knowledge.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.canvas.backend.temporal",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.canvas.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.cdp.backend.temporal",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.cdp.backend.max_tools",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.cdp.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.cohorts.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.commands.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.context_layer.backend.temporal",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.conversations.backend.temporal",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.conversations.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.customer_analytics.backend.temporal",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.customer_analytics.backend.hogql_queries",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.customer_analytics.backend.max_tools",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.customer_analytics.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.dashboards.backend.max_tools",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.data_catalog.backend.temporal",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.data_catalog.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.data_modeling.backend.temporal",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.data_modeling.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.data_quality.backend.temporal",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.data_warehouse.backend.temporal",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.data_warehouse.backend.max_tools",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.data_warehouse.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.endpoints.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.engineering_analytics.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.error_tracking.backend.temporal",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.error_tracking.backend.hogql_queries",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.error_tracking.backend.max_tools",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.error_tracking.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.experiments.backend.temporal",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.experiments.backend.hogql_queries",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.experiments.backend.max_tools",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.exports.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.feature_flags.backend.temporal",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.feature_flags.backend.max_tools",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.feature_flags.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.growth.backend.temporal",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.knowledge_writer.backend.temporal",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.legal_documents.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.logs.backend.temporal",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.logs.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.managed_warehouse.backend.temporal",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.managed_warehouse.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.marketing_analytics.backend.hogql_queries",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.marketing_analytics.backend.max_tools",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.marketing_analytics.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.mcp_analytics.backend.temporal",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.mcp_analytics.backend.hogql_queries",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.mcp_store.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.messaging.backend.temporal",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.messaging.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.metrics.backend.temporal",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.metrics.backend.hogql_queries",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.metrics.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.notebooks.backend.temporal",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.notebooks.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.notifications.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.platform_features.backend.max_tools",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.platform_features.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.posthog_ai.backend.temporal",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.posthog_ai.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.product_analytics.backend.temporal",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.product_analytics.backend.hogql_queries",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.product_analytics.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.pulse.backend.temporal",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.pulse.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.release.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.reminders.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.replay.backend.temporal",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.replay.backend.max_tools",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.replay_vision.backend.temporal",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.replay_vision.backend.max_tools",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.review_hog.backend.temporal",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.review_hog.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.security.backend.temporal",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.signals.backend.temporal",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.signals.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.skills.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.slack_app.backend.temporal",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.slack_app.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.stamphog.backend.temporal",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.stamphog.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.streamlit_apps.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.subscriptions.backend.temporal",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.surveys.backend.max_tools",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.surveys.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.tasks.backend.temporal",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.tasks.backend.max_tools",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.tasks.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.today.backend.temporal",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.tracing.backend.temporal",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.tracing.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.ui_customization.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.visual_review.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.warehouse_sources.backend.temporal",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.warehouse_sources.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.warehouse_suggestions.backend.temporal",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.web_analytics.backend.temporal",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.web_analytics.backend.hogql_queries",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.web_analytics.backend.max_tools",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.web_analytics.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.wizard.backend.temporal",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.wizard.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.workflows.backend.max_tools",
+   "band": "wiring"
+  },
+  {
+   "prefix": "products.workflows.backend.tasks",
+   "band": "wiring"
+  },
+  {
+   "prefix": "posthog.temporal.ai_observability",
+   "band": "wiring"
+  },
+  {
+   "prefix": "posthog.management.commands.start_temporal_worker",
+   "band": "registration"
+  },
+  {
+   "prefix": "posthog.management.commands.execute_temporal_workflow",
+   "band": "registration"
+  },
+  {
+   "prefix": "posthog.management.commands.start_temporal_workflow",
+   "band": "registration"
+  },
+  {
+   "prefix": "posthog.temporal.schedule",
+   "band": "registration"
+  },
+  {
+   "prefix": "posthog.temporal.common.worker",
+   "band": "registration"
+  },
+  {
+   "prefix": "posthog.temporal.health_checks.registry",
+   "band": "registration"
+  },
+  {
+   "prefix": "posthog.hogql_queries.query_runner",
+   "band": "registration"
+  },
+  {
+   "prefix": "posthog.tasks.scheduled",
+   "band": "registration"
+  },
+  {
+   "prefix": "posthog.apps",
+   "band": "registration"
+  },
+  {
+   "prefix": "posthog.temporal.ai.anomaly_investigation",
+   "band": "core"
+  },
+  {
+   "prefix": "posthog.temporal.ai.base",
+   "band": "core"
+  },
+  {
+   "prefix": "posthog.temporal.ai.chat_agent",
+   "band": "core"
+  },
+  {
+   "prefix": "posthog.temporal.ai.checkpoint_compaction",
+   "band": "core"
+  },
+  {
+   "prefix": "posthog.temporal.ai.llm_traces_summaries",
+   "band": "core"
+  },
+  {
+   "prefix": "posthog.temporal.ai.research_agent",
+   "band": "core"
+  },
+  {
+   "prefix": "posthog.temporal.ai",
+   "band": "registration"
+  },
+  {
+   "prefix": "posthog",
+   "band": "core"
+  },
+  {
+   "prefix": "common",
+   "band": "core"
   },
   {
    "prefix": "products",

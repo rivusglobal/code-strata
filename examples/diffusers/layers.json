@@ -1,30 +1,195 @@
 {
-  "name": "Diffusers (modular pipelines and standard pipelines)",
-  "source": "https://github.com/huggingface/diffusers/blob/facc812ea3c686f9a3d5d0503a4650d3ed0ff432/.ai/references/modular.md#L317",
-  "rule": "The modular and standard pipeline systems are parallel — modular blocks must not import from `diffusers.pipelines.*`.",
-  "language": "python",
-  "roots": ["src"],
-  "bands": [
-    {"name": "blocks", "color": "#FFAD66"},
-    {"name": "pipelines", "color": "#55A6FF"},
-    {"name": "rest", "color": "#7BD88F"}
-  ],
-  "allow": {
-    "blocks": ["rest"],
-    "pipelines": ["blocks", "rest"],
-    "rest": ["blocks", "pipelines"]
+ "name": "Diffusers (modular pipelines and standard pipelines)",
+ "source": "https://github.com/huggingface/diffusers/blob/facc812ea3c686f9a3d5d0503a4650d3ed0ff432/.ai/references/modular.md#L317",
+ "rule": "The modular and standard pipeline systems are parallel — modular blocks must not import from `diffusers.pipelines.*`.",
+ "language": "python",
+ "roots": [
+  "src"
+ ],
+ "bands": [
+  {
+   "name": "blocks",
+   "color": "#FFAD66"
   },
-  "place": [
-    {"prefix": "diffusers.modular_pipelines.modular_pipeline", "band": "rest"},
-    {"prefix": "diffusers.modular_pipelines.modular_pipeline_utils", "band": "rest"},
-    {"prefix": "diffusers.modular_pipelines.components_manager", "band": "rest"},
-    {"prefix": "diffusers.modular_pipelines.mellon_node_utils", "band": "rest"},
-    {"prefix": "diffusers.modular_pipelines.step_callback", "band": "rest"},
-    {"prefix": "diffusers.modular_pipelines", "band": "blocks"},
-    {"prefix": "diffusers.pipelines", "band": "pipelines"},
-    {"prefix": "*", "band": "rest"}
+  {
+   "name": "pipelines",
+   "color": "#55A6FF"
+  },
+  {
+   "name": "rest",
+   "color": "#7BD88F"
+  }
+ ],
+ "allow": {
+  "blocks": [
+   "rest"
   ],
-  "component_depth": 3,
-  "fold_below": 6,
-  "exclude": ["tests", "test", "conftest.py", "test_*.py", "*_test.py", "fixtures", "examples", "node_modules", ".*"]
+  "pipelines": [
+   "blocks",
+   "rest"
+  ],
+  "rest": [
+   "blocks",
+   "pipelines"
+  ]
+ },
+ "place": [
+  {
+   "prefix": "diffusers.modular_pipelines.anima.modular_pipeline",
+   "band": "rest"
+  },
+  {
+   "prefix": "diffusers.modular_pipelines.cosmos.modular_pipeline",
+   "band": "rest"
+  },
+  {
+   "prefix": "diffusers.modular_pipelines.echo.modular_pipeline",
+   "band": "rest"
+  },
+  {
+   "prefix": "diffusers.modular_pipelines.ernie_image.modular_pipeline",
+   "band": "rest"
+  },
+  {
+   "prefix": "diffusers.modular_pipelines.flux.modular_pipeline",
+   "band": "rest"
+  },
+  {
+   "prefix": "diffusers.modular_pipelines.flux2.modular_pipeline",
+   "band": "rest"
+  },
+  {
+   "prefix": "diffusers.modular_pipelines.flux3.modular_pipeline",
+   "band": "rest"
+  },
+  {
+   "prefix": "diffusers.modular_pipelines.helios.modular_pipeline",
+   "band": "rest"
+  },
+  {
+   "prefix": "diffusers.modular_pipelines.hunyuan_video1_5.modular_pipeline",
+   "band": "rest"
+  },
+  {
+   "prefix": "diffusers.modular_pipelines.ideogram4.modular_pipeline",
+   "band": "rest"
+  },
+  {
+   "prefix": "diffusers.modular_pipelines.kandinsky_s2v.modular_pipeline",
+   "band": "rest"
+  },
+  {
+   "prefix": "diffusers.modular_pipelines.krea2.modular_pipeline",
+   "band": "rest"
+  },
+  {
+   "prefix": "diffusers.modular_pipelines.ltx.modular_pipeline",
+   "band": "rest"
+  },
+  {
+   "prefix": "diffusers.modular_pipelines.ltx2.modular_pipeline",
+   "band": "rest"
+  },
+  {
+   "prefix": "diffusers.modular_pipelines.minimax_h3.modular_pipeline",
+   "band": "rest"
+  },
+  {
+   "prefix": "diffusers.modular_pipelines.minimax_h3_image.modular_pipeline",
+   "band": "rest"
+  },
+  {
+   "prefix": "diffusers.modular_pipelines.minimax_music3.modular_pipeline",
+   "band": "rest"
+  },
+  {
+   "prefix": "diffusers.modular_pipelines.p_h3_image.modular_pipeline",
+   "band": "rest"
+  },
+  {
+   "prefix": "diffusers.modular_pipelines.p_image_oss.modular_pipeline",
+   "band": "rest"
+  },
+  {
+   "prefix": "diffusers.modular_pipelines.pan2.modular_pipeline",
+   "band": "rest"
+  },
+  {
+   "prefix": "diffusers.modular_pipelines.pika_h3_flex.modular_pipeline",
+   "band": "rest"
+  },
+  {
+   "prefix": "diffusers.modular_pipelines.qwenimage.modular_pipeline",
+   "band": "rest"
+  },
+  {
+   "prefix": "diffusers.modular_pipelines.qwenimage21.modular_pipeline",
+   "band": "rest"
+  },
+  {
+   "prefix": "diffusers.modular_pipelines.stable_diffusion_3.modular_pipeline",
+   "band": "rest"
+  },
+  {
+   "prefix": "diffusers.modular_pipelines.stable_diffusion_xl.modular_pipeline",
+   "band": "rest"
+  },
+  {
+   "prefix": "diffusers.modular_pipelines.wan.modular_pipeline",
+   "band": "rest"
+  },
+  {
+   "prefix": "diffusers.modular_pipelines.wan_animate_2.modular_pipeline",
+   "band": "rest"
+  },
+  {
+   "prefix": "diffusers.modular_pipelines.z_image.modular_pipeline",
+   "band": "rest"
+  },
+  {
+   "prefix": "diffusers.modular_pipelines.modular_pipeline",
+   "band": "rest"
+  },
+  {
+   "prefix": "diffusers.modular_pipelines.modular_pipeline_utils",
+   "band": "rest"
+  },
+  {
+   "prefix": "diffusers.modular_pipelines.components_manager",
+   "band": "rest"
+  },
+  {
+   "prefix": "diffusers.modular_pipelines.mellon_node_utils",
+   "band": "rest"
+  },
+  {
+   "prefix": "diffusers.modular_pipelines.step_callback",
+   "band": "rest"
+  },
+  {
+   "prefix": "diffusers.modular_pipelines",
+   "band": "blocks"
+  },
+  {
+   "prefix": "diffusers.pipelines",
+   "band": "pipelines"
+  },
+  {
+   "prefix": "*",
+   "band": "rest"
+  }
+ ],
+ "component_depth": 3,
+ "fold_below": 6,
+ "exclude": [
+  "tests",
+  "test",
+  "conftest.py",
+  "test_*.py",
+  "*_test.py",
+  "fixtures",
+  "examples",
+  "node_modules",
+  ".*"
+ ]
 }
