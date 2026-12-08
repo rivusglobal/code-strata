@@ -98,6 +98,25 @@ class GalleryCoversEveryExample(unittest.TestCase):
                 self.assertIn("(read 20", json.loads(meta)["about"])
 
 
+class CheckYourOwnRepo(unittest.TestCase):
+    LINES = ["/plugin marketplace add rivusglobal/code-strata", "/plugin install code-strata@rivusglobal",
+             "Use the code-strata skill to check the layers of this repo. Show me the layers.json before you build."]
+
+    def test_demo_pages_and_gallery_give_the_readme_lines(self):
+        readme = (ROOT / "README.md").read_text()
+        pages = [GALLERY, DOCS / "sample" / "index.html", *DOCS.glob("demo/*/index.html")]
+        for line in self.LINES:
+            self.assertIn(line, readme)
+            for page in pages:
+                with self.subTest(page=page, line=line):
+                    self.assertIn(line, page.read_text())
+
+    def test_cli_built_pages_do_not_carry_it(self):
+        for page in ROOT.glob("examples/*/strata.html"):
+            with self.subTest(page=page):
+                self.assertNotIn(self.LINES[0], page.read_text())
+
+
 class ReadmeImagesRender(unittest.TestCase):
     """GitHub README images broke twice: relative and raw URLs both hit raw.githubusercontent.com."""
 

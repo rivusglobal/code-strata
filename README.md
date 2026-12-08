@@ -4,11 +4,7 @@
 
 **Vibe code without the spaghetti: a skill that shows where your codebase breaks its own layers.**
 
-<a href="https://rivusglobal.github.io/code-strata/demo/pytorch/index.html"><img alt="code-strata on PyTorch Inductor: the 31 import lines from the runtime layer back into the compiler layer, drawn as red curves" src="https://rivusglobal.github.io/code-strata/img/pytorch-31.webp" width="480"></a>
-
-Coding agents add code fast, and nothing checks the structure as the codebase grows: imports pile up across layers until nobody can say what depends on what. code-strata is the check. You give the agent a layer map, a small `layers.json`; it scans your imports, lists every one that crosses a layer rule you wrote, and opens one HTML page so you can see them. It makes the breaks visible; whether and how to fix each one stays your call.
-
-**Install in Claude Code** (type both at the Claude Code prompt; needs Python 3.11+):
+**Check your own repo.** Install in Claude Code (type both at the Claude Code prompt; needs Python 3.11+):
 
 ```
 /plugin marketplace add rivusglobal/code-strata
@@ -20,6 +16,10 @@ Then ask your agent (copy and paste):
 ```
 Use the code-strata skill to check the layers of this repo. Show me the layers.json before you build.
 ```
+
+<a href="https://rivusglobal.github.io/code-strata/demo/pytorch/index.html"><img alt="code-strata on PyTorch Inductor: the 31 import lines from the runtime layer back into the compiler layer, drawn as red curves" src="https://rivusglobal.github.io/code-strata/img/pytorch-31.webp" width="480"></a>
+
+Coding agents add code fast, and nothing checks the structure as the codebase grows: imports pile up across layers until nobody can say what depends on what. code-strata is the check. You give the agent a layer map, a small `layers.json`; it scans your imports, lists every one that crosses a layer rule you wrote, and opens one HTML page so you can see them. It makes the breaks visible; whether and how to fix each one stays your call.
 
 **The loop** (the agent follows [`skills/code-strata/SKILL.md`](skills/code-strata/SKILL.md)):
 
@@ -172,7 +172,7 @@ It reads your source from disk and writes one file. Nothing is uploaded and the 
 
 ## Can an AI coding agent run it?
 
-Yes, that is the main way to use it. `skills/code-strata/` is a Claude Code skill, installed with the two lines at the top: the agent runs `init`, asks you to confirm the layers, runs `build`, reads the breaks and the worst layer pairs, explains each one, then fixes it or flags it for you, and you open the page. It is the same scan you run by hand, so the same limits apply. It makes the breaks visible; this repo makes no claim that it improves what an agent writes or prevents a messy codebase.
+Yes, that is the main way to use it. `skills/code-strata/` is a Claude Code skill, installed with the two lines at the top: the agent runs `init`, asks you to confirm the layers, runs `build`, reads the breaks and the worst layer pairs, explains each one, then fixes it or flags it for you, and you open the page. It is the same scan you run by hand, so the same limits apply. With another agent, clone this repo and ask it to follow `skills/code-strata/SKILL.md`; without an agent, use [the command line](#how-do-i-find-imports-that-break-my-layers). It makes the breaks visible; this repo makes no claim that it improves what an agent writes or prevents a messy codebase.
 
 ## FAQ
 

@@ -122,6 +122,25 @@ for (const [width, height] of [[1280, 800], [1440, 900], [1920, 1080], [390, 844
         return bad; })()`);
       if (full.length) problems.push(full.join(", "));
     }
+    const own = await c.ev(`(async () => {
+      const s = () => new Promise(r => setTimeout(r, 100)), btn = document.querySelector('.own-btn');
+      if (!btn) return { has: false };
+      scrollTo(0, 0);
+      const r = btn.getBoundingClientRect(), pop = document.getElementById('own'), bad = [], got = [];
+      if (r.bottom > innerHeight || r.right > innerWidth) bad.push('button is off the first screen');
+      btn.click(); await s();
+      if (!pop.matches(':popover-open')) bad.push('button did not open the block');
+      const box = pop.getBoundingClientRect();
+      if (box.left < 0 || box.right > innerWidth || pop.scrollWidth > pop.clientWidth) bad.push('block does not fit');
+      Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async t => got.push(t) } });
+      for (const b of pop.querySelectorAll('.line button')) { b.click(); await s(); if (b.textContent !== 'Copied') bad.push('copy button did not say Copied'); }
+      const want = [...pop.querySelectorAll('.line code')].map(e => e.textContent);
+      if (got.length !== 3 || got.join() !== want.join()) bad.push('copy gave ' + JSON.stringify(got));
+      pop.hidePopover();
+      return { has: true, bad };
+    })()`);
+    if (own.has !== (name !== "cli")) problems.push(`check-your-own-repo block ${own.has ? "on a CLI page" : "missing"}`);
+    if (own.bad?.length) problems.push(own.bad.join(", "));
     if (name !== "gallery") {
       const bad = await c.ev(`(() => {
         const fig = document.getElementById('fig'), f = fig.getBoundingClientRect();

@@ -136,7 +136,7 @@ def render(data: dict, cfg: Config, meta: dict | None = None) -> str:
     """One self-contained page: the rule, the count, a figure, the layer matrix and every breaking import.
 
     meta (all optional): title (short project name), pageTitle, repo, sha, src, srcLabel, tag, example, home,
-    synthetic, head (extra <head> tags).
+    synthetic, head (extra <head> tags), own and ownButton (HTML of the "check your own repo" block).
     """
     meta = {"title": cfg.name, **(meta or {})}
     title, parts = html_lib.escape(meta["title"]), html_lib.escape(", ".join(data["order"]))
