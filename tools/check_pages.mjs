@@ -141,6 +141,25 @@ for (const [width, height] of [[1280, 800], [1440, 900], [1920, 1080], [390, 844
     })()`);
     if (own.has !== (name !== "cli")) problems.push(`check-your-own-repo block ${own.has ? "on a CLI page" : "missing"}`);
     if (own.bad?.length) problems.push(own.bad.join(", "));
+    const shownHidden = () => c.ev("[...document.querySelectorAll('[hidden]')].filter(e => getComputedStyle(e).display !== 'none').map(e => e.id || e.tagName)");
+    const leaked = await shownHidden();
+    if (name !== "gallery" && !isMap) {
+      const rules = await c.ev(`(async () => {
+        const s = () => new Promise(r => setTimeout(r, 100)), $ = id => document.getElementById(id), got = [], bad = [];
+        const seen = () => getComputedStyle($('copy')).display !== 'none';
+        Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async t => got.push(t) } });
+        if (seen()) bad.push('copy rules shows before editing');
+        $('edit').click(); await s();
+        if (!seen()) bad.push('copy rules missing while editing');
+        $('copy').click(); await s();
+        if (got.length !== 1 || got[0] !== $('rjson').value || !Object.keys(JSON.parse(got[0] || '{}')).length) bad.push('copy rules gave ' + JSON.stringify(got));
+        $('edit').click(); await s();
+        if (seen()) bad.push('copy rules shows after editing');
+        return bad; })()`);
+      if (rules.length) problems.push(rules.join(", "));
+    }
+    leaked.push(...await shownHidden());
+    if (leaked.length) problems.push(`hidden but displayed: ${[...new Set(leaked)].join(", ")}`);
     if (name !== "gallery") {
       const bad = await c.ev(`(() => {
         const fig = document.getElementById('fig'), f = fig.getBoundingClientRect();

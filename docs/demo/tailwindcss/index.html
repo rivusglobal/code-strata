@@ -30,6 +30,7 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif}
 a{color:var(--link);text-underline-offset:2px}
 button{font:inherit;color:inherit}
+[hidden]{display:none!important} /* .lnk (all:unset) and .acts would otherwise show hidden elements */
 .page{padding:0 16px 64px}
 .doc,#app>noscript{max-width:66rem;margin:0 auto}
 #figcap{max-width:44rem;margin-top:24px}
@@ -69,7 +70,6 @@ td.same,td.zero{color:#8a9097}
 .acts{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0 0}
 .hero:has(#figbox:not([hidden])){display:flex;flex-direction:column;height:80vh;height:80svh;min-height:480px;max-height:calc(125vw + 170px)}
 #figsec,#figsec figure,#figbox{display:flex;flex-direction:column;flex:1;min-height:0;margin:0}
-#figbox[hidden]{display:none}
 #figbox.full{position:fixed;inset:0;z-index:1;background:var(--paper);padding:8px 16px;touch-action:none;overscroll-behavior:contain}
 #figbox.full .fig{touch-action:none}
 .nofs{overflow:hidden}
