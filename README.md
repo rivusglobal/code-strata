@@ -1,4 +1,4 @@
-<a href="https://rivus.global"><img alt="Rivus Global logo" src="https://rivusglobal.github.io/code-strata/img/rivus-logo.svg" width="40"></a> **[Rivus Global](https://rivus.global)** · [rivus.global](https://rivus.global)
+<a href="https://rivus.global"><img alt="Rivus Global logo" src="https://rivusglobal.github.io/code-strata/img/rivus-logo.svg" width="40"></a> [rivus.global](https://rivus.global)
 
 # code-strata
 
