@@ -2,7 +2,7 @@
 
 # code-strata
 
-**Vibe code without the spaghetti: a skill that shows where your codebase breaks its own layers.**
+**AI writes code faster than anyone watches the architecture. X-ray any codebase in seconds — and catch every import breaking your layer rules before it turns into spaghetti.**
 
 **Check your own repo.** Install in Claude Code (type both at the Claude Code prompt; needs Python 3.11+):
 
@@ -19,7 +19,9 @@ Use the code-strata skill to check the layers of this repo. Show me the layers.j
 
 <a href="https://rivusglobal.github.io/code-strata/"><img alt="42 well-known codebases mapped with code-strata: OpenClaw, DeepSeek Harness, Hermes Agent, React, opencode, n8n, Ollama, Transformers, Kubernetes and more" src="https://rivusglobal.github.io/code-strata/img/gallery-42.jpg" width="880"></a>
 
-Coding agents add code fast, and nothing checks the structure as the codebase grows: imports pile up across layers until nobody can say what depends on what. code-strata is the check. You give the agent a layer map, a small `layers.json`; it scans your imports, lists every one that crosses a layer rule you wrote, and opens one HTML page so you can see them. It makes the breaks visible; whether and how to fix each one stays your call.
+*We scanned **42 of GitHub's biggest codebases** against the layer rules in their own docs — catching **449** rule-crossing imports in PostHog, **260** in Hermes Agent, **116** in Univer, and **67** in Ray.*
+
+Coding agents add code fast, and nothing checks the structure as the codebase grows: imports pile up across layers until nobody can say what depends on what. **code-strata** is the check. You give the agent a layer map, a small `layers.json`; it scans your imports, lists every one that crosses a layer rule you wrote, and opens one HTML page so you can see them. It makes the breaks visible; whether and how to fix each one stays your call.
 
 **The loop** (the agent follows [`skills/code-strata/SKILL.md`](skills/code-strata/SKILL.md)):
 
@@ -30,9 +32,9 @@ Coding agents add code fast, and nothing checks the structure as the codebase gr
 
 In technical terms, code-strata is a layered-architecture violation checker for Python, JavaScript/TypeScript and Go: you write your layers in a small `layers.json`, and it lists every import that breaks a layer rule and draws them on one HTML page. It is a dependency and import rule checker that shows architecture drift, and a Claude Code skill. It is a static scan: it cannot see dependency injection, reflection or plugins loaded at runtime, and a count of zero is not proof the layering is clean. Install it as a Claude Code plugin, or run it from a clone of this repo; it is not on PyPI.
 
-On real projects, the counts below are imports that cross the rule as written, for the maintainers to judge, not bugs.
+On real projects, these counts are imports that cross the rule as written, for maintainers to judge — not bugs.
 
-Hermes Agent's own `AGENTS.md` says *"core never imports a specific bundled plugin, and plugins use only the published plugin API"*; code-strata reads the imports and finds **260** that cross that line (the figure below), the existing ones Hermes' CI keeps in a baseline. PostHog's architecture doc says core may import a product only through its facade; **449** imports go around it. Ray's docs say its libraries should not depend on `ray._private`; **67** imports do.
+Hermes Agent's own `AGENTS.md` says *"core never imports a specific bundled plugin, and plugins use only the published plugin API"*; code-strata reads the imports and finds **260** that cross that line (the figure below), the existing ones Hermes' CI keeps in a baseline. PostHog's architecture doc says core may import a product only through its facade; **449** imports go around it. Univer's `CONTRIBUTING.md` states `commands > services > models > common` inside each plugin; **116** imports cross it. Ray's docs say its libraries should not depend on `ray._private`; **67** imports do.
 
 <a href="https://rivusglobal.github.io/code-strata/demo/hermes-agent/index.html"><img alt="code-strata on Hermes Agent: the 260 import lines between core and the bundled plugins that cross the rule in its AGENTS.md, drawn as red curves" src="https://rivusglobal.github.io/code-strata/img/hermes-260.webp" width="480"></a>
 
