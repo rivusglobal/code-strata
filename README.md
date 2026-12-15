@@ -17,7 +17,7 @@ Then ask your agent (copy and paste):
 Use the code-strata skill to check the layers of this repo. Show me the layers.json before you build.
 ```
 
-<a href="https://rivusglobal.github.io/code-strata/demo/hermes-agent/index.html"><img alt="code-strata on Hermes Agent: the 260 import lines between core and the bundled plugins that cross the rule in its AGENTS.md, drawn as red curves" src="https://rivusglobal.github.io/code-strata/img/hermes-260.webp" width="480"></a>
+<a href="https://rivusglobal.github.io/code-strata/"><img alt="42 well-known codebases mapped with code-strata: OpenClaw, DeepSeek Harness, Hermes Agent, React, opencode, n8n, Ollama, Transformers, Kubernetes and more" src="https://rivusglobal.github.io/code-strata/img/gallery-42.jpg" width="880"></a>
 
 Coding agents add code fast, and nothing checks the structure as the codebase grows: imports pile up across layers until nobody can say what depends on what. code-strata is the check. You give the agent a layer map, a small `layers.json`; it scans your imports, lists every one that crosses a layer rule you wrote, and opens one HTML page so you can see them. It makes the breaks visible; whether and how to fix each one stays your call.
 
@@ -32,7 +32,9 @@ In technical terms, code-strata is a layered-architecture violation checker for 
 
 On real projects, the counts below are imports that cross the rule as written, for the maintainers to judge, not bugs.
 
-Hermes Agent's own `AGENTS.md` says *"core never imports a specific bundled plugin, and plugins use only the published plugin API"*; code-strata reads the imports and finds **260** that cross that line (the figure above), the existing ones Hermes' CI keeps in a baseline. PostHog's architecture doc says core may import a product only through its facade; **449** imports go around it. Ray's docs say its libraries should not depend on `ray._private`; **67** imports do.
+Hermes Agent's own `AGENTS.md` says *"core never imports a specific bundled plugin, and plugins use only the published plugin API"*; code-strata reads the imports and finds **260** that cross that line (the figure below), the existing ones Hermes' CI keeps in a baseline. PostHog's architecture doc says core may import a product only through its facade; **449** imports go around it. Ray's docs say its libraries should not depend on `ray._private`; **67** imports do.
+
+<a href="https://rivusglobal.github.io/code-strata/demo/hermes-agent/index.html"><img alt="code-strata on Hermes Agent: the 260 import lines between core and the bundled plugins that cross the rule in its AGENTS.md, drawn as red curves" src="https://rivusglobal.github.io/code-strata/img/hermes-260.webp" width="480"></a>
 
 ```
 $ python3 -m code_strata build . --config examples/hermes-agent/layers.json --modules examples/hermes-agent/modules.json --out strata.html
